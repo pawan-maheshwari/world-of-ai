@@ -8,9 +8,10 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 
 | File | Size | Lines | Long lines |
 |---|---|---|---|
+| `stotra-sangraha.html` | 1.7 MB | 1732 | 46 |
 | `harmonia.html` | 219 KB | 2877 | 2 |
-| `green-llm.html` | 160 KB | 2468 |  |
-| `index.html` | 143 KB | 1295 | 3 |
+| `green-llm.html` | 161 KB | 2468 |  |
+| `index.html` | 145 KB | 1304 | 3 |
 | `origin-lens.html` | 85 KB | 1096 |  |
 | `assay.html` | 53 KB | 557 | 2 |
 | `range-studio.html` | 37 KB | 541 |  |
@@ -21,6 +22,67 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 
 ## Anchors per file
 
+### `stotra-sangraha.html`
+- L9 style
+- L129 style
+- L155 section `contents`
+- L163 h2 `Stotra Sangraha`
+- L194 section `S01-Vishnu-Sahasranama`
+- L204 h2 `Vishnu Sahasranama`
+- L223 section `S01-Vishnu-Sahasranama-Text-1`
+- L230 h2 `Vishnu Sahasranama — Part 1 of 3`
+- L313 section `S01-Vishnu-Sahasranama-Text-2`
+- L320 h2 `Vishnu Sahasranama — Part 2 of 3`
+- L399 section `S01-Vishnu-Sahasranama-Text-3`
+- L406 h2 `Vishnu Sahasranama — Part 3 of 3`
+- L476 section `S02-Hanuman-Chalisa`
+- L486 h2 `Hanuman Chalisa`
+- L505 section `S02-Hanuman-Chalisa-Text`
+- L512 h2 `Hanuman Chalisa`
+- L570 section `S03-Aditya-Hridaya-Stotra`
+- L580 h2 `Aditya Hridaya Stotra`
+- L599 section `S03-Aditya-Hridaya-Stotra-Text`
+- L606 h2 `Aditya Hridaya Stotra`
+- L649 section `S04-Kanakadhara-Stotra`
+- L659 h2 `Kanakadhara Stotra`
+- L678 section `S04-Kanakadhara-Stotra-Text`
+- L685 h2 `Kanakadhara Stotra`
+- L759 section `S05-Shiva-Tandav-Stotram`
+- L769 h2 `Shiva Tandav Stotram`
+- L788 section `S05-Shiva-Tandav-Stotram-Text`
+- L795 h2 `Shiva Tandav Stotram`
+- L849 section `S06-Durga-Kavach`
+- L859 h2 `Durga Kavach`
+- L878 section `S06-Durga-Kavach-Text`
+- L885 h2 `Durga Kavach`
+- L954 section `S07-Batuk-Bhairav-Stotra`
+- L964 h2 `Batuk Bhairav Stotra`
+- L983 section `S07-Batuk-Bhairav-Stotra-Text`
+- L990 h2 `Batuk Bhairav Stotra`
+- L1075 section `S08-Rudrashtakam`
+- L1085 h2 `Rudrashtakam`
+- L1104 section `S08-Rudrashtakam-Text`
+- L1111 h2 `Rudrashtakam`
+- L1145 section `S09-Lalita-Sahasranama`
+- L1155 h2 `Lalita Sahasranama`
+- L1174 section `S09-Lalita-Sahasranama-Text-1`
+- L1181 h2 `Lalita Sahasranama — Part 1 of 3`
+- L1259 section `S09-Lalita-Sahasranama-Text-2`
+- L1266 h2 `Lalita Sahasranama — Part 2 of 3`
+- L1342 section `S09-Lalita-Sahasranama-Text-3`
+- L1349 h2 `Lalita Sahasranama — Part 3 of 3`
+- L1425 section `S10-Ashta-Lakshmi-Stotra`
+- L1435 h2 `Ashta Lakshmi Stotra`
+- L1452 section `S11-Argala-Stotra`
+- L1462 h2 `Argala Stotra`
+- L1481 section `S11-Argala-Stotra-Text`
+- L1488 h2 `Argala Stotra`
+- L1532 section `S12-Santana-Gopala-Mantra`
+- L1542 h2 `Santana Gopala Mantra`
+- L1572 script
+- L1575 data `KITS`
+- L1614 data `LAY`
+- functions (24): $@1607, fit@1615, show@1621, byHash@1622, onScroll@1627, step@1631, setAuto@1633, setFs@1637, mark@1645, pageKit@1646, playKit@1647, stopSound@1648, followSound@1649, rnd@1658, setPalette@1661, sizeSky@1662, mix@1666, sky@1667, decorate@1692, updDarshan@1702, placeDarshan@1703, dzVis@1704, sizeFx@1716, fxLoop@1717
 ### `harmonia.html`
 - L18 style
 - L361 style
@@ -139,34 +201,34 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - functions (49): $@1164, fmt@1165, clamp@1177, readInputs@1179, physics@1196, scoreG@1210, scoreR@1219, scoreE1@1224, scoreE2@1230, scoreN@1236, grade@1240, levers@1245, delta@1247, scenarios@1274, buildActions@1334, pledge@1349, renderLedger@1366, renderFlow@1390, renderCompare@1412, renderDots@1441, renderTraj@1458, px@1461, py@1462, line@1472, renderGridFig@1507, renderRebound@1529, px@1533, py@1536, equilibrium@1558, renderAsym@1574, renderEq@1603, px@1643, py@1644, scoreModel@1718, computeModels@1731, renderModels@1754, px@1842, py@1843, kbAnswer@1936, kbPush@1960, kbAsk@1969, initKB@1976, toggle@1983, buildBoard@1992, agentValidate@2082, add@2084, agentSearch@2127, runAgent@2186, render@2311
 ### `index.html`
 - L11 style
-- L423 script
-- L426 section `nav`
-- L441 section `links`
-- L464 section `top`
-- L489 div# `panel`
-- L504 section `atlas`
-- L516 section `premium`
-- L555 section `heritage`
-- L559 h2 `Keeping religious artifacts relevant in the age of AI.`
-- L591 section `horizon`
-- L603 section `about`
-- L607 h2 `A small studio drawing a bigger map of who gets to use AI.`
-- L670 section `mission`
-- L678 h2 `AI for every planet.`
-- L731 section `contact`
-- L815 div# `modalBack`
-- L823 div# `modalBody`
-- L827 script
-- L829 data `BEACONS`
-- L927 data `THEMES`
-- L1125 data `BOT_AV`
-- L1130 data `BOT_INTENTS`
-- L1153 data `BOT_FALLBACK`
-- L1200 data `SHARE_URL`
-- L1201 data `SHARE_TEXT`
-- L1228 data `COUNTER`
-- L1256 data `MODALS`
-- functions (34): renderRows@881, selectBeacon@904, PTS@942, ll@946, rot@950, slerp@956, resize@960, hudCoord@968, draw@980, loop@1051, pos@1066, animateTo@1086, onScroll@1103, setTheme@1112, hit@1126, botReply@1154, esc@1158, botScroll@1159, addMsg@1160, clearChips@1165, addChips@1166, typing@1172, botSend@1174, openBot@1187, closeBot@1194, copyLink@1202, done@1204, fb@1205, doShare@1208, fmtCount@1229, animateCount@1230, initVisitors@1235, openModal@1287, closeModal@1288
+- L425 script
+- L428 section `nav`
+- L443 section `links`
+- L467 section `top`
+- L492 div# `panel`
+- L507 section `atlas`
+- L519 section `premium`
+- L558 section `heritage`
+- L562 h2 `Keeping religious artifacts relevant in the age of AI.`
+- L594 section `horizon`
+- L606 section `about`
+- L610 h2 `A small studio drawing a bigger map of who gets to use AI.`
+- L673 section `mission`
+- L681 h2 `AI for every planet.`
+- L734 section `contact`
+- L819 div# `modalBack`
+- L827 div# `modalBody`
+- L831 script
+- L833 data `BEACONS`
+- L935 data `THEMES`
+- L1133 data `BOT_AV`
+- L1138 data `BOT_INTENTS`
+- L1162 data `BOT_FALLBACK`
+- L1209 data `SHARE_URL`
+- L1210 data `SHARE_TEXT`
+- L1237 data `COUNTER`
+- L1265 data `MODALS`
+- functions (34): renderRows@889, selectBeacon@912, PTS@950, ll@954, rot@958, slerp@964, resize@968, hudCoord@976, draw@988, loop@1059, pos@1074, animateTo@1094, onScroll@1111, setTheme@1120, hit@1134, botReply@1163, esc@1167, botScroll@1168, addMsg@1169, clearChips@1174, addChips@1175, typing@1181, botSend@1183, openBot@1196, closeBot@1203, copyLink@1211, done@1213, fb@1214, doShare@1217, fmtCount@1238, animateCount@1239, initVisitors@1244, openModal@1296, closeModal@1297
 ### `origin-lens.html`
 - L12 style
 - L209 style

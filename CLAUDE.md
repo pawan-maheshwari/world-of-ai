@@ -20,7 +20,7 @@ Owner: Pawan Maheshwari (planetAI LLP).
 - Each product page carries a shared top ribbon (`woa-…` classes: "A World of AI product ·
   planetAI LLP" + links to Home and sibling products). **When adding a product, add its
   link to the ribbon on every product page** (grep `woa-right`; index.html has its own nav).
-- Products: `assay.html` (LLM claim validator), `green-llm.html` (GREEN-LLM sustainability
+- Products: `meridian-test-agents.html` (SAP S/4HANA migration test agents + Gantt planner; agent pack zip in `downloads/`, regenerate the page from the Studio build, not by hand), `assay.html` (LLM claim validator), `green-llm.html` (GREEN-LLM sustainability
   index), `harmonia.html` (responsible-AI index, Fibonacci gauge + sonification),
   `origin-lens.html` (AI-content detector), `range-studio.html` (premium range planning).
 - `spaces/origin-lens-models/` — Hugging Face Docker Space (`app.py`, FastAPI, port 7860)
