@@ -75,7 +75,7 @@ pre{margin:0;background:var(--code);color:#d7e6f7;border-radius:16px;padding:16p
 .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1}
-.tl{display:grid;gap:8px}.tl div{display:grid;grid-template-columns:auto minmax(0,1fr);overflow-wrap:anywhere;gap:12px;padding:10px 12px;border-radius:14px;border:1px solid var(--line)}
+.tl{display:grid;gap:8px}.tl>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border-radius:14px;border:1px solid var(--line)}.tl>div>div{overflow-wrap:break-word}.tl .chip{justify-self:start}
 .gantt{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:light-dark(rgba(255,255,255,.55),rgba(6,14,26,.5))}
 .glabels{border-right:1px solid var(--line)}.glabels div{height:28px;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .glabels div.ph{font-weight:700;font-size:12px;color:var(--mute);background:light-dark(rgba(10,110,209,.06),rgba(95,176,255,.06))}
