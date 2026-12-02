@@ -26,6 +26,7 @@
     --assay:#7B88FF;
     --lens:#F06A8E;
     --studio:#4FC1B4;
+    --meridian:#5FB0FF;
     --paper:#F2EFE6;   /* warm star-chart white */
     --mist:#9AA6C2;
     --dim:#5A688B;
@@ -42,6 +43,7 @@
     --leaf:#3F6B2E;
     --harm:#2E7B80;
     --assay:#2F3FD9;
+    --meridian:#0A6ED1;
     --lens:#C2365F;
     --studio:#0D6B6A;
     --paper:#20242F; --mist:#585E74; --dim:#8A8368;
@@ -445,6 +447,7 @@
     <a href="assay.html">Assay</a>
     <a href="origin-lens.html">Origin Lens</a>
     <a class="prem" href="range-studio.html">Range Studio</a>
+    <a href="meridian-test-agents.html">Meridian</a>
       <a href="#heritage">Heritage</a>
     <a href="#horizon">Horizon</a>
     <a href="#about">About</a>
@@ -469,7 +472,7 @@
         <span class="a serif">The World</span>
         <span class="b serif">of <em>AI</em></span>
       </h1>
-      <p class="lead">Practical, ethical AI for India's next billion — mapped as one connected planet. Spin the world to find each beacon: seven lit today, one premium beacon for retail, three rising on the horizon.</p>
+      <p class="lead">Practical, ethical AI for India's next billion — mapped as one connected planet. Spin the world to find each beacon: eight lit today, one premium beacon for retail, three rising on the horizon.</p>
       <div class="instr"><span class="dot"></span> Drag the planet · tap a beacon to travel</div>
       <p class="by">DEVELOPED BY <b>planetAI LLP</b> · 12.97°N 77.59°E · BENGALURU</p>
     </div>
@@ -505,8 +508,8 @@
   <div class="wrap">
     <div class="band-head reveal">
       <span class="eyebrow">The Atlas · charted &amp; live</span>
-      <h2>Seven products, built and shipped before a rupee of outside capital.</h2>
-      <p>News to build awareness. Education to build skill. Guidance to make the decision. Accounting to keep the intelligence itself honest, a tuning fork for when its use falls out of key, and an assayer for the claims made about it. Free where it should be, radically affordable where it counts.</p>
+      <h2>Eight products, built and shipped before a rupee of outside capital.</h2>
+      <p>News to build awareness. Education to build skill. Guidance to make the decision. Accounting to keep the intelligence itself honest, a tuning fork for when its use falls out of key, an assayer for the claims made about it, and a test bench for the SAP systems retailers run on. Free where it should be, radically affordable where it counts.</p>
     </div>
     <div class="gaz" id="gazLive"></div>
   </div>
@@ -753,6 +756,7 @@
         <a href="assay.html">Assay</a>
         <a href="origin-lens.html">Origin Lens</a>
         <a href="range-studio.html">Range Studio · Premium</a>
+        <a href="meridian-test-agents.html">Meridian Test Agents</a>
         <a href="stotra-sangraha.html">Stotra Sangraha · Heritage</a>
         <a href="#horizon">On the horizon</a>
       </div>
@@ -855,6 +859,10 @@ const BEACONS=[
    coord:"33.9\u00B0S 18.4\u00B0E",lat:-33.9,lon:18.4,accent:"var(--lens)",
    desc:"AI content detection \u2014 scores text, documents and images from 0 to 100 for AI likelihood, shows how much of the content is flagged and highlights the exact sentences or regions behind the score.",
    tags:["Text & documents","Images","0\u2013100 score"],action:"Check a sample"},
+  {id:"meridian",name:"Meridian Test Agents",dom:"world-of-ai.co.in/meridian-test-agents",url:"meridian-test-agents.html",status:"live",
+   coord:"12.97\u00B0N 77.59\u00B0E",lat:12.97,lon:77.59,accent:"var(--meridian)",
+   desc:"SAP ECC \u2192 S/4HANA 2025 Retail migration testing \u2014 24 ISTQB-aligned Claude Code agents design test cases for all 71 Retail simplification items, generate Playwright, Selenium, JMeter and LoadRunner scripts, and plan the programme as a Gantt calibrated on past projects. Free agent pack download.",
+   tags:["24 agents","ISTQB","Gantt planner"],action:"Open the studio"},
   {id:"rangestudio",name:"Range Studio",dom:"world-of-ai.co.in/range-studio \u00B7 premium",url:"range-studio.html",status:"premium",
    coord:"26.2\u00B0S 28.0\u00B0E",lat:-26.2,lon:28.0,accent:"var(--studio)",
    desc:"Premium agentic range planning for retailers \u2014 seven specialist agents cluster stores, build the range, set the buy and flag exceptions, then wait for a planner to approve. Back-tested on past seasons; runs on your own desktop or servers.",
@@ -1139,12 +1147,13 @@ const BOT_INTENTS=[
   {k:["arcade","game","games","play"],r:{t:"<b>AI Games Arcade</b> is rising on the horizon \u{1F3AE} \u2014 procedurally generated games that make computational thinking something kids actually want to play. In development now.",c:["What else is coming?","What's live now?"]}},
   {k:["library","book","books","ebook","e-book","reading","hindi"],r:{t:"<b>AI Library</b> is coming soon \u{1F4DA} \u2014 a curated shelf of AI e-books and explainers in English and Hindi, free to explore.",c:["What else is coming?","What's live now?"]}},
   {k:["vitals","health","bmi","heart","ppg","fitness","wellness"],r:{t:"<b>AI BMI Vitals</b> is on the way \u2764\uFE0F \u2014 a privacy-first health companion with camera-based heart-rate sensing, BMI insight and a GenAI wellness chat, all on-device.",c:["What else is coming?","What's live now?"]}},
+  {k:["meridian","test agents","test agent","testing","s4hana","s/4hana","s/4","sap","ecc","migration","conversion","brownfield","istqb","test plan","gantt","playwright","selenium","jmeter","loadrunner","uat","simplification item","claude code"],r:{t:"<b>Meridian Test Agents</b> is a team of 24 ISTQB-aligned Claude Code agents for SAP ECC \u2192 S/4HANA 2025 Retail conversion testing \u2014 test design for all 71 Retail simplification items, Playwright/Selenium and JMeter/LoadRunner scripts, and a Gantt test plan calibrated on your past projects. The agent pack is a free download. <a href='meridian-test-agents.html'>Open Meridian Test Agents \u2192</a>",c:["What's live now?","Range Studio","Contact"]}},
   {k:["range studio","range","studio","premium","retail","retailer","assortment","merchandise","merchandising","range planning","buying","otb","open to buy","planner","enterprise","licence","license","pilot"],r:{t:"<b>Range Studio</b> is our premium software for retailers \u2014 a supervisor and seven specialist agents cluster stores by how they sell, build the range, set the buy against open-to-buy and flag exceptions, then wait for a planner to approve. It back-tests on past seasons first, connects to Oracle RMS, Blue Yonder/JDA, PLM and Excel, and runs on your own desktop or servers. <a href='range-studio.html'>Watch the launch film \u2192</a>",c:["Pricing","What's live now?","Contact"]}},
   {k:["stotra","stotras","sangraha","stotra sangraha","heritage","religious","religion","sacred","scripture","hymn","hymns","chant","chanting","mantra","prayer","devotional","vishnu sahasranama","hanuman chalisa","lalita sahasranama","aditya hridaya","shiva tandav","durga kavach","rudrashtakam","sanskrit","devanagari"],r:{t:"<b>Stotra Sangraha</b> is our heritage project for keeping religious artifacts relevant in the age of AI \u2014 twelve Hindu stotras in full public-domain Devanagari, each with when to read it, its source, deity art, temple-instrument soundscapes and an auto-scrolling reader for phones. <a href='stotra-sangraha.html'>Open the hymns \u2192</a>",c:["What's live now?","Contact"]}},
   {k:["price","pricing","cost","fee","much","rupee","pay","paid","money","charge"],r:{t:"Pricing is built to stay accessible. AIShorts, AI University's core, the GREEN\u2011LLM Index, HARMONIA, Assay and Origin Lens are <b>free</b>, no login walls. DISHA's full 5-D assessment is <b>\u20B92,499</b> (the market charges \u20B910,000+). For schools, licenses run \u20B9250\u2013300 per student. <b>Range Studio</b>, our premium retail software, is licensed per seat or as an enterprise server licence, priced on request, with a free evaluation mode.",c:["What is DISHA?","Contact"]}},
   {k:["free"],r:{t:"Plenty is free: AIShorts daily news, AI University's core lessons, the GREEN\u2011LLM Index, HARMONIA, Assay's public ledger, Origin Lens, and DISHA's basic exploration \u2014 all with no login walls. Only DISHA's full 5-D report is paid, at \u20B92,499.",c:["What is DISHA?","What's live now?"]}},
   {k:["coming","next","horizon","roadmap","future","soon","else","rising"],r:{t:"Three beacons are rising on the horizon: <b>AI Games Arcade</b> (learn by play), <b>AI Library</b> (e-books in English + Hindi), and <b>AI BMI Vitals</b> (on-device health). Each grows stronger as the DISHA audience does.",c:["AI Games Arcade","AI Library","AI BMI Vitals"]}},
-  {k:["live","now","products","offer","charted","apps","available"],r:{t:"Seven products are live today: <b>AIShorts</b> (daily AI news), <b>DISHA Career Lab</b> (5-D career guidance), <b>AI University</b> (open AI education), the <b>GREEN\u2011LLM Index</b> (environmental accounting for AI use), <b>HARMONIA</b> (the ethical-AI harmonic index), <b>Assay</b> (LLM claim validation) and <b>Origin Lens</b> (AI content detection). Plus one premium beacon for retailers: <b>Range Studio</b> (agentic range planning). Spin the planet up top to explore each beacon.",c:["What is DISHA?","GREEN-LLM Index","What is HARMONIA?"]}},
+  {k:["live","now","products","offer","charted","apps","available"],r:{t:"Eight products are live today: <b>AIShorts</b> (daily AI news), <b>DISHA Career Lab</b> (5-D career guidance), <b>AI University</b> (open AI education), the <b>GREEN\u2011LLM Index</b> (environmental accounting for AI use), <b>HARMONIA</b> (the ethical-AI harmonic index), <b>Assay</b> (LLM claim validation), <b>Origin Lens</b> (AI content detection) and <b>Meridian Test Agents</b> (SAP S/4HANA migration testing agents). Plus one premium beacon for retailers: <b>Range Studio</b> (agentic range planning). Spin the planet up top to explore each beacon.",c:["What is DISHA?","GREEN-LLM Index","What is HARMONIA?"]}},
   {k:["mission","about","world of ai","planetai","who","vision","why"],r:{t:"planetAI's mission is simple: <em>AI for every planet \u2014 intelligence accessible to all.</em> We build practical, ethical AI for India's next billion \u2014 the students, parents and citizens the AI revolution keeps skipping.",c:["What's live now?","Contact"]}},
   {k:["contact","email","reach","founder","pawan","talk","connect","invest","fund","raise","partner"],r:{t:"You can reach the team at <a href='mailto:maheshwari1382@gmail.com'>maheshwari1382@gmail.com</a>, or explore the work on <a href='https://github.com/pawanmaheshwari' target='_blank' rel='noopener'>GitHub</a>. For investors, the same email is the fastest route.",c:["Mission","What's live now?"]}},
   {k:["privacy","private","data","secure","safe"],r:{t:"Privacy is architectural, not a setting: DISHA runs its ML on-device, so student data never leaves the browser. That's the privacy-first principle across the whole ecosystem.",c:["What is DISHA?","Pricing"]}},
