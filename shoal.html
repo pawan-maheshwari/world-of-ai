@@ -615,7 +615,7 @@ function liveFail(e){const c=e&&e.code;
 async function run(fast){
  if(state.running)return;const seed=$('#seed').value.trim();
  if(seed.length<40){status(mode==='site'?'Read a website first (address, pasted HTML or an uploaded file), or describe the page in the brief.':'Add a few sentences about the idea: who it serves, how it makes money, who it competes with.');(mode==='site'?$('#siteUrl'):$('#seed')).focus();return}
- if(!($('#live').checked&&ready()))$('#keyCall').hidden=false;
+ $('#keyCall').hidden=ready();
  remember();state.running=true;state.stop=false;failNote='';$('#run').disabled=true;$('#stop').disabled=false;$('#more').disabled=true;
  state.live=$('#live').checked&&ready();state.mode=state.live?'live':'offline';
  state.seed=Math.floor(Math.random()*1e9);state.said={};state.posts=[];state.snaps=[];state.events=[];state.report=null;state.sel=-1;state.cons=null;
@@ -1025,7 +1025,7 @@ function renderProv(){const opts=Object.entries(PROV).filter(([k])=>k!=='claude'
  const k=keys()[prov]||{};$('#keyBox').hidden=prov==='claude';$('#saveKey').textContent=prov==='claude'?'Test':'Save and test';$('#forgetKey').hidden=prov==='claude'||!k.key;
  if(prov!=='claude'){$('#apikey').value=k.key||'';$('#model').value=k.model||PROV[prov].model;$('#keyHelp').textContent=PROV[prov].help+' The key is kept only in this browser and sent only to that provider.'}
  liveNote()}
-function liveNote(){const n=+$('#nRd').value+2;
+function liveNote(){const posters=clamp(Math.round(+$('#nAg').value*.18),6,14),n=+$('#nRd').value*Math.ceil(posters/6)+2;
  $('#liveNote').textContent=ready()?`${aiName()} plays the audience: about ${n} AI calls per run.${prov==='claude'?' You may be asked to allow it on the first run.':''}`:'Off until you add an API key below (Groq and Gemini offer free keys). Without one, the offline engine writes template posts.';
  $('#live').disabled=!ready();if(!ready())$('#live').checked=false;$('#keyCall').hidden=ready()}
 $('#prov').onchange=e=>{prov=e.target.value;try{localStorage.setItem('shoal-ai-prov',prov)}catch(_){}renderProv();shotNote()};
@@ -1042,11 +1042,24 @@ $('#saveKey').onclick=async()=>{const st=$('#keySt');
  try{if(sample&&sample.limits){const L=await sample.limits();sampleImages=!!(L&&L.images)}}catch(e){}
  prov=sample?'claude':(saved&&saved!=='claude'&&PROV[saved]?saved:(Object.keys(keys()).find(k=>PROV[k])||'groq'));
  renderProv();if(ready()&&!state.running)$('#live').checked=true;if(!ready())$('#aiset').open=false})();
-$('#nRd').addEventListener('input',liveNote);
+$('#nRd').addEventListener('input',liveNote);$('#nAg').addEventListener('input',liveNote);
 
 /* ---------- open mid-use: an instant offline run ---------- */
 (async()=>{$('#live').checked=false;await run(true);if(ready())$('#live').checked=true;status(`Showing an instant offline run of the sample idea. Edit the brief${ready()?' and run it with the live AI audience':', add an AI key in AI audience settings for a live audience'}, or add an event and run another round.`)})();
 }
+</script>
+<button type="button" id="toTop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<style>
+#toTop{position:fixed;right:18px;bottom:22px;z-index:50;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--mag);border:1px solid var(--rule);box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s;cursor:pointer}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:hover,#toTop:focus-visible{background:var(--mag);color:#fff;outline:none}
+@media (prefers-reduced-motion:reduce){#toTop{transition:none}}
+@media print{#toTop{display:none}}
+</style>
+<script>
+(()=>{const b=document.getElementById('toTop');if(!b)return;
+ const on=()=>b.classList.toggle('show',window.scrollY>560);window.addEventListener('scroll',on,{passive:true});on();
+ b.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))})();
 </script>
 </body>
 </html>
