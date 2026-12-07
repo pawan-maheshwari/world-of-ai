@@ -279,7 +279,8 @@ body{display:flex;flex-direction:column}.top{order:-2}.rep{order:-1}.two{grid-te
 </style>
 <section class="band rep"><div class="wrap">
   <div class="rowv" style="flex-wrap:wrap;gap:10px"><h2>Report</h2><div class="rbtns"><button class="go" type="button" id="dlPdf">Download PDF</button><button type="button" id="printBtn">Print</button><button type="button" id="copy">Copy report</button></div></div>
-  <p class="small" id="dlSt" role="status"></p><p class="small print-only" id="printMeta"></p>
+  <p class="small" id="dlSt" role="status"></p>
+  <p class="keycall" id="offNote" hidden>This report was written by the offline engine from templates, so its wording is generic. Add a free Groq or Gemini key and run again for an AI audience that reads your page and answers in depth. <button type="button" id="offKey">Add your AI key</button></p><p class="small print-only" id="printMeta"></p>
   <div class="rtop">
     <div>
       <div class="sig" id="sig">–<small>/100 swarm signal</small></div>
@@ -331,7 +332,9 @@ body{display:flex;flex-direction:column}.top{order:-2}.rep{order:-1}.two{grid-te
   </div>
 </div></section>
 
-<style>footer{border-top:1px solid var(--rule)}footer a{color:var(--ink)}footer p{max-width:80ch}</style>
+<style>.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:20;width:52px;height:52px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);border:1.5px solid var(--rule);box-shadow:0 4px 14px rgba(19,36,46,.18)}.totop[hidden]{display:none}@media print{.totop,#offNote{display:none!important}}
+footer{border-top:1px solid var(--rule)}footer a{color:var(--ink)}footer p{max-width:80ch}</style>
+<button type="button" class="totop" id="toTop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <footer class="band small"><div class="wrap">
   <p>How it works: the brief becomes a small knowledge graph and seven persona groups with starting attitudes. Each round, a share of agents posts; every agent reads a few posts weighted by the author's reach and moves toward views close enough to its own (a bounded-confidence opinion model). Events shift groups directly. With a live AI audience on (Claude inside the Claude app, or your own Groq, Gemini or Anthropic key on the website), the AI writes the graph, posts, report and chat; the scores always come from the simulation, never from the model's say-so. Keys stay in your browser and go only to the provider you chose.</p>
   <p>Offline mode uses template posts and keyword extraction, so text is repetitive by design. Sample ideas are invented. Treat every output as a hypothesis to test with real people.</p>
@@ -532,11 +535,17 @@ function influence(agents,recent,r){if(!recent.length)return;const tot=recent.re
 
 function fill(t,role){const I=state.idea;return t.replace(/\{idea\}/g,I.name).replace(/\{kw\}/g,I.kw[Math.floor(Math.random()*Math.min(3,I.kw.length))]).replace(/\{price\}/g,I.price)}
 const SITE_TH={pos:['clear offer','looks trustworthy','easy sign-up','fair price'],neg:['unclear offer','weak trust signals','price hidden','cluttered page','privacy worry']};
+const SITE_FIX={'unclear offer':'Rewrite the hero: one sentence on who it is for and the outcome they get, then a single call to action.','cluttered page':'Cut the first screen to a headline, one proof point and one button; move the rest below.','price hidden':'Show the price (or a "from" price) above the fold, with what is included.','privacy worry':'Put a plain data promise beside the form and ask for less information up front.','weak trust signals':'Add named testimonials, real team photos, a contact address and any accreditation near the call to action.','clear offer':'Keep the headline; test it against one variant to confirm it is the reason.','looks trustworthy':'Keep the trust signals visible on mobile, not just desktop.','easy sign-up':'Keep sign-up this short; measure drop-off per field.','fair price':'Show the price comparison that makes it feel fair.'};
+function pagePick(r){const d=site.dg||{};const pick=a=>a&&a.length?a[Math.floor(r()*Math.min(a.length,4))]:'';return{h:pick(d.heads)||d.title||'',c:pick(d.ctas),p:(d.prices||[])[0]||''}}
+const SITE_SPEC={'clear offer':["The line '{h}' told me what this is in one glance.","'{h}' works for me: I knew straight away whether it was for me."],'looks trustworthy':["Felt safe enough to click '{c}': the page looks run by real people."],'easy sign-up':["Tapped '{c}' and it was quick. That's how sign-up should feel."],'fair price':["{p} is shown up front. Fair, if it does what the headline promises."],
+ 'unclear offer':["Read '{h}' and still can't say what I'd actually get.","The page says '{h}' but never says what happens after I click '{c}'."],'cluttered page':["Too much competes with '{c}' on the first screen. I didn't know where to look."],'price hidden':["Liked '{h}', but I had to hunt for the price. That's where I left."],'privacy worry':["'{c}' asks for my details before showing any value. Where does my data go?"],'weak trust signals':["Before I click '{c}' I want reviews or names. I found none near it."]};
 const SITE_SENT={'clear offer':"Landed on {idea} and got what it does in five seconds. The headline does the work.",'looks trustworthy':"{idea} looks legit: real names, clear contact details, no dark patterns.",'easy sign-up':"Sign-up on {idea} took under a minute. No card asked up front, which helps.",'fair price':"Pricing on {idea} is visible and {price} seems fair for what it promises.",
  'unclear offer':"Scrolled {idea} twice and still can't say what I'd get. Lead with the outcome, not the features.",'weak trust signals':"No reviews, no team, no address on {idea}. Why would I hand over my details?",'price hidden':"Couldn't find a price on {idea}. 'Contact us' for a consumer product makes me leave.",'cluttered page':"Too much going on at {idea}. Three buttons fight for attention above the fold.",'privacy worry':"{idea} asks for my data before showing any value. Where does it go?"};
 function offlinePosts(batch,round,r){
  if(mode==='site')return batch.map(a=>{const band=a.stance>.15?'pos':a.stance<-.15?'neg':(r()<.5?'pos':'neg');const th=SITE_TH[band],theme=th[Math.floor(r()*th.length)];
-  return{a:a.i,text:fill(SITE_SENT[theme]),reply:null,kind:band==='pos'?'support':'objection',theme,plat:r()<.7?'pulse':'forum',shift:0,wt:a.stance>.2,fr:band==='neg'?theme:''}});
+  const pp=pagePick(r);let tx=fill(SITE_SENT[theme]);const sp=(SITE_SPEC[theme]||[]).filter(t=>(!t.includes('{h}')||pp.h)&&(!t.includes('{c}')||pp.c)&&(!t.includes('{p}')||pp.p));
+  if(sp.length&&r()<.75)tx=sp[Math.floor(r()*sp.length)].replace('{h}',pp.h.slice(0,70)).replace('{c}',pp.c.slice(0,30)).replace('{p}',pp.p);
+  return{a:a.i,text:tx,reply:null,kind:band==='pos'?'support':'objection',theme,plat:r()<.7?'pulse':'forum',shift:0,wt:a.stance>.2,fr:band==='neg'?theme:''}});
  return batch.map(a=>{const band=a.stance>.15?'pos':a.stance<-.15?'neg':(r()<.5?'pos':'neg');const th=THEMES[a.role][band];const theme=th[Math.floor(r()*th.length)];
   let reply=null;const opp=state.posts.filter(p=>p.a>=0&&p.round>=round-1&&!p.reply&&Math.sign(state.agents[p.a].stance)!==Math.sign(a.stance));
   let text=fill(SENT[theme]);if(opp.length&&r()<.35){const p=opp[Math.floor(r()*opp.length)];reply=p.id;text='@'+state.agents[p.a].handle+' '+text}
@@ -723,7 +732,8 @@ function offlineReport(S){const I=state.idea,sig=S.sig;
  return{headline:head,verdict:`${head}. ${best[0].name} are the warmest group, ${best[best.length-1].name.toLowerCase()} the coolest. The signal moved from ${S.sig0} to ${sig} over ${state.snaps.length-1} rounds.`,
   strengths:S.pull.map(p=>({point:p.theme[0].toUpperCase()+p.theme.slice(1),who:p.who+` (${p.n} posts)`})),
   objections:S.obj.map(p=>({point:p.theme[0].toUpperCase()+p.theme.slice(1),who:p.who+` (${p.n} posts)`})),
-  second:sec,experiments:S.obj.slice(0,4).map(o=>EXP[o.theme]).filter(Boolean),assumptions:I.assumptions}}
+  second:mode==='site'&&S.acc?[`Only ${S.acc.overall}% of visitors would act after one visit, so most traffic you pay for leaves without converting.`,...(S.acc.fr[0]?[`'${S.acc.fr[0][0]}' was raised ${S.acc.fr[0][1]} times; fixing that one issue moves more visitors than any other change.`]:[]),...sec.slice(0,2)]:sec,
+  experiments:mode==='site'?[...(S.acc?S.acc.fr.slice(0,3).map(([k])=>SITE_FIX[k]).filter(Boolean):[]),...(site.findings?site.findings.cats.flatMap(c=>c.issues.slice(0,1).map(i=>`Fix "${i.msg}" (line ${i.line}, ${c.name.toLowerCase()}).`)).slice(0,3):[]),'Run a 5-second test: show the first screen to 10 target users and ask what the site offers.'].slice(0,6):S.obj.slice(0,4).map(o=>EXP[o.theme]).filter(Boolean),assumptions:I.assumptions}}
 async function writeReport(){stage('report','on');const S=stats();let R=null;
  if(state.live){status('The ReportAgent ('+aiName()+') is writing the report…');try{
   const sampleP=state.posts.filter(p=>p.a>=0).slice(-30).map(p=>`${ROLES[RI[state.agents[p.a].role]].short}: ${p.text}`).join('\n');
@@ -749,6 +759,7 @@ function renderReport(){const R=state.report;if(!R)return;const S=R.S;
  $('#meters').innerHTML='<h3 style="margin-bottom:6px">Scorecard</h3>'+D.map(([k,v,c])=>{const p=Math.round(50+50*v);return`<div class="meter"><span>${k}</span><span class="tr"><i style="width:${p}%;background:${c}"></i></span><b>${p}</b></div>`}).join('')+'<p class="small">50 is neutral. Rival calm is low when competitors feel threatened.</p>';
  $('#lPull').innerHTML=li(R.strengths,o=>`<li>${esc(o.point)}<span class="who">${esc(o.who)}</span></li>`);
  $('#lObj').innerHTML=li(R.objections,o=>`<li>${esc(o.point)}<span class="who">${esc(o.who)}</span></li>`);
+ $('#offNote').hidden=R.src!=='offline';
  $('#lSec').innerHTML=li(R.second,t=>`<li>${esc(t)}</li>`);$('#lExp').innerHTML=li(R.experiments,t=>`<li>${esc(t)}</li>`);$('#lAss').innerHTML=li(R.assumptions,t=>`<li>${esc(t)}</li>`);renderAcc(S);renderGuide()}
 $('#copy').onclick=async()=>{const R=state.report;if(!R)return;const S=R.S;
  const md=`# ${state.idea.name}: swarm report\n\nSignal ${S.sig}/100 (start ${S.sig0}). ${R.verdict}\n\nGroup stances: ${ROLES.map(r=>r.name+' '+S.m[r.id].toFixed(2)).join('; ')}\n\n${mode==='site'&&S.acc?`Visitor acceptance: ${S.acc.overall}% would sign up, buy or try. Put off by: ${S.acc.fr.map(([k,n])=>k+' ('+n+')').join(', ')||'nothing noted'}.\n\n`:''}${mode==='site'&&site.findings?'## Web Interface Guidelines check\n'+site.findings.cats.map(c=>c.issues.length?c.name+':\n'+c.issues.map(i=>'- line '+i.line+' - '+i.msg).join('\n'):c.name+': pass').join('\n')+'\n\n':''}Events: ${state.events.map(e=>e.t).join('; ')||'none'}\n\n## Pulls\n${R.strengths.map(o=>'- '+o.point+' ('+o.who+')').join('\n')}\n\n## Objections\n${R.objections.map(o=>'- '+o.point+' ('+o.who+')').join('\n')}\n\n## Second-order effects\n${R.second.map(t=>'- '+t).join('\n')}\n\n## Experiments\n${R.experiments.map(t=>'- '+t).join('\n')}\n\n## Riskiest assumptions\n${R.assumptions.map(t=>'- '+t).join('\n')}\n\n${state.cons?`Stability: reruns ranged ${state.cons.min}–${state.cons.max}.\n\n`:''}Simulated with Shoal (${state.mode}). A rehearsal, not a forecast.`;
@@ -790,8 +801,8 @@ function digest(html,url){const d=new DOMParser().parseFromString(html,'text/htm
  const host=(()=>{try{return new URL(url).hostname.replace(/^www\./,'')}catch(e){return''}})();
  const name=(title.split(/[|\-–—:]/)[0]||host||'This website').trim().slice(0,40);
  const lines=[`${name}: website${url?' at '+url:''}.`,title&&`Page title: ${title}`,desc&&`Description: ${desc}`,heads.length&&`Headlines: ${heads.join(' / ')}`,ctas.length&&`Calls to action: ${ctas.join(' / ')}`,prices.length&&`Prices shown: ${prices.join(', ')}`,forms.length&&`Forms ask for: ${forms.join(' | ')}`,nav.length&&`Navigation: ${nav.join(' / ')}`,`About ${body.split(' ').length} words on the page.`,`Page text (start): ${body.slice(0,1100)}`].filter(Boolean);
- return{name,text:lines.join('\n')}}
-function useSite(html,url){site.html=html;site.url=url;if(/^https?:/.test(url))$('#siteUrl').value=url;const dg=digest(html,url);site.name=dg.name;$('#seed').value=dg.text;
+ return{name,text:lines.join('\n'),heads,ctas,prices,forms,desc,title}}
+function useSite(html,url){site.html=html;site.url=url;if(/^https?:/.test(url))$('#siteUrl').value=url;const dg=digest(html,url);site.name=dg.name;site.dg=dg;$('#seed').value=dg.text;
  site.findings=guideCheck(html,url);const n=site.findings.cats.reduce((s,c)=>s+c.issues.length,0);
  siteSt(`Read ${dg.name}: ${(html.length/1024).toFixed(0)} KB of HTML. Guidelines check found ${n} issue${n===1?'':'s'} in ${site.findings.cats.filter(c=>c.issues.length).length} areas. Run the simulation to hear the audience.`);
  remember()}
@@ -859,6 +870,9 @@ function renderGuide(){const P=$('#guideP');if(mode!=='site'||!site.findings){P.
 function renderAcc(S){const P=$('#accP');if(mode!=='site'||!S.acc){P.hidden=true;return}P.hidden=false;const A=S.acc;
  P.innerHTML=`<div class="acc"><div><h3>Visitor acceptance</h3><div class="accbig">${A.overall==null?'–':A.overall+'%'}</div><p>of visitors who spoke would sign up, buy or try after their visit (weighted like the signal; rivals not counted). ${A.spoke} agents gave a view.</p>${A.fr.length?'<h3 style="margin-top:14px">What put visitors off</h3><ul>'+A.fr.map(([k,n])=>`<li>${esc(k)} <span class="small">(${n})</span></li>`).join('')+'</ul>':''}</div><div>${ROLES.filter(r=>r.w&&A.per[r.id]).map(r=>{const v=A.per[r.id],p=Math.round(100*v.yes/v.n);return`<div class="meter"><span>${r.short}</span><span class="tr"><i style="width:${p}%;background:${r.col}"></i></span><b>${p}%</b></div>`}).join('')}<p class="small">Share of each group's latest posts saying they would sign up, buy or try.</p></div></div>`}
 try{const m=localStorage.getItem('shoal-mode');if(m==='site')setMode('site')}catch(e){}
+const toTop=$('#toTop');let tq=false;addEventListener('scroll',()=>{if(tq)return;tq=true;requestAnimationFrame(()=>{toTop.hidden=scrollY<600;tq=false})},{passive:true});
+toTop.onclick=()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:0,behavior:rm?'auto':'smooth'})};
+$('#offKey').onclick=()=>$('#openKey').click();
 $('#openKey').onclick=()=>{$('#aiset').open=true;const k=$('#apikey');if(!$('#keyBox').hidden){k.focus()}else $('#prov').focus();$('#aiset').scrollIntoView({block:'center',behavior:'smooth'})};
 
 /* ---------- PDF report (built in the browser, no libraries) ---------- */
@@ -960,16 +974,44 @@ $('#who').onchange=whoChanged;$('#sugg').onclick=e=>{const b=e.target.closest('b
 function renderLog(){const k=$('#who').value;const L=chats[k]||[];const a=k==='report'?null:state.agents[+k];
  $('#log').innerHTML=L.length?L.map(m=>`<div class="msg${m.me?' me':''}">${m.me?'':`<span class="by">${esc(a?a.name:'ReportAgent')}</span>`}${esc(m.t)}</div>`).join(''):`<p class="small">${state.agents.length?'Ask a question below. '+(state.mode==='live'&&ready()?aiName()+' answers in character.':'Offline answers come from templates; turn on a live AI audience for real conversation.'):'Run a simulation first.'}</p>`;
  $('#log').scrollTop=1e6}
+const art=t=>/^(a|an|the)\s/i.test(t)?t:(/^[aeiou]/i.test(t)?'an ':'a ')+t;
 function offlineAnswer(a,q){const S=state.report?state.report.S:stats();const I=state.idea;
- if(!a){const o=S.obj[0],b=ROLES.filter(r=>r.w).sort((x,y)=>S.m[y.id]-S.m[x.id])[0];return`Signal ${S.sig}/100. The warmest group is ${b.name.toLowerCase()}. The loudest objection is ${o?o.theme+' (raised by '+o.who+')':'unclear'}. ${o&&EXP[o.theme]?'Next test: '+EXP[o.theme]:''}`}
+ if(mode==='site'){
+  const d=site.dg||{},head=(d.heads||[])[0]||d.title||I.name,cta=(d.ctas||[])[0]||'the main button',price=(d.prices||[])[0];
+  const fr=S.acc?S.acc.fr:[];const gi=site.findings?site.findings.cats.flatMap(c=>c.issues.map(i=>({c:c.name,...i}))):[];
+  if(!a){const parts=[`Visitor acceptance is ${S.acc&&S.acc.overall!=null?S.acc.overall+'%':'unknown'}: that share of the ${S.acc?S.acc.spoke:0} agents who gave a view would sign up, buy or try after one visit.`];
+   if(fr.length)parts.push(`What put them off most: ${fr.slice(0,3).map(([k,n])=>`${k} (${n})`).join(', ')}.`);
+   const best=ROLES.filter(r=>r.w&&S.acc&&S.acc.per[r.id]).sort((x,y)=>S.acc.per[y.id].yes/S.acc.per[y.id].n-S.acc.per[x.id].yes/S.acc.per[x.id].n)[0];if(best)parts.push(`${best.name} responded best, so build the first version of the page for them.`);
+   const fx=fr.slice(0,3).map(([k])=>SITE_FIX[k]).filter(Boolean);if(fx.length)parts.push('Change first: '+fx.map((t,i)=>`(${i+1}) ${t}`).join(' '));
+   if(gi.length)parts.push(`The guidelines check also found ${gi.length} issue${gi.length>1?'s':''}; start with ${gi.slice(0,2).map(i=>`"${i.msg}" on line ${i.line}`).join(' and ')}.`);
+   parts.push('This answer comes from the offline engine; add an AI key for a ReportAgent that reads the page and answers your exact question.');return parts.join(' ')}
+  const last=[...state.posts].reverse().find(p=>p.a===a.i);const mine=state.posts.filter(p=>p.a===a.i);const myFr=mine.map(p=>p.fr).filter(Boolean)[0]||(fr[0]||[''])[0];
+  const yes=last?last.wt:a.stance>.2;const out=[`I'm ${art(a.persona)}. After visiting the page I'm ${word(a.stance).toLowerCase()} (I started ${word(state.snaps[0][a.i]).toLowerCase()}), and ${yes?'I would sign up':'I would not sign up yet'}.`];
+  const gp=S.acc&&S.acc.per[a.role];if(gp)out.push(`Among ${ROLES[RI[a.role]].name.toLowerCase()} who spoke, ${gp.yes} of ${gp.n} would sign up, so ${yes===(gp.yes/gp.n>=.5)?'most people like me feel the same':'I am in the minority here'}.`);
+  if(/price|pay|cost|fee/i.test(q))out.push(price?`The price I saw was ${price}. ${yes?'That feels fair if the result matches the headline.':'It is not the number; it is that I still do not see what I get for it.'}`:'I could not find a price, which made me trust it less. Show it near the main button.');
+  else if(/trust|safe|believe|real/i.test(q))out.push(`To trust it I'd need names, reviews or a real address close to '${cta}'. ${myFr==='weak trust signals'?'I did not see enough of that.':'That is the next thing I would look for.'}`);
+  else out.push(`The first thing I read was '${String(head).slice(0,80)}'. ${myFr?(yes?`My one hesitation: ${myFr}.`:`What held me back: ${myFr}.`):'It made sense to me.'}`);
+  if(last)out.push(`What I said in round ${last.round}: "${last.text}"`);
+  const fx=SITE_FIX[myFr];if(fx&&!yes)out.push('What would change my mind: '+fx.replace(/^./,c=>c.toLowerCase()));
+  return out.join(' ')}
+ if(!a){const lines=[`Signal ${S.sig}/100 (started at ${S.sig0}).`];const best=ROLES.filter(r=>r.w).sort((x,y)=>S.m[y.id]-S.m[x.id]);lines.push(`${best[0].name} are warmest (${S.m[best[0].id].toFixed(2)}); ${best[best.length-1].name.toLowerCase()} are coolest (${S.m[best[best.length-1].id].toFixed(2)}).`);
+  if(S.obj.length)lines.push('Loudest objections: '+S.obj.slice(0,3).map(o=>`${o.theme} (${o.n}, from ${o.who})`).join('; ')+'.');
+  if(S.pull.length)lines.push('Strongest pulls: '+S.pull.slice(0,3).map(o=>`${o.theme} (${o.n})`).join('; ')+'.');
+  const ex=S.obj.slice(0,3).map(o=>EXP[o.theme]).filter(Boolean);if(ex.length)lines.push('Test next: '+ex.map((t,i)=>`(${i+1}) ${t}`).join(' '));
+  lines.push('This answer comes from the offline engine; add an AI key for a ReportAgent that answers your exact question.');return lines.join(' ')}
+ if(false){const o=S.obj[0],b=ROLES.filter(r=>r.w).sort((x,y)=>S.m[y.id]-S.m[x.id])[0];return`Signal ${S.sig}/100. The warmest group is ${b.name.toLowerCase()}. The loudest objection is ${o?o.theme+' (raised by '+o.who+')':'unclear'}. ${o&&EXP[o.theme]?'Next test: '+EXP[o.theme]:''}`}
  const neg=THEMES[a.role].neg[a.i%THEMES[a.role].neg.length],pos=THEMES[a.role].pos[a.i%THEMES[a.role].pos.length];
  const mine=state.posts.filter(p=>p.a===a.i).map(p=>p.theme);const worry=mine.find(t=>THEMES[a.role].neg.includes(t))||neg;
- if(/price|pay|cost/i.test(q))return a.stance>.15?`${I.price} is fine if it works as promised. I'd pay it for three months and then judge.`:`At ${I.price} I'm not convinced. Show me a saving bigger than the fee in the first month.`;
- return `I'm ${word(a.stance).toLowerCase()}. ${a.stance>0?'What I like: '+pos+'.':'My main concern is '+worry+'.'} ${EXP[worry]?'What would move me: '+EXP[worry].replace(/^./,c=>c.toLowerCase()):''}`}
+  const last=[...state.posts].reverse().find(p=>p.a===a.i);const out=[`I'm ${art(a.persona)}, and I'm ${word(a.stance).toLowerCase()} on ${I.name} (I started ${word(state.snaps[0][a.i]).toLowerCase()}).`];
+  if(/price|pay|cost/i.test(q))out.push(a.stance>.15?`${I.price} is fine if it works as promised. I'd pay it for three months and then judge.`:`At ${I.price} I'm not convinced. Show me a saving bigger than the fee in the first month.`);
+  else out.push(a.stance>0?`What I like: ${pos}. ${SENT[pos]?fill(SENT[pos]):''}`:`My main concern is ${worry}. ${SENT[worry]?fill(SENT[worry]):''}`);
+  if(last)out.push(`In round ${last.round} I wrote: "${last.text}"`);
+  if(EXP[worry]&&a.stance<=.15)out.push('What would move me: '+EXP[worry].replace(/^./,c=>c.toLowerCase()));
+  return out.join(' ')}
 $('#askF').onsubmit=async e=>{e.preventDefault();const q=$('#askI').value.trim();if(!q||!state.agents.length)return;const k=$('#who').value;const a=k==='report'?null:state.agents[+k];
  const L=chats[k]=chats[k]||[];L.push({me:1,t:q});$('#askI').value='';const ans={t:'…'};L.push(ans);renderLog();
- if(state.mode==='live'&&ready()){const S=state.report.S;const ctx=a?`You are ${a.name}, a ${ROLES[RI[a.role]].name.toLowerCase().replace(/s$/,'')} in a simulated discussion about the startup ${state.idea.name}: ${state.idea.summary}. Persona: ${a.persona}. Your stance now: ${word(a.stance)} (${a.stance.toFixed(2)} on -1..1). Your posts: ${state.posts.filter(p=>p.a===a.i).map(p=>p.text).join(' / ')||'none'}. Stay in character, be specific and honest, under 120 words.`
-   :`You are the ReportAgent of a startup-idea swarm simulation for ${state.idea.name}: ${state.idea.summary}. Signal ${S.sig}/100 (start ${S.sig0}). Group stances: ${ROLES.map(r=>r.short+' '+S.m[r.id].toFixed(2)).join(', ')}. Events: ${state.events.map(e=>e.t).join('; ')||'none'}. Report: ${state.report.verdict} Objections: ${state.report.objections.map(o=>o.point).join('; ')}. Answer from this evidence only, under 150 words, and say when the simulation cannot tell.`;
+ if(state.mode==='live'&&ready()){const S=state.report.S;const ctx=a?`You are ${a.name}, a ${ROLES[RI[a.role]].name.toLowerCase().replace(/s$/,'')} in a simulated discussion about the startup ${state.idea.name}: ${state.idea.summary}. Persona: ${a.persona}. Your stance now: ${word(a.stance)} (${a.stance.toFixed(2)} on -1..1). Your posts: ${state.posts.filter(p=>p.a===a.i).map(p=>p.text).join(' / ')||'none'}. ${mode==='site'?' You have just visited this website. What you read there: '+$('#seed').value.slice(0,1500)+' ':''}Stay in character. Be specific and honest: name the exact parts of the ${mode==='site'?'page (headline, buttons, prices, forms)':'idea'} that drive your view, what would change your mind, and what you would do next. Answer in 120 to 220 words.`
+   :`You are the ReportAgent of a startup-idea swarm simulation for ${state.idea.name}: ${state.idea.summary}. Signal ${S.sig}/100 (start ${S.sig0}). Group stances: ${ROLES.map(r=>r.short+' '+S.m[r.id].toFixed(2)).join(', ')}. Events: ${state.events.map(e=>e.t).join('; ')||'none'}. Report: ${state.report.verdict} Objections: ${state.report.objections.map(o=>o.point).join('; ')}. ${mode==='site'&&S.acc?' Visitor acceptance '+S.acc.overall+'%; frictions: '+S.acc.fr.map(([k,n])=>k+' x'+n).join(', ')+'.':''}${mode==='site'&&site.findings?' Guidelines issues: '+guideSummary(8)+'.':''} Experiments: ${state.report.experiments.join('; ')}. Answer from this evidence only, in 150 to 280 words, with concrete next steps, and say when the simulation cannot tell.`;
   const convo=L.slice(0,-1).map(m=>(m.me?'User: ':'You: ')+m.t).join('\n');
   try{ans.t=await askText(`${ctx}\n\nConversation so far:\n${convo}\n\nReply to the user's last message in plain text.`,({text})=>{ans.t=text;renderLog()})}catch(err){liveFail(err);ans.t=offlineAnswer(a,q)+' (offline answer)'}}
  else ans.t=offlineAnswer(a,q);renderLog()};
