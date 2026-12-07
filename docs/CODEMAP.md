@@ -13,7 +13,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `harmonia.html` | 219 KB | 2877 | 2 |
 | `index.html` | 180 KB | 1776 | 3 |
 | `green-llm.html` | 161 KB | 2468 |  |
-| `shoal.html` | 115 KB | 1011 |  |
+| `shoal.html` | 124 KB | 1053 |  |
 | `origin-lens.html` | 86 KB | 1096 |  |
 | `assay.html` | 53 KB | 557 | 2 |
 | `range-studio.html` | 37 KB | 541 |  |
@@ -374,29 +374,31 @@ _(145 structural anchors, first 120 shown — grep for the rest)_
 - L247 h2 `What the agents said`
 - L256 style
 - L281 h2 `Report`
-- L309 style
-- L320 section `chatSec`
-- L321 h2 `Question the crowd`
-- L334 style
-- L341 script
-- L349 data `ROLES`
-- L358 data `PERSONA`
-- L365 data `QUIRK`
-- L366 data `FIRST`
-- L367 data `LAST`
-- L369 data `THEMES`
-- L376 data `SENT`
-- L408 data `EXP`
-- L409 data `EVENTS`
-- L416 data `PRESETS`
-- L421 data `LIVE_KEY`
-- L440 data `STOP`
-- L453 data `PROV`
-- L458 data `KEY_STORE`
-- L534 data `SITE_TH`
-- L535 data `SITE_SENT`
-- L804 data `GCATS`
-- functions (103): $@343, esc@344, clamp@345, sleep@346, rng@347, loadPreset@427, outs@431, remember@433, stage@436, status@437, parseOffline@441, typeOf@447, keys@459, saveKeys@460, ready@462, wait@463, callKey@464, extractJSON@481, b64@482, canSee@484, ask@485, askText@489, parseLive@492, spawn@510, snap@521, means@522, signal@523, word@524, applyEvent@527, pickPosters@528, influence@530, fill@533, offlinePosts@537, livePosts@545, runRound@561, offlineShock@577, liveShock@581, liveFail@584, run@590, renderQueue@622, drawSwarm@628, legendHTML@648, renderScrub@649, selectAgent@655, drawLines@661, drawGraph@677, tr@678, postHTML@694, renderFeed@696, stats@704, top@706, offlineReport@713, writeReport@727, arr@740, li@744, renderReport@745, setMode@760, siteSt@767, fetchHtml@768, cleanUrl@772, textOf@781, digest@782, uniq@783, host@790, useSite@794, shrink@799, renderShots@800, shotNote@801, guideCheck@805, lineAt@809, attrs@810, firstIdx@812, inner@815, vis@816, short@817, guideSummary@856, renderGuide@857, renderAcc@859, pdfSafe@866, pesc@867, tw@868, buildPdf@869, rgb@871, newPage@872, need@873, txt@874, wrap@875, para@876, rect@877, line@878, circ@879, head@880, lst@906, reportName@930, consistency@941, renderWho@952, whoChanged@955, renderLog@960, offlineAnswer@963, renderAll@978, aiName@981, renderProv@982, liveNote@987
+- L310 style
+- L321 section `chatSec`
+- L322 h2 `Question the crowd`
+- L335 style
+- L344 script
+- L352 data `ROLES`
+- L361 data `PERSONA`
+- L368 data `QUIRK`
+- L369 data `FIRST`
+- L370 data `LAST`
+- L372 data `THEMES`
+- L379 data `SENT`
+- L411 data `EXP`
+- L412 data `EVENTS`
+- L419 data `PRESETS`
+- L424 data `LIVE_KEY`
+- L443 data `STOP`
+- L456 data `PROV`
+- L461 data `KEY_STORE`
+- L537 data `SITE_TH`
+- L538 data `SITE_FIX`
+- L540 data `SITE_SPEC`
+- L542 data `SITE_SENT`
+- L815 data `GCATS`
+- functions (105): $@346, esc@347, clamp@348, sleep@349, rng@350, loadPreset@430, outs@434, remember@436, stage@439, status@440, parseOffline@444, typeOf@450, keys@462, saveKeys@463, ready@465, wait@466, callKey@467, extractJSON@484, b64@485, canSee@487, ask@488, askText@492, parseLive@495, spawn@513, snap@524, means@525, signal@526, word@527, applyEvent@530, pickPosters@531, influence@533, fill@536, pagePick@539, offlinePosts@544, livePosts@554, runRound@570, offlineShock@586, liveShock@590, liveFail@593, run@599, renderQueue@631, drawSwarm@637, legendHTML@657, renderScrub@658, selectAgent@664, drawLines@670, drawGraph@686, tr@687, postHTML@703, renderFeed@705, stats@713, top@715, offlineReport@722, writeReport@737, arr@750, li@754, renderReport@755, setMode@771, siteSt@778, fetchHtml@779, cleanUrl@783, textOf@792, digest@793, uniq@794, host@801, useSite@805, shrink@810, renderShots@811, shotNote@812, guideCheck@816, lineAt@820, attrs@821, firstIdx@823, inner@826, vis@827, short@828, guideSummary@867, renderGuide@868, renderAcc@870, pdfSafe@880, pesc@881, tw@882, buildPdf@883, rgb@885, newPage@886, need@887, txt@888, wrap@889, para@890, rect@891, line@892, circ@893, head@894, lst@920, reportName@944, consistency@955, renderWho@966, whoChanged@969, renderLog@974, art@977, offlineAnswer@978, renderAll@1020, aiName@1023, renderProv@1024, liveNote@1029
 ### `origin-lens.html`
 - L12 style
 - L209 style
