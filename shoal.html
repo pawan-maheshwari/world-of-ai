@@ -467,10 +467,10 @@ async function callKey(prompt,json,images){
  let url,init;
  if(prov==='anthropic'){url='https://api.anthropic.com/v1/messages';init={headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:{model,max_tokens:4000,messages:[{role:'user',content:[...imgs.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),{type:'text',text:prompt}]}]}}}
  else if(prov==='gemini'){url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;init={headers:{'content-type':'application/json','x-goog-api-key':key},body:{contents:[{role:'user',parts:[...imgs.map(d=>({inline_data:{mime_type:'image/jpeg',data:d}})),{text:prompt}]}],generationConfig:json?{responseMimeType:'application/json'}:{}}}}
- else{url='https://api.groq.com/openai/v1/chat/completions';init={headers:{'content-type':'application/json',authorization:'Bearer '+key},body:{model,messages:[{role:'user',content:prompt}],max_tokens:4000,...(json?{response_format:{type:'json_object'}}:{})}}}
- for(let attempt=0;attempt<2;attempt++){
+ else{url='https://api.groq.com/openai/v1/chat/completions';init={headers:{'content-type':'application/json',authorization:'Bearer '+key},body:{model,messages:[{role:'user',content:prompt}],max_tokens:6000,...(/gpt-oss/i.test(model)?{reasoning_effort:'low'}:{}),...(json?{response_format:{type:'json_object'}}:{})}}}
+ for(let attempt=0;attempt<4;attempt++){
   let res;try{res=await fetch(url,{method:'POST',headers:init.headers,body:JSON.stringify(init.body)})}catch(e){throw{code:'network',message:'Could not reach the AI provider (network or browser blocked it).'}}
-  if(res.status===429||res.status===529||res.status===503){if(attempt===0){status('The AI provider asked us to slow down; retrying in a few seconds…');await wait(7000);continue}throw{code:'rate_limited'}}
+  if(res.status===429||res.status===529||res.status===503){if(attempt<3){const ra=+res.headers.get('retry-after');const ms=Math.min(ra>0?ra*1000+500:8000*(attempt+1),30000);status(`The AI provider asked us to slow down; retrying in ${Math.round(ms/1000)} s…`);await wait(ms);continue}throw{code:'rate_limited'}}
   if(res.status===401||res.status===403)throw{code:'bad_key'};
   if(res.status===400||res.status===404){let m='';try{m=(await res.json()).error?.message||''}catch(e){}throw{code:'bad_request',message:m}}
   if(!res.ok)throw{code:'upstream_error',message:'HTTP '+res.status};
@@ -528,23 +528,44 @@ function applyEvent(ev,agents,r){Object.entries(ev.s||{}).forEach(([k,v])=>agent
 function pickPosters(agents,r){const k=clamp(Math.round(agents.length*.18),6,14);const pool=agents.map(a=>({a,w:a.inf*(.5+Math.abs(a.stance))}));const out=[];
  while(out.length<k&&pool.length){let t=pool.reduce((s,p)=>s+p.w,0),x=r()*t,i=0;for(;i<pool.length;i++){x-=pool[i].w;if(x<=0)break}out.push(pool.splice(Math.min(i,pool.length-1),1)[0].a)}return out}
 function influence(agents,recent,r){if(!recent.length)return;const tot=recent.reduce((s,p)=>s+p.w,0);
- agents.forEach(a=>{let d=0;for(let k=0;k<3;k++){let x=r()*tot,p=recent[0];for(const q of recent){x-=q.w;if(x<=0){p=q;break}}if(p.a===a.i)continue;const diff=p.s-a.stance;if(Math.abs(diff)<.3+a.open*.5)d+=.1*a.open*diff}a.stance=clamp(a.stance+d,-1,1)})}
+ agents.forEach(a=>{let d=0;for(let k=0;k<3;k++){let x=r()*tot,p=recent[0];for(const q of recent){x-=q.w;if(x<=0){p=q;break}}if(p.a===a.i)continue;const diff=p.s-a.stance;if(Math.abs(diff)<.3+a.open*.5)d+=.1*a.open*diff;if(p.k)d+=.035*a.open*p.k*(p.c??.6)}a.stance=clamp(a.stance+d,-1,1)})}
 
 function fill(t,role){const I=state.idea;return t.replace(/\{idea\}/g,I.name).replace(/\{kw\}/g,I.kw[Math.floor(Math.random()*Math.min(3,I.kw.length))]).replace(/\{price\}/g,I.price)}
-const SITE_TH={pos:['clear offer','looks trustworthy','easy sign-up','fair price'],neg:['unclear offer','weak trust signals','price hidden','cluttered page','privacy worry']};
-const SITE_SENT={'clear offer':"Landed on {idea} and got what it does in five seconds. The headline does the work.",'looks trustworthy':"{idea} looks legit: real names, clear contact details, no dark patterns.",'easy sign-up':"Sign-up on {idea} took under a minute. No card asked up front, which helps.",'fair price':"Pricing on {idea} is visible and {price} seems fair for what it promises.",
- 'unclear offer':"Scrolled {idea} twice and still can't say what I'd get. Lead with the outcome, not the features.",'weak trust signals':"No reviews, no team, no address on {idea}. Why would I hand over my details?",'price hidden':"Couldn't find a price on {idea}. 'Contact us' for a consumer product makes me leave.",'cluttered page':"Too much going on at {idea}. Three buttons fight for attention above the fold.",'privacy worry':"{idea} asks for my data before showing any value. Where does it go?"};
+/* Offline site voices: several wordings per theme, and themes that would contradict the page are dropped
+   (no "price is visible" when no price was found, no "clear contact details" when none were). */
+const SITE_SENT={
+ 'clear offer':["Landed on {idea} and got what it does in five seconds. The headline does the work.","The first screen of {idea} tells me who it's for and what I get. Good start.","I could explain {idea} to a friend after one scroll. That's rare."],
+ 'looks trustworthy':["{idea} looks legit: real names, clear contact details, no dark patterns.","Contact details are easy to find on {idea}, which makes me more willing to try it.","{idea} feels run by real people: I can see how to reach them."],
+ 'easy sign-up':["Sign-up on {idea} took under a minute. No card asked up front, which helps.","The form on {idea} is short. I'd fill it in on my phone.","One clear button on {idea} and I know what happens next."],
+ 'fair price':["Pricing on {idea} is visible and {price} seems fair for what it promises.","I can see what {idea} costs before I commit. That alone builds trust."],
+ 'unclear offer':["Scrolled {idea} twice and still can't say what I'd get. Lead with the outcome, not the features.","I'm not sure who {idea} is for after reading the page. Say it in one line.","{idea} talks about the mission but not what I actually receive."],
+ 'weak trust signals':["No reviews, no team, no address on {idea}. Why would I hand over my details?","Nothing on {idea} shows who else uses it. A few results or testimonials would help.","I'd want to see who is behind {idea} before giving my number."],
+ 'weak proof':["Contact details are there, but {idea} shows no results or reviews yet. Proof would help.","{idea} says the right things; I'd like evidence that it has worked for someone."],
+ 'price hidden':["Couldn't find a price on {idea}. If it's free, say so loudly.","Is {idea} free or paid? The page never says, so I hesitate."],
+ 'cluttered page':["Too much going on at {idea}. Three buttons fight for attention above the fold.","{idea} asks me to do several things at once. Pick one main action."],
+ 'privacy worry':["{idea} asks for my data before showing any value. Where does it go?","Why does {idea} want my phone number up front? Tell me how it's used."]};
+function siteThemes(){const F=site.facts||{},pos=['clear offer','easy sign-up'],neg=['unclear offer','cluttered page','privacy worry'];
+ if(F.contact)pos.push('looks trustworthy');
+ if(F.price)pos.push('fair price');else neg.push('price hidden');
+ if(!F.contact)neg.push('weak trust signals');else if(!F.reviews)neg.push('weak proof');
+ return{pos,neg}}
+/* how well an objection or pull is backed by what the page shows: grounded points persuade more */
+function siteCred(theme){const F=site.facts;if(!F)return .6;
+ return({'price hidden':F.price?.2:1,'fair price':F.price?1:.2,'weak trust signals':F.contact?.3:1,'looks trustworthy':F.contact?1:.3,'weak proof':F.reviews?.3:1})[theme]??.6}
+function sayOnce(theme,r){const vs=SITE_SENT[theme];state.said=state.said||{};const used=state.said;
+ const free=vs.map((v,i)=>i).filter(i=>!used[theme+i]);const i=free.length?free[Math.floor(r()*free.length)]:Math.floor(r()*vs.length);used[theme+i]=1;return fill(vs[i])}
 function offlinePosts(batch,round,r){
- if(mode==='site')return batch.map(a=>{const band=a.stance>.15?'pos':a.stance<-.15?'neg':(r()<.5?'pos':'neg');const th=SITE_TH[band],theme=th[Math.floor(r()*th.length)];
-  return{a:a.i,text:fill(SITE_SENT[theme]),reply:null,kind:band==='pos'?'support':'objection',theme,plat:r()<.7?'pulse':'forum',shift:0,wt:a.stance>.2,fr:band==='neg'?theme:''}});
+ if(mode==='site'){const TH=siteThemes();return batch.map(a=>{const band=a.stance>.15?'pos':a.stance<-.15?'neg':(r()<.5?'pos':'neg');const th=TH[band],theme=th[Math.floor(r()*th.length)];const c=siteCred(theme);
+  return{a:a.i,text:sayOnce(theme,r),reply:null,kind:band==='pos'?'support':'objection',theme,plat:r()<.7?'pulse':'forum',shift:(band==='pos'?1:-1)*.06*c,wt:a.stance>.2,fr:band==='neg'?theme:'',src:'tpl',cred:c}})}
  return batch.map(a=>{const band=a.stance>.15?'pos':a.stance<-.15?'neg':(r()<.5?'pos':'neg');const th=THEMES[a.role][band];const theme=th[Math.floor(r()*th.length)];
   let reply=null;const opp=state.posts.filter(p=>p.a>=0&&p.round>=round-1&&!p.reply&&Math.sign(state.agents[p.a].stance)!==Math.sign(a.stance));
   let text=fill(SENT[theme]);if(opp.length&&r()<.35){const p=opp[Math.floor(r()*opp.length)];reply=p.id;text='@'+state.agents[p.a].handle+' '+text}
   const kind=band==='pos'?'support':'objection';
-  return{a:a.i,text,reply,kind,theme,plat:['inv','media','reg'].includes(a.role)?(r()<.6?'forum':'pulse'):(r()<.7?'pulse':'forum'),shift:0}})}
+  return{a:a.i,text,reply,kind,theme,plat:['inv','media','reg'].includes(a.role)?(r()<.6?'forum':'pulse'):(r()<.7?'pulse':'forum'),shift:(kind==='support'?1:-1)*.04,src:'tpl',cred:.6}})}
 async function livePosts(batch,round,news){
  const I=state.idea;const recent=state.posts.slice(-14).map(p=>`#${p.id} ${p.a<0?'NEWS':state.agents[p.a].name+' ('+ROLES[RI[state.agents[p.a].role]].short+')'}: ${p.text}`).join('\n');
  const siteCtx=mode==='site'?`Everyone below has just visited the website ${site.url||I.name}. What they saw: ${I.summary} ${(I.pageNotes||[]).join(' ')}${site.findings?' Usability issues found: '+guideSummary(5)+'.':''}
+${site.facts?`Facts read from the page (do not contradict them): prices shown: ${site.facts.price?'yes':'none'}; contact details: ${site.facts.contact?'present':'none found'}; reviews or testimonials: ${site.facts.reviews?'present':'none found'}; team or about section: ${site.facts.team?'present':'none found'}.`:''}
 React as a visitor of your type: first impression, whether the offer is clear, whether you trust it, whether the price is clear, and whether you would sign up, buy or try it after this visit.
 `:'';
  const p=`Simulate round ${round} of an online discussion about ${mode==='site'?'a website':'a startup idea'} in ${I.market||'its market'}.
@@ -556,7 +577,7 @@ Agents posting now (id | group | persona | stance, -1 opposed to 1 backing):
 ${batch.map(a=>`${a.i} | ${ROLES[RI[a.role]].name} | ${a.persona} | ${a.stance.toFixed(2)}`).join('\n')}
 Write one post per agent, in character and consistent with their stance, specific to this idea (situations, numbers, trade-offs), under 220 characters, no hashtags or emoji. About a third should reply to a recent post by its number. Return JSON only: {"posts":[{"agent":0,"reply_to":null,"platform":"pulse","text":"","kind":"support|objection|question","theme":"2-3 word topic","shift":0${mode==='site'?',"would_try":false,"friction":"2-4 words or empty"':''}}]} where platform is pulse or forum and shift (-0.3 to 0.3) is how far this round moved the agent's own stance.${mode==='site'?' would_try = would this person sign up, buy or try after this visit; friction = the main thing that put them off.':''}`;
  const v=await ask(p,'quick');const ids=new Set(batch.map(a=>a.i));const known=new Set(state.posts.map(p=>p.id));
- return(Array.isArray(v.posts)?v.posts:[]).filter(q=>ids.has(+q.agent)&&q.text).map(q=>({a:+q.agent,text:String(q.text).slice(0,320),reply:known.has(+q.reply_to)?+q.reply_to:null,kind:['support','objection','question'].includes(q.kind)?q.kind:'question',theme:String(q.theme||'').toLowerCase().slice(0,30),plat:q.platform==='forum'?'forum':'pulse',shift:clamp(+q.shift||0,-.3,.3),...(mode==='site'?{wt:q.would_try===true||q.would_try==='true',fr:String(q.friction||'').toLowerCase().slice(0,40)}:{})}))}
+ return(Array.isArray(v.posts)?v.posts:[]).filter(q=>ids.has(+q.agent)&&q.text).map(q=>({a:+q.agent,text:String(q.text).slice(0,320),reply:known.has(+q.reply_to)?+q.reply_to:null,kind:['support','objection','question'].includes(q.kind)?q.kind:'question',theme:String(q.theme||'').toLowerCase().slice(0,30),plat:q.platform==='forum'?'forum':'pulse',shift:clamp(+q.shift||0,-.3,.3),src:'ai',cred:1,...(mode==='site'?{wt:q.would_try===true||q.would_try==='true',fr:String(q.friction||'').toLowerCase().slice(0,40)}:{})}))}
 
 async function runRound(r){
  const round=state.snaps.length;const rand=rng(state.seed*31+round);
@@ -567,11 +588,15 @@ async function runRound(r){
   state.posts.push({id:state.posts.length,a:-1,round,text:ev.t,kind:'news',theme:'event',plat:'pulse',reply:null})}
  const batch=pickPosters(state.agents,rand);
  status(`Round ${round} of ${state.target}: ${batch.length} agents posting${state.live?' ('+aiName()+' writing)':''}…`);
- let made=null;
- if(state.live){try{made=await livePosts(batch,round,news);if(!made.length)throw new Error('empty')}catch(e){made=null;liveFail(e)}}
- if(!made)made=offlinePosts(batch,round,rand);
+ let made=[];
+ if(state.live){for(let i=0;i<batch.length&&state.live;i+=6){const part=batch.slice(i,i+6);
+   try{const got=await livePosts(part,round,news);if(!got.length)throw{code:'empty',message:'no posts returned'};made.push(...got);
+    const done=new Set(got.map(m=>m.a)),miss=part.filter(a=>!done.has(a.i));if(miss.length)made.push(...offlinePosts(miss,round,rand))}
+   catch(e){liveFail(e);made.push(...offlinePosts(part,round,rand));if(e&&e.code==='rate_limited')break}}
+  if(made.length<batch.length){const done=new Set(made.map(m=>m.a));made.push(...offlinePosts(batch.filter(a=>!done.has(a.i)),round,rand))}}
+ else made=offlinePosts(batch,round,rand);
  made.forEach(m=>{const a=state.agents[m.a];a.stance=clamp(a.stance+m.shift*.5,-1,1);state.posts.push({id:state.posts.length,round,...m})});
- const recent=state.posts.filter(p=>p.a>=0&&p.round>=round-1).map(p=>({a:p.a,s:state.agents[p.a].stance,w:state.agents[p.a].inf}));
+ const recent=state.posts.filter(p=>p.a>=0&&p.round>=round-1).map(p=>({a:p.a,s:state.agents[p.a].stance,w:state.agents[p.a].inf,k:p.kind==='support'?1:p.kind==='objection'?-1:0,c:p.cred??.6}));
  influence(state.agents,recent,rand);snap();state.view=state.snaps.length-1;renderAll()}
 
 function offlineShock(t){const s=t.toLowerCase();let v=0;
@@ -593,7 +618,7 @@ async function run(fast){
  if(!($('#live').checked&&ready()))$('#keyCall').hidden=false;
  remember();state.running=true;state.stop=false;failNote='';$('#run').disabled=true;$('#stop').disabled=false;$('#more').disabled=true;
  state.live=$('#live').checked&&ready();state.mode=state.live?'live':'offline';
- state.seed=Math.floor(Math.random()*1e9);state.posts=[];state.snaps=[];state.events=[];state.report=null;state.sel=-1;state.cons=null;
+ state.seed=Math.floor(Math.random()*1e9);state.said={};state.posts=[];state.snaps=[];state.events=[];state.report=null;state.sel=-1;state.cons=null;
  const keep=state.queue.slice();state.queue=[];
  ROLES.forEach(r=>stage(r.id));['graph','spawn','rounds','report'].forEach(s=>stage(s));
  stage('graph','on');status(state.live?aiName()+' is reading the brief and building the graph…':'Reading the brief…');
@@ -607,7 +632,7 @@ async function run(fast){
  for(let i=0;i<state.target&&!state.stop;i++){await runRound();if(!fast&&!state.live)await sleep(650)}
  stage('rounds','done');await writeReport();
  state.running=false;$('#run').disabled=false;$('#stop').disabled=true;$('#more').disabled=false;
- status((state.stop?'Stopped early. ':'')+`Done: ${state.agents.length} agents, ${state.snaps.length-1} rounds, ${state.posts.length} posts, ${state.mode==='live'?'live AI audience ('+aiName()+')':'offline engine'}.${failNote?' '+failNote:''}`);
+ status((state.stop?'Stopped early. ':'')+`Done: ${state.agents.length} agents, ${state.snaps.length-1} rounds, ${state.posts.length} posts, ${audienceLabel()}.${failNote?' '+failNote:''}`);
  consistency()}
 $('#ctl').onsubmit=e=>{e.preventDefault();run(false)};
 $('#stop').onclick=()=>{state.stop=true;status('Stopping after this round…')};
@@ -756,7 +781,7 @@ $('#copy').onclick=async()=>{const R=state.report;if(!R)return;const S=R.S;
 
 
 /* ---------- Website mode: read a site, check it, let the audience visit it ---------- */
-let mode='idea';const site={url:'',html:'',findings:null,shots:[],name:''};
+let mode='idea';const site={url:'',html:'',findings:null,shots:[],name:'',facts:null,words:0};
 function setMode(m){mode=m==='site'?'site':'idea';$$('input[name=mode]').forEach(r=>r.checked=r.value===mode);
  $('#siteBox').hidden=mode!=='site';$('#presetLbl').hidden=$('#preset').hidden=mode==='site';
  $('#seedLbl').textContent=mode==='site'?'What the AI audience reads (from the site, editable)':'Seed brief';
@@ -765,10 +790,15 @@ function setMode(m){mode=m==='site'?'site':'idea';$$('input[name=mode]').forEach
  try{localStorage.setItem('shoal-mode',mode)}catch(e){}}
 $$('input[name=mode]').forEach(r=>r.onchange=()=>{setMode(r.value);if(mode==='site'&&!site.html){$('#seed').value='';$('#siteUrl').focus()}if(mode==='idea'&&!$('#seed').value.trim())loadPreset(+$('#preset').value||0)});
 function siteSt(t,bad){const e=$('#siteSt');e.textContent=t;e.style.color=bad?'#c0392b':''}
+/* Two readers: allorigins returns the raw HTML (before JavaScript runs); r.jina.ai renders the page in a browser
+   first. Sites that build their content with JavaScript look almost empty in the raw copy, so both are fetched
+   and the one with more visible words wins. */
+function wordsIn(html){try{const d=new DOMParser().parseFromString(html,'text/html');d.querySelectorAll('script,style,noscript,template,svg').forEach(n=>n.remove());return textOf(d.body).split(' ').filter(Boolean).length}catch(e){return 0}}
 async function fetchHtml(url){
- const tries=[['https://api.allorigins.win/raw?url='+encodeURIComponent(url),{}],['https://r.jina.ai/'+url,{headers:{'X-Return-Format':'html'}}]];
- for(const [u,o] of tries){try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);const r=await fetch(u,{...o,signal:ctl.signal});clearTimeout(t);if(r.ok){const tx=await r.text();if(tx.length>200&&/<(html|head|body|div|main)\b/i.test(tx))return tx}}catch(e){}}
- throw new Error('unreadable')}
+ const tries=[['https://r.jina.ai/'+url,{headers:{'X-Return-Format':'html','X-Timeout':'25'}}],['https://api.allorigins.win/raw?url='+encodeURIComponent(url),{}]];
+ const got=await Promise.all(tries.map(async([u,o])=>{try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);const r=await fetch(u,{...o,signal:ctl.signal});clearTimeout(t);if(r.ok){const tx=await r.text();if(tx.length>200&&/<(html|head|body|div|main)\b/i.test(tx))return tx}}catch(e){}return null}));
+ const ok=got.filter(Boolean);if(!ok.length)throw new Error('unreadable');
+ return ok.map(h=>({h,w:wordsIn(h)})).sort((a,b)=>b.w-a.w)[0].h}
 function cleanUrl(u){u=u.trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;try{return new URL(u).href}catch(e){return''}}
 $('#readSite').onclick=async()=>{const url=cleanUrl($('#siteUrl').value);if(!url){siteSt('Enter a website address, for example https://yourproduct.com.',1);$('#siteUrl').focus();return}
  $('#readSite').disabled=true;siteSt('Reading '+url+'…');
@@ -789,11 +819,17 @@ function digest(html,url){const d=new DOMParser().parseFromString(html,'text/htm
  const nav=uniq([...d.querySelectorAll('nav a,header a')].map(textOf)).filter(t=>t.length<30).slice(0,12);
  const host=(()=>{try{return new URL(url).hostname.replace(/^www\./,'')}catch(e){return''}})();
  const name=(title.split(/[|\-–—:]/)[0]||host||'This website').trim().slice(0,40);
- const lines=[`${name}: website${url?' at '+url:''}.`,title&&`Page title: ${title}`,desc&&`Description: ${desc}`,heads.length&&`Headlines: ${heads.join(' / ')}`,ctas.length&&`Calls to action: ${ctas.join(' / ')}`,prices.length&&`Prices shown: ${prices.join(', ')}`,forms.length&&`Forms ask for: ${forms.join(' | ')}`,nav.length&&`Navigation: ${nav.join(' / ')}`,`About ${body.split(' ').length} words on the page.`,`Page text (start): ${body.slice(0,1100)}`].filter(Boolean);
- return{name,text:lines.join('\n')}}
-function useSite(html,url){site.html=html;site.url=url;if(/^https?:/.test(url))$('#siteUrl').value=url;const dg=digest(html,url);site.name=dg.name;$('#seed').value=dg.text;
+ const words=body.split(' ').filter(Boolean).length;
+ /* facts are read from text with a space between elements, so 'About us' + 'Founded by' don't fuse into one word */
+ const spaced=(d.body?d.body.innerHTML:'').replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/\s+/g,' ');
+ const facts={price:prices.length>0,contact:/[\w.+-]+@[\w-]+\.[\w.]+|\+?\d[\d\s-]{8,}\d|\b(address|whatsapp|call us|contact us)\b/i.test(spaced),
+  reviews:/\b(reviews?|testimonials?|rated|ratings?|trusted by|case stud(y|ies))\b|★/i.test(spaced),team:/\b(meet the team|our founders?|founded by|about us|who we are|leadership team)\b/i.test(spaced),
+  thin:words<250||/^(loading|please wait)/i.test(body.slice(0,60))};
+ const lines=[`${name}: website${url?' at '+url:''}.`,title&&`Page title: ${title}`,desc&&`Description: ${desc}`,heads.length&&`Headlines: ${heads.join(' / ')}`,ctas.length&&`Calls to action: ${ctas.join(' / ')}`,prices.length&&`Prices shown: ${prices.join(', ')}`,forms.length&&`Forms ask for: ${forms.join(' | ')}`,nav.length&&`Navigation: ${nav.join(' / ')}`,`About ${words} words on the page.`,`Page text (start): ${body.slice(0,1100)}`].filter(Boolean);
+ return{name,text:lines.join('\n'),facts,words}}
+function useSite(html,url){site.html=html;site.url=url;if(/^https?:/.test(url))$('#siteUrl').value=url;const dg=digest(html,url);site.name=dg.name;site.facts=dg.facts;site.words=dg.words;$('#seed').value=dg.text;
  site.findings=guideCheck(html,url);const n=site.findings.cats.reduce((s,c)=>s+c.issues.length,0);
- siteSt(`Read ${dg.name}: ${(html.length/1024).toFixed(0)} KB of HTML. Guidelines check found ${n} issue${n===1?'':'s'} in ${site.findings.cats.filter(c=>c.issues.length).length} areas. Run the simulation to hear the audience.`);
+ siteSt(`Read ${dg.name}: ${(html.length/1024).toFixed(0)} KB of HTML. Guidelines check found ${n} issue${n===1?'':'s'} in ${site.findings.cats.filter(c=>c.issues.length).length} areas. Run the simulation to hear the audience.`+(dg.facts.thin?` Warning: only ${dg.words} words were readable, so this is probably not what visitors see (the page may build its content with JavaScript, or this is a sub-page). Paste the page text (select all on the live page, copy, paste into the brief) or add screenshots before running.`:''),dg.facts.thin);
  remember()}
 /* screenshots */
 async function shrink(file){const u=URL.createObjectURL(file);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});const k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85))}finally{URL.revokeObjectURL(u)}}
@@ -883,7 +919,7 @@ function buildPdf(){
  rect(0,PH-128,PW,128,'#bfe3ee');
  txt(M,PH-58,mode==='site'?'Shoal website acceptance report':'Shoal swarm report',11,true,'#4b5d66');
  txt(M,PH-86,I.name,24,true);
- txt(M,PH-108,`${mode==='site'&&site.url?site.url+'  |  ':''}${I.market||'Market not set'}  |  ${date}  |  ${state.agents.length} agents, ${state.snaps.length-1} rounds  |  ${state.mode==='live'?'Live AI audience ('+aiName()+')':'Offline engine'}`,9.5,false,'#4b5d66');
+ txt(M,PH-108,`${mode==='site'&&site.url?site.url+'  |  ':''}${I.market||'Market not set'}  |  ${date}  |  ${state.agents.length} agents, ${state.snaps.length-1} rounds  |  ${audienceLabel()}`,9.5,false,'#4b5d66');
  y=PH-128-22;
  txt(M,y-40,String(S.sig),48,true,'#d6127e');txt(M+tw(String(S.sig),48,true)+8,y-22,'/100 swarm signal',12,true);txt(M+tw(String(S.sig),48,true)+8,y-38,`Started at ${S.sig0}. 50 is neutral.`,10,false,'#4b5d66');
  y-=58;if(R.headline){para(R.headline,{size:13,bold:true,gap:3})}para(R.verdict,{size:11});
@@ -939,8 +975,10 @@ $('#printBtn').onclick=()=>{if(!state.report)return;$('#printMeta').textContent=
 
 /* ---------- consistency ---------- */
 function consistency(){if(!state.agents.length)return;const s0=state.snaps[0],vals=[];const rounds=state.snaps.length-1;
+ /* reruns weigh support and objections as credibly as this run's posts did (backed by the page or not) */
+ const cr=k=>{const ps=state.posts.filter(p=>p.a>=0&&(k>0?p.kind==='support':p.kind==='objection'));return ps.length?ps.reduce((t,p)=>t+(p.cred??.6),0)/ps.length:.6};const cS=cr(1),cO=cr(-1);
  for(let k=0;k<8;k++){const r=rng(state.seed+977*(k+1));const ag=state.agents.map((a,i)=>({...a,stance:s0[i]}));
-  for(let rd=1;rd<=rounds;rd++){state.events.filter(e=>e.round===rd).forEach(e=>applyEvent(e,ag,r));const ps=pickPosters(ag,r);ps.forEach(a=>{a.stance=clamp(a.stance+(r()-.5)*.1,-1,1)});influence(ag,ps.map(a=>({a:a.i,s:a.stance,w:a.inf})),r)}
+  for(let rd=1;rd<=rounds;rd++){state.events.filter(e=>e.round===rd).forEach(e=>applyEvent(e,ag,r));const ps=pickPosters(ag,r);ps.forEach(a=>{a.stance=clamp(a.stance+(r()-.5)*.1,-1,1)});influence(ag,ps.map(a=>({a:a.i,s:a.stance,w:a.inf,k:a.stance>.15?1:a.stance<-.15?-1:0,c:a.stance>.15?cS:cO})),r)}
   const m={},c={};ag.forEach(a=>{m[a.role]=(m[a.role]||0)+a.stance;c[a.role]=(c[a.role]||0)+1});for(const q in m)m[q]/=c[q];vals.push(signal(m))}
  const me=state.report?state.report.S.sig:signal(means(state.snaps[state.snaps.length-1]));const min=Math.min(...vals,me),max=Math.max(...vals,me);state.cons={min,max};
  $('#strip').innerHTML=vals.map(v=>`<i style="left:${v}%" title="Rerun: ${v}"></i>`).join('')+`<i class="me" style="left:${me}%" title="This run: ${me}"></i>`;
@@ -978,6 +1016,9 @@ $('#askF').onsubmit=async e=>{e.preventDefault();const q=$('#askI').value.trim()
 function renderAll(){renderScrub();drawSwarm();drawLines();drawGraph();renderFeed();renderQueue();renderWho()}
 
 /* ---------- live availability ---------- */
+function audienceLabel(){const own=state.posts.filter(p=>p.a>=0),ai=own.filter(p=>p.src==='ai').length;
+ if(state.mode!=='live'||!own.length)return'Offline engine';if(!ai)return`Offline engine (${aiName()} calls failed)`;
+ const pc=Math.round(100*ai/own.length);return pc>=90?`Live AI audience (${aiName()})`:`Mixed: ${pc}% of posts by ${aiName()}, the rest from templates`}
 function aiName(){return {claude:'Claude',groq:'Groq',gemini:'Gemini',anthropic:'Claude'}[prov]}
 function renderProv(){const opts=Object.entries(PROV).filter(([k])=>k!=='claude'||sample);
  $('#prov').innerHTML=opts.map(([k,v])=>`<option value="${k}">${esc(v.label)}</option>`).join('');$('#prov').value=prov;
