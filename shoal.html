@@ -27,6 +27,11 @@ button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
 button{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
 button.go{background:var(--mag);border-color:var(--mag);color:#fff}button:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+@media print{:root{color-scheme:light}body{background:#fff;color:#13242e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.woa-ribbon,.bench,.ev,.feedsec,#chatSec,footer,.rbtns,#dlSt,#recheck,.top .note{display:none!important}
+.top,.rep{background:#fff!important;padding:16px 0!important}.band{padding:12px 0!important}.panel{break-inside:avoid;border-color:#ccc}.print-only{display:block!important}
+.lists{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.rtop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+body{display:flex;flex-direction:column}.top{order:-2}.rep{order:-1}.two{grid-template-columns:minmax(0,1fr)!important}.two>.panel:first-child{display:none}.anal h2{font-size:22px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -183,7 +188,7 @@ button.go{background:var(--mag);border-color:var(--mag);color:#fff}button:disabl
 #lines .cur{stroke:var(--ink);stroke-opacity:.25;stroke-width:8}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band"><div class="wrap">
+<section class="band anal"><div class="wrap">
   <h2>How the crowd sees it, and how it moved</h2>
   <div class="two">
     <div class="panel"><h3>Knowledge graph</h3><p class="small" id="gnote"></p><div class="fig" id="gfig"><svg id="graph" role="img" aria-label="Entities extracted from the brief, linked to the idea"></svg></div></div>
@@ -206,7 +211,7 @@ button.go{background:var(--mag);border-color:var(--mag);color:#fff}button:disabl
 .post.news{background:var(--sea)}.post.news .av{background:var(--mag)}
 .empty{padding:28px;color:var(--mute)}
 </style>
-<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
+<section class="band feedsec" style="border-top:1px solid var(--rule)"><div class="wrap">
   <h2>What the agents said</h2>
   <div class="feedbar">
     <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="pulse" type="button">Pulse feed</button><button role="tab" aria-selected="false" data-t="forum" type="button">Forum threads</button></div>
@@ -228,6 +233,7 @@ button.go{background:var(--mag);border-color:var(--mag);color:#fff}button:disabl
 .lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
 .lists .panel ul{padding-left:1.1em;margin:.5em 0 0}.lists li{margin:.45em 0}
 .lists .who{display:block;font-size:13px;color:var(--mute)}
+.rbtns{display:flex;gap:8px;flex-wrap:wrap}.print-only{display:none}
 .cons{margin-top:20px}.strip{position:relative;height:34px;background:var(--bg);border-radius:17px;margin:10px 0 4px}
 .strip i{position:absolute;top:9px;width:16px;height:16px;border-radius:50%;background:var(--ink);opacity:.45;transform:translateX(-50%)}
 .strip i.me{background:var(--mag);opacity:1}
@@ -235,7 +241,8 @@ button.go{background:var(--mag);border-color:var(--mag);color:#fff}button:disabl
 @media(max-width:860px){.rtop,.lists{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band rep"><div class="wrap">
-  <div class="rowv" style="flex-wrap:wrap;gap:10px"><h2>Report</h2><button type="button" id="copy">Copy report</button></div>
+  <div class="rowv" style="flex-wrap:wrap;gap:10px"><h2>Report</h2><div class="rbtns"><button class="go" type="button" id="dlPdf">Download PDF</button><button type="button" id="printBtn">Print</button><button type="button" id="copy">Copy report</button></div></div>
+  <p class="small" id="dlSt" role="status"></p><p class="small print-only" id="printMeta"></p>
   <div class="rtop">
     <div>
       <div class="sig" id="sig">–<small>/100 swarm signal</small></div>
@@ -684,6 +691,78 @@ function renderReport(){const R=state.report;if(!R)return;const S=R.S;
 $('#copy').onclick=async()=>{const R=state.report;if(!R)return;const S=R.S;
  const md=`# ${state.idea.name}: swarm report\n\nSignal ${S.sig}/100 (start ${S.sig0}). ${R.verdict}\n\nGroup stances: ${ROLES.map(r=>r.name+' '+S.m[r.id].toFixed(2)).join('; ')}\n\nEvents: ${state.events.map(e=>e.t).join('; ')||'none'}\n\n## Pulls\n${R.strengths.map(o=>'- '+o.point+' ('+o.who+')').join('\n')}\n\n## Objections\n${R.objections.map(o=>'- '+o.point+' ('+o.who+')').join('\n')}\n\n## Second-order effects\n${R.second.map(t=>'- '+t).join('\n')}\n\n## Experiments\n${R.experiments.map(t=>'- '+t).join('\n')}\n\n## Riskiest assumptions\n${R.assumptions.map(t=>'- '+t).join('\n')}\n\n${state.cons?`Stability: reruns ranged ${state.cons.min}–${state.cons.max}.\n\n`:''}Simulated with Shoal (${state.mode}). A rehearsal, not a forecast.`;
  try{await navigator.clipboard.writeText(md);$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Copy blocked here'}setTimeout(()=>$('#copy').textContent='Copy report',1800)};
+
+
+/* ---------- PDF report (built in the browser, no libraries) ---------- */
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const pdfSafe=t=>String(t??'').replace(/₹\s?/g,'Rs ').replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...').replace(/×/g,'x').replace(/→/g,'->').replace(/[·•]/g,'-').replace(/[^\x20-\x7E]/g,'');
+const pesc=t=>t.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+const tw=(t,sz,b)=>{let w=0;for(const ch of t){const c=ch.charCodeAt(0);w+=(HW[c-32]||556)}return w*sz/1000*(b?1.06:1)};
+function buildPdf(){
+ const R=state.report,S=R.S,I=state.idea,PW=595,PH=842,M=50,CW=PW-2*M;const pages=[];let ops,y;
+ const rgb=(hex,st)=>{const n=parseInt(hex.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255].map(v=>(v/255).toFixed(3)).join(' ')+(st?' RG':' rg')};
+ const newPage=()=>{ops=[];pages.push(ops);y=PH-M};
+ const need=h=>{if(y-h<M+24)newPage()};
+ const txt=(x,yy,t,sz,b,col,anchor)=>{t=pdfSafe(t);if(anchor==='end')x-=tw(t,sz,b);ops.push(`${rgb(col||'#13242e')} BT /${b?'F2':'F1'} ${sz} Tf ${x.toFixed(1)} ${yy.toFixed(1)} Td (${pesc(t)}) Tj ET`)};
+ const wrap=(t,sz,b,mw)=>{const out=[];let cur='';for(const w of pdfSafe(t).split(/\s+/).filter(Boolean)){const tryL=cur?cur+' '+w:w;if(tw(tryL,sz,b)>mw&&cur){out.push(cur);cur=w}else cur=tryL}if(cur)out.push(cur);return out};
+ const para=(t,o={})=>{const sz=o.size||10.5,lh=sz*1.38,ind=o.indent||0,lines=wrap(t,sz,o.bold,CW-ind);lines.forEach((l,i)=>{need(lh);y-=lh;if(i===0&&o.bullet)txt(M+ind-10,y,'-',sz,false,'#a8551b');txt(M+ind,y,l,sz,o.bold,o.col)});y-=(o.gap??5)};
+ const rect=(x,yy,w,h,col)=>ops.push(`${rgb(col)} ${x.toFixed(1)} ${yy.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+ const line=(x1,y1,x2,y2,col,w)=>ops.push(`${rgb(col,1)} ${w||1} w ${x1.toFixed(1)} ${y1.toFixed(1)} m ${x2.toFixed(1)} ${y2.toFixed(1)} l S`);
+ const circ=(cx,cy,r,col,fill)=>{const k=.5523*r,f=n=>n.toFixed(1);ops.push(`${rgb(col,!fill)} 1.4 w ${f(cx+r)} ${f(cy)} m ${f(cx+r)} ${f(cy+k)} ${f(cx+k)} ${f(cy+r)} ${f(cx)} ${f(cy+r)} c ${f(cx-k)} ${f(cy+r)} ${f(cx-r)} ${f(cy+k)} ${f(cx-r)} ${f(cy)} c ${f(cx-r)} ${f(cy-k)} ${f(cx-k)} ${f(cy-r)} ${f(cx)} ${f(cy-r)} c ${f(cx+k)} ${f(cy-r)} ${f(cx+r)} ${f(cy-k)} ${f(cx+r)} ${f(cy)} c ${fill?'f':'S'}`)};
+ const head=t=>{need(40);y-=22;txt(M,y,t,14,true);y-=4;line(M,y,M+CW,y,'#dcdccb',.8);y-=8};
+ const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ newPage();
+ rect(0,PH-128,PW,128,'#bfe3ee');
+ txt(M,PH-58,'Shoal swarm report',11,true,'#4b5d66');
+ txt(M,PH-86,I.name,24,true);
+ txt(M,PH-108,`${I.market||'Market not set'}  |  ${date}  |  ${state.agents.length} agents, ${state.snaps.length-1} rounds  |  ${state.mode==='live'?'Live AI audience ('+aiName()+')':'Offline engine'}`,9.5,false,'#4b5d66');
+ y=PH-128-22;
+ txt(M,y-40,String(S.sig),48,true,'#d6127e');txt(M+tw(String(S.sig),48,true)+8,y-22,'/100 swarm signal',12,true);txt(M+tw(String(S.sig),48,true)+8,y-38,`Started at ${S.sig0}. 50 is neutral.`,10,false,'#4b5d66');
+ y-=58;if(R.headline){para(R.headline,{size:13,bold:true,gap:3})}para(R.verdict,{size:11});
+ head('Scorecard');
+ const D=[['Desirability',(S.m.cust+S.m.main)/2],['Investability',S.m.inv],['Channel pull',S.m.part],['Story strength',S.m.media],['Regulatory comfort',S.m.reg],['Rival calm',S.m.comp]];
+ D.forEach(([k,v])=>{const p=Math.round(50+50*v);need(20);y-=18;txt(M,y,k,10.5);rect(M+130,y-1,300,9,'#eef0e6');rect(M+130,y-1,300*p/100,9,p>=50?'#1f8a70':'#c0392b');line(M+130+150,y-3,M+130+150,y+10,'#13242e',.6);txt(M+CW,y,String(p),10.5,true,'#13242e','end')});
+ y-=6;para('50 is neutral. Rival calm is low when competitors feel threatened.',{size:9,col:'#4b5d66'});
+ head('How each group moved');
+ para('Average stance per group from -1 (opposed) to +1 (backing). Ring = start, dot = now.',{size:9,col:'#4b5d66'});
+ const gx0=M+150,gw=CW-210,gx=v=>gx0+(v+1)/2*gw;need(ROLES.length*22+26);
+ const top=y;[-1,-.5,0,.5,1].forEach(v=>{line(gx(v),top-4,gx(v),top-ROLES.length*22-6,v===0?'#a8551b':'#dcdccb',v===0?.8:.5);txt(gx(v),top-ROLES.length*22-18,(v>0?'+':'')+v,8,false,'#4b5d66',v===-1?undefined:v===1?'end':undefined)});
+ ROLES.forEach((r,i)=>{const yy=top-14-i*22,a=S.m0[r.id],b=S.m[r.id];txt(M,yy-3,r.name,10);line(gx(a),yy,gx(b),yy,'#9aa5a0',1.2);circ(gx(a),yy,4,'#9aa5a0',false);circ(gx(b),yy,4.5,r.col,true);txt(M+CW,yy-3,(b>=0?'+':'')+b.toFixed(2),10,true,'#13242e','end')});
+ y=top-ROLES.length*22-26;
+ if(state.events.length){head('World events');state.events.forEach(e=>para(`Before round ${e.round}: ${e.t}`,{bullet:true,indent:12}))}
+ const lst=(t,a,f)=>{head(t);if(!a.length)para('Nothing stood out in this run.',{col:'#4b5d66'});a.forEach(o=>para(f(o),{bullet:true,indent:12}))};
+ lst('What pulls people in',R.strengths,o=>o.point+(o.who?` (${o.who})`:''));
+ lst('Objections to answer',R.objections,o=>o.point+(o.who?` (${o.who})`:''));
+ lst('Second-order effects',R.second,t=>t);
+ lst('Experiments to run next',R.experiments,t=>t);
+ lst('Riskiest assumptions',R.assumptions,t=>t);
+ head('Is the signal stable?');para(state.cons?`Across 8 reruns of the opinion model the signal ranged ${state.cons.min} to ${state.cons.max}. Treat differences smaller than ${state.cons.max-state.cons.min} points as noise.`:'Stability check not run.');
+ const ps=state.posts.filter(p=>p.a>=0).slice(-10);
+ if(ps.length){head('Voices from the crowd');ps.forEach(p=>{const a=state.agents[p.a];para(`${a.name} (${ROLES[RI[a.role]].short}, round ${p.round}): ${p.text}`,{bullet:true,indent:12,size:10})})}
+ const ch=Object.entries(chats).filter(([k,L])=>L&&L.length);
+ if(ch.length){head('Questions to the crowd');ch.forEach(([k,L])=>{const nm=k==='report'?'ReportAgent':state.agents[+k].name;L.forEach(m=>para((m.me?'Q: ':nm+': ')+m.t,{indent:m.me?0:12,size:10,bold:!!m.me}))})}
+ head('Seed brief');para($('#seed').value,{size:9.5,col:'#4b5d66'});
+ head('Method and limits');para('Shoal is a multi-agent rehearsal tool from World of AI by planetAI LLP (world-of-ai.co.in/shoal.html). Agents are AI personas grouped as early customers, mainstream buyers, investors, partners, media, regulators and rivals. Each round some agents post; every agent reads a few posts weighted by reach and moves toward views close to its own. The signal is a weighted average of group stances (rivals shown, not counted). It shows possible reactions and objections; it does not forecast outcomes, and reruns will differ.',{size:9.5,col:'#4b5d66'});
+ // assemble
+ const N=pages.length,objs=[];objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+ objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+ const kids=[];pages.forEach((p,i)=>{const pid=5+i*2,cid=pid+1;kids.push(pid+' 0 R');
+  p.push(`${rgb('#4b5d66')} BT /F1 8 Tf ${M} 28 Td (${pesc(pdfSafe(I.name+' - Shoal swarm report - A rehearsal, not a forecast'))}) Tj ET`,`${rgb('#4b5d66')} BT /F1 8 Tf ${(PW-M-tw(`Page ${i+1} of ${N}`,8)).toFixed(1)} 28 Td (Page ${i+1} of ${N}) Tj ET`);
+  const body=p.join('\n');objs[pid]=`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cid} 0 R >>`;objs[cid]=`<< /Length ${body.length} >>\nstream\n${body}\nendstream`});
+ objs[2]=`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${N} >>`;
+ let out='%PDF-1.4\n';const off=[];for(let i=1;i<objs.length;i++){off[i]=out.length;out+=`${i} 0 obj\n${objs[i]}\nendobj\n`}
+ const xref=out.length;out+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('');
+ out+=`trailer\n<< /Size ${objs.length} /Root 1 0 R /Info << /Title (${pesc(pdfSafe('Shoal swarm report - '+I.name))}) /Producer (Shoal by World of AI) >> >>\nstartxref\n${xref}\n%%EOF`;
+ return out}
+function reportName(){const d=new Date(),dd=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return(`Shoal report - ${state.idea.name} - ${dd}`).replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim()+'.pdf'}
+let dlNS=null;
+$('#dlPdf').onclick=async()=>{const st=$('#dlSt');if(!state.report){st.textContent='Run a simulation first.';return}
+ let pdf;try{pdf=buildPdf()}catch(e){st.textContent='Could not build the PDF: '+(e.message||e);return}
+ const name=reportName(),blob=new Blob([pdf],{type:'application/pdf'});
+ if(dlNS){try{await dlNS.save({filename:name,data:blob});st.textContent='Saved '+name+'.'}catch(e){st.textContent=e.code==='declined'?'Download cancelled.':e.code==='host_unavailable'?'This app cannot save files; open the page in a browser to download.':'Download failed ('+(e.code||'error')+').'}return}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);st.textContent='Downloaded '+name+'.'};
+$('#printBtn').onclick=()=>{if(!state.report)return;$('#printMeta').textContent=`${state.idea.name}: ${state.idea.market||''}, ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}, ${state.agents.length} agents, ${state.snaps.length-1} rounds.`;try{window.print()}catch(e){$('#dlSt').textContent='Printing is blocked here; use Download PDF.'}};
+(async()=>{try{if(typeof claude!=='undefined'&&claude.use){dlNS=await claude.use('downloads');$('#printBtn').hidden=true}}catch(e){dlNS=null}})();
 
 /* ---------- consistency ---------- */
 function consistency(){if(!state.agents.length)return;const s0=state.snaps[0],vals=[];const rounds=state.snaps.length-1;

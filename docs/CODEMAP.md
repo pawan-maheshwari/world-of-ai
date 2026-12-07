@@ -13,6 +13,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `harmonia.html` | 219 KB | 2877 | 2 |
 | `index.html` | 180 KB | 1776 | 3 |
 | `green-llm.html` | 161 KB | 2468 |  |
+| `shoal.html` | 87 KB | 837 |  |
 | `origin-lens.html` | 86 KB | 1096 |  |
 | `assay.html` | 53 KB | 557 | 2 |
 | `range-studio.html` | 37 KB | 541 |  |
@@ -359,6 +360,40 @@ _(145 structural anchors, first 120 shown — grep for the rest)_
 - L2080 data `COOLS`
 - L2207 data `SEV`
 - functions (49): $@1164, fmt@1165, clamp@1177, readInputs@1179, physics@1196, scoreG@1210, scoreR@1219, scoreE1@1224, scoreE2@1230, scoreN@1236, grade@1240, levers@1245, delta@1247, scenarios@1274, buildActions@1334, pledge@1349, renderLedger@1366, renderFlow@1390, renderCompare@1412, renderDots@1441, renderTraj@1458, px@1461, py@1462, line@1472, renderGridFig@1507, renderRebound@1529, px@1533, py@1536, equilibrium@1558, renderAsym@1574, renderEq@1603, px@1643, py@1644, scoreModel@1718, computeModels@1731, renderModels@1754, px@1842, py@1843, kbAnswer@1936, kbPush@1960, kbAsk@1969, initKB@1976, toggle@1983, buildBoard@1992, agentValidate@2082, add@2084, agentSearch@2127, runAgent@2186, render@2311
+### `shoal.html`
+- L10 style
+- L39 style
+- L58 style
+- L65 h2 `Shoal`
+- L70 style
+- L153 style
+- L166 h2 `Change the world mid-run`
+- L181 style
+- L192 h2 `How the crowd sees it, and how it moved`
+- L199 style
+- L215 h2 `What the agents said`
+- L224 style
+- L244 h2 `Report`
+- L270 style
+- L281 section `chatSec`
+- L282 h2 `Question the crowd`
+- L295 style
+- L302 script
+- L310 data `ROLES`
+- L319 data `PERSONA`
+- L326 data `QUIRK`
+- L327 data `FIRST`
+- L328 data `LAST`
+- L330 data `THEMES`
+- L337 data `SENT`
+- L369 data `EXP`
+- L370 data `EVENTS`
+- L377 data `PRESETS`
+- L382 data `LIVE_KEY`
+- L401 data `STOP`
+- L414 data `PROV`
+- L419 data `KEY_STORE`
+- functions (79): $@304, esc@305, clamp@306, sleep@307, rng@308, loadPreset@388, outs@392, remember@394, stage@397, status@398, parseOffline@402, typeOf@408, keys@420, saveKeys@421, ready@423, wait@424, callKey@425, extractJSON@441, ask@442, askText@445, parseLive@448, spawn@463, snap@474, means@475, signal@476, word@477, applyEvent@480, pickPosters@481, influence@483, fill@486, offlinePosts@487, livePosts@493, runRound@506, offlineShock@522, liveShock@526, liveFail@529, run@535, renderQueue@566, drawSwarm@572, legendHTML@592, renderScrub@593, selectAgent@599, drawLines@605, drawGraph@621, tr@622, postHTML@638, renderFeed@640, stats@648, top@650, offlineReport@653, writeReport@667, arr@678, li@682, renderReport@683, pdfSafe@698, pesc@699, tw@700, buildPdf@701, rgb@703, newPage@704, need@705, txt@706, wrap@707, para@708, rect@709, line@710, circ@711, head@712, lst@733, reportName@757, consistency@768, renderWho@779, whoChanged@782, renderLog@787, offlineAnswer@790, renderAll@805, aiName@808, renderProv@809, liveNote@814
 ### `origin-lens.html`
 - L12 style
 - L209 style
