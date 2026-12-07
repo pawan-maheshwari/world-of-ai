@@ -11,7 +11,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `stotra-sangraha.html` | 1.7 MB | 1732 | 46 |
 | `meridian-test-agents.html` | 556 KB | 3571 | 4 |
 | `harmonia.html` | 219 KB | 2877 | 2 |
-| `index.html` | 178 KB | 1767 | 3 |
+| `index.html` | 180 KB | 1776 | 3 |
 | `green-llm.html` | 161 KB | 2468 |  |
 | `origin-lens.html` | 86 KB | 1096 |  |
 | `assay.html` | 53 KB | 557 | 2 |
@@ -279,40 +279,40 @@ _(145 structural anchors, first 120 shown — grep for the rest)_
 - functions (99): daysSince@1195, staleBadge@1199, staleCount@1205, toBand@1212, bandIndex@1219, bandAt@1220, weightedMean@1225, composite@1230, atlasComposite@1231, gatedBand@1251, rubricFor@1308, biggestLever@1309, renderReport@1317, renderVersions@1341, audio@1370, intervalFor@1401, ratioFor@1405, semisForScore@1406, toVoices@1410, sound@1416, renderStaff@1446, yFor@1450, buildGauge@1511, pol@1521, arc@1522, paintGauge@1550, judgeEndpoint@1574, randomTag@1576, median@1585, validateVerdict@1596, str@1605, judgeOnce@1617, scoreViaAI@1641, scoreLocally@1694, escapeHtml@1721, optimizeLocally@1724, has@1726, renderOptimized@1747, done@1761, runId@1767, renderResult@1770, renderAtlas@1872, dots@1909, renderEthics@1910, fmtDate@1935, renderRoadmap@1937, clampScore@1968, liveCheck@1970, initLiveCheck@2009, evalRow@2071, evalMetrics@2076, unsafe@2081, flag@2082, pct@2089, renderEvalOut@2090, runEvalLocal@2137, runEvalJudge@2146, pack@2232, packW@2233, packFloor@2234, packLabel@2235, packRef@2236, canonical@2247, sha256hex@2252, sealReading@2258, b64urlEncode@2288, b64urlDecode@2291, encodeReading@2296, decodeReading@2303, permalinkFor@2314, restoreFromHash@2317, krippendorffInterval@2338, ratingSets@2360, irrReport@2367, makePerturbationProbe@2374, calibrationSVG@2395, x@2398, sparkline@2438, x@2442, historyBlock@2449, parseBatch@2475, csvCell@2486, batchCSV@2490, renderBatch@2502, batchRow@2542, runBatch@2549, worker@2566, setTab@2585, copyText@2595, ok@2596, paint@2605, renderEvalPlaceholder@2715, recentChanges@2719, checkAnnouncements@2754, wireBanner@2785, initBanner@2800, initVisitors@2827, animateCount@2843, step@2845
 ### `index.html`
 - L11 style
-- L501 script
-- L504 section `nav`
-- L519 section `links`
-- L546 section `top`
-- L571 div# `panel`
-- L586 section `atlas`
-- L598 section `premium`
-- L637 section `heritage`
-- L641 h2 `Keeping religious artifacts relevant in the age of AI.`
-- L673 section `horizon`
-- L685 section `about`
-- L689 h2 `A small studio drawing a bigger map of who gets to use AI.`
-- L752 section `mission`
-- L760 h2 `AI for every planet.`
-- L813 section `contact`
-- L898 div# `modalBack`
-- L906 div# `modalBody`
-- L910 script
-- L912 data `BEACONS`
-- L1014 data `THEMES`
-- L1212 data `BOT_AV`
-- L1217 data `BOT_INTENTS`
-- L1241 data `BOT_FALLBACK`
-- L1288 data `SHARE_URL`
-- L1289 data `SHARE_TEXT`
-- L1316 data `COUNTER`
-- L1344 data `MODALS`
-- L1402 script
-- L1405 data `THREE_URL`
-- L1408 data `DATA`
-- L1411 data `KEY`
-- L1494 data `ADD`
-- L1630 data `FILTERS`
-- functions (68): renderRows@968, selectBeacon@991, PTS@1029, ll@1033, rot@1037, slerp@1043, resize@1047, hudCoord@1055, draw@1067, loop@1138, pos@1153, animateTo@1173, onScroll@1190, setTheme@1199, hit@1213, botReply@1242, esc@1246, botScroll@1247, addMsg@1248, clearChips@1253, addChips@1254, typing@1260, botSend@1262, openBot@1275, closeBot@1282, copyLink@1290, done@1292, fb@1293, doShare@1296, fmtCount@1317, animateCount@1318, initVisitors@1323, openModal@1375, closeModal@1376, $@1406, h@1413, open3D@1417, close3D@1439, cssColor@1455, ll2v@1459, fmtLL@1463, hash@1468, vnoise@1469, fbm@1475, glowTex@1476, build@1485, counts@1621, resize@1623, inFilter@1631, buildFilters@1632, visibleOrder@1645, select@1646, deselect@1664, step@1665, flyTo@1667, startTour@1676, run@1678, stopTour@1682, bindInput@1687, end@1698, dist2@1703, clampPh@1713, zoom@1714, setPtr@1715, pick@1716, hoverPick@1720, facing@1723, loop@1724
+- L503 script
+- L506 section `nav`
+- L521 section `links`
+- L549 section `top`
+- L574 div# `panel`
+- L589 section `atlas`
+- L601 section `premium`
+- L640 section `heritage`
+- L644 h2 `Keeping religious artifacts relevant in the age of AI.`
+- L676 section `horizon`
+- L688 section `about`
+- L692 h2 `A small studio drawing a bigger map of who gets to use AI.`
+- L755 section `mission`
+- L763 h2 `AI for every planet.`
+- L816 section `contact`
+- L902 div# `modalBack`
+- L910 div# `modalBody`
+- L914 script
+- L916 data `BEACONS`
+- L1022 data `THEMES`
+- L1220 data `BOT_AV`
+- L1225 data `BOT_INTENTS`
+- L1250 data `BOT_FALLBACK`
+- L1297 data `SHARE_URL`
+- L1298 data `SHARE_TEXT`
+- L1325 data `COUNTER`
+- L1353 data `MODALS`
+- L1411 script
+- L1414 data `THREE_URL`
+- L1417 data `DATA`
+- L1420 data `KEY`
+- L1503 data `ADD`
+- L1639 data `FILTERS`
+- functions (68): renderRows@976, selectBeacon@999, PTS@1037, ll@1041, rot@1045, slerp@1051, resize@1055, hudCoord@1063, draw@1075, loop@1146, pos@1161, animateTo@1181, onScroll@1198, setTheme@1207, hit@1221, botReply@1251, esc@1255, botScroll@1256, addMsg@1257, clearChips@1262, addChips@1263, typing@1269, botSend@1271, openBot@1284, closeBot@1291, copyLink@1299, done@1301, fb@1302, doShare@1305, fmtCount@1326, animateCount@1327, initVisitors@1332, openModal@1384, closeModal@1385, $@1415, h@1422, open3D@1426, close3D@1448, cssColor@1464, ll2v@1468, fmtLL@1472, hash@1477, vnoise@1478, fbm@1484, glowTex@1485, build@1494, counts@1630, resize@1632, inFilter@1640, buildFilters@1641, visibleOrder@1654, select@1655, deselect@1673, step@1674, flyTo@1676, startTour@1685, run@1687, stopTour@1691, bindInput@1696, end@1707, dist2@1712, clampPh@1722, zoom@1723, setPtr@1724, pick@1725, hoverPick@1729, facing@1732, loop@1733
 ### `green-llm.html`
 - L10 style
 - L356 style
