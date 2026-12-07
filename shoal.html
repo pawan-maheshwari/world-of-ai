@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shoal idea simulator</title>
+<meta name="claude:search" content="A MiroFish-style multi-agent simulator for rehearsing a startup idea. Paste a brief; a swarm of AI personas (customers, investors, partners, media, regulators, rivals) posts and argues over several rounds while their stances drift on a live chart. Inject world events, read a scored report with objections and experiments, and chat with any agent. Looks like a survey map with sea-blue bands and magenta routes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working instrument, calm and exact; it rehearses, it does not predict.
+   IDEA: a survey map of a crowd: stance is the terrain, each agent a sounding, drift is the route.
+   PICTURE: the swarm chart, agents as dots in role lanes gliding between Opposed and Backing each round.
+   COLOUR and TYPE: survey-map card, land #fbfbf2, sea #bfe3ee, contour brown, route magenta; Overpass 800 + Overpass.
+   LAYOUT: controls in a legend-like margin panel, swarm fills the rest; analysis, feed, report and chat follow as bands. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#143440);--ink:light-dark(#13242e,#e3ecee);--mute:light-dark(#4b5d66,#9db2b9);--rule:light-dark(#dcdccb,#24434f);--card:light-dark(#ffffff,#112a34);--contour:light-dark(#a8551b,#d48a52);--mag:light-dark(#d6127e,#ff5aac)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fbfbf2;--sea:#bfe3ee;--ink:#13242e;--mute:#4b5d66;--rule:#dcdccb;--card:#ffffff;--contour:#a8551b;--mag:#d6127e}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,32px)}h3{font-size:17px;line-height:1.3}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.small{font-size:13px;color:var(--mute)}p{margin:.4em 0}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
+button.go{background:var(--mag);border-color:var(--mag);color:#fff}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.woa-ribbon{background:#05070F;border-bottom:1px solid #1E2440}
+.woa-in{max-width:1080px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:500 11px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;color:#9AA6C2}
+.woa-in a{color:#E8B85C;text-decoration:none;border-bottom:1px solid rgba(232,184,92,.35)}
+.woa-in a:hover{border-bottom-color:#E8B85C}
+.woa-mark{width:15px;height:15px;flex:none}
+.woa-here{font-weight:700;color:inherit}
+.woa-sep{opacity:.45}
+.woa-right{margin-left:auto;display:flex;gap:10px;row-gap:4px;align-items:center;flex-wrap:wrap}
+@media (max-width:620px){.woa-right{margin-left:0;width:100%}}
+</style>
+<div class="woa-ribbon">
+  <div class="woa-in">
+    <svg class="woa-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/><ellipse cx="50" cy="50" rx="45" ry="13" fill="none" stroke="currentColor" stroke-width="4" opacity=".55"/><circle cx="50" cy="50" r="9" fill="#E8B85C"/></svg>
+    <span>A <a href="https://world-of-ai.co.in/">World&nbsp;of&nbsp;AI</a> product<span class="woa-sep"> · </span>planetAI&nbsp;LLP</span>
+    <span class="woa-right"><a href="https://world-of-ai.co.in/">⌂&nbsp;Home</a><span class="woa-sep">·</span><a href="https://world-of-ai.co.in/#3d" title="Explore the World of AI in 3D">◈&nbsp;3D&nbsp;World</a><span class="woa-sep">·</span><a href="https://world-of-ai.co.in/green-llm.html">GREEN‑LLM</a><span class="woa-sep">·</span><a href="https://world-of-ai.co.in/harmonia.html">HARMONIA</a><span class="woa-sep">·</span><a href="https://world-of-ai.co.in/assay.html">Assay</a><span class="woa-sep">·</span><a href="https://world-of-ai.co.in/origin-lens.html">Origin&nbsp;Lens</a><span class="woa-sep">·</span><a href="https://world-of-ai.co.in/range-studio.html">Range&nbsp;Studio</a><span class="woa-sep">·</span><a href="https://world-of-ai.co.in/meridian-test-agents.html">Meridian&nbsp;Test&nbsp;Agents</a><span class="woa-sep">·</span><a href="https://world-of-ai.co.in/stotra-sangraha.html">Stotra&nbsp;Sangraha</a><span class="woa-sep">·</span><b class="woa-here" aria-current="page">Shoal</b></span>
+  </div>
+</div>
+
+<style>
+.top{background:var(--sea);padding-bottom:0;display:flow-root}
+.top h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}
+.top p.lede{max-width:62ch;font-size:17px;margin-top:12px}
+.top .note{margin-top:8px}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Shoal</h1>
+  <p class="lede">Paste a startup idea. A crowd of AI agents (early customers, mainstream buyers, investors, partners, media, regulators and rivals) argues about it over several rounds. Watch each group drift, add world events, then question any agent.</p>
+  <p class="small note">A rehearsal tool in the spirit of MiroFish. It shows possible reactions and objections. It does not forecast outcomes, and reruns will differ.</p>
+</div></header>
+
+<style>
+.bench{background:linear-gradient(var(--sea) 0 90px,var(--bg) 90px)}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.ctl label{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}
+.ctl label:first-child{margin-top:0}
+.ctl textarea,.ctl select,.ctl input[type=text],.ctl input[type=password]{width:100%;border:1px solid var(--rule);border-radius:8px;background:var(--bg);padding:10px}
+.ctl textarea{min-height:170px;resize:vertical;line-height:1.45}
+.ctl input[type=range]{width:100%;accent-color:var(--mag);min-height:32px}
+.rowv{display:flex;justify-content:space-between;align-items:baseline}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--mag);margin-top:2px;flex:none}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.aiset{margin-top:14px;border:1px solid var(--rule);border-radius:10px;padding:4px 12px 12px}
+.aiset summary{cursor:pointer;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
+.aiset[open] summary{margin-bottom:4px}
+#keySt.ok{color:#1f8a70}#keySt.bad{color:#c0392b}
+.pipe{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-bottom:6px}
+.pipe span{display:flex;align-items:center;gap:6px;color:var(--mute)}
+.pipe span::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--mute)}
+.pipe span.on{color:var(--ink);font-weight:600}.pipe span.on::before{border-color:var(--mag);background:var(--mag);animation:pulse 1s infinite alternate}
+.pipe span.done{color:var(--ink)}.pipe span.done::before{background:var(--ink);border-color:var(--ink)}
+@keyframes pulse{to{opacity:.35}}
+#status{font-size:14px;min-height:22px;color:var(--mute)}
+#swfig{min-height:440px}
+#swarm .cl{stroke:var(--contour);stroke-opacity:.35;stroke-dasharray:3 5}
+#swarm .c0{stroke:var(--contour);stroke-opacity:.7}
+#swarm .lane{stroke:var(--rule)}
+#swarm .ln{fill:var(--ink);font-size:13px;font-weight:600}
+#swarm .ax{fill:var(--mute);font-size:13px}
+#swarm .dot{transition:transform .7s cubic-bezier(.3,.7,.2,1);cursor:pointer;stroke:var(--card);stroke-width:1}
+#swarm .dot.sel{stroke:var(--mag);stroke-width:3}
+#swarm .mean{stroke:var(--mag);stroke-width:2.5}#swarm .m0{fill:none;stroke:var(--mag);stroke-width:1.5}
+#swarm .drift{stroke:var(--mag);stroke-width:1.5;stroke-opacity:.6}
+.scrub{display:flex;gap:12px;align-items:center;margin-top:8px}
+.scrub input{flex:1;accent-color:var(--mag);min-height:44px}
+.scrub output{white-space:nowrap;font-weight:600;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:6px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend b{font-variant-numeric:tabular-nums}
+#card{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px;font-size:15px}
+#card:empty{display:none}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.stage{order:-1}#swfig{min-height:400px}}
+</style>
+<section class="band bench"><div class="wrap grid">
+  <form class="panel ctl" id="ctl" autocomplete="off">
+    <label for="preset">Start from a sample idea</label>
+    <select id="preset"></select>
+    <label for="seed">Seed brief</label>
+    <textarea id="seed" spellcheck="true"></textarea>
+    <label for="market">Market</label>
+    <input type="text" id="market">
+    <label for="nAg"><span class="rowv"><span>Agents</span><output id="nAgO"></output></span></label>
+    <input type="range" id="nAg" min="21" max="120" step="7" value="63">
+    <label for="nRd"><span class="rowv"><span>Rounds</span><output id="nRdO"></output></span></label>
+    <input type="range" id="nRd" min="2" max="8" value="5">
+    <div class="chk"><input type="checkbox" id="live"><label for="live" style="margin:0;font-weight:400">Use a live AI audience<br><span class="small" id="liveNote">Checking which AI is available here…</span></label></div>
+    <details class="aiset" id="aiset">
+      <summary>AI audience settings</summary>
+      <label for="prov">AI that plays the audience</label>
+      <select id="prov"></select>
+      <div id="keyBox">
+        <label for="apikey">API key</label>
+        <input type="password" id="apikey" autocomplete="off" spellcheck="false" placeholder="Paste your key">
+        <label for="model">Model</label>
+        <input type="text" id="model" spellcheck="false">
+        <p class="small" id="keyHelp"></p>
+      </div>
+      <div class="btns" style="margin-top:10px"><button type="button" id="saveKey">Save and test</button><button type="button" id="forgetKey">Forget key</button></div>
+      <p class="small" id="keySt" role="status"></p>
+    </details>
+    <div class="btns"><button class="go" id="run" type="submit">Run simulation</button><button type="button" id="stop" disabled>Stop</button></div>
+  </form>
+  <div class="panel stage">
+    <div class="pipe" id="pipe"><span data-s="graph">Build graph</span><span data-s="spawn">Spawn agents</span><span data-s="rounds">Run rounds</span><span data-s="report">Write report</span></div>
+    <div id="status" role="status" aria-live="polite"></div>
+    <div class="fig" id="swfig"><svg id="swarm" role="img" aria-label="Agents by role, placed from opposed to backing"><g id="swbg"></g><g id="swmean"></g><g id="swdots"></g></svg></div>
+    <div class="scrub"><button type="button" id="play" aria-label="Replay rounds">Replay</button><input type="range" id="rd" min="0" max="5" value="5" aria-label="Round shown"><output id="rdO"></output></div>
+    <div class="legend" id="legend"></div>
+    <div id="card"></div>
+  </div>
+</div></section>
+
+<style>
+.ev{border-top:1px solid var(--rule)}
+.evgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-weight:400;font-size:15px;border-color:var(--rule);background:var(--card)}
+.chips button:hover{border-color:var(--mag)}
+.cust{display:flex;gap:8px;margin-top:12px}.cust input{flex:1;border:1px solid var(--rule);border-radius:8px;background:var(--card);padding:10px}
+#queue{list-style:none;padding:0;margin:0}
+#queue li{padding:8px 0;border-bottom:1px solid var(--rule);display:flex;gap:10px;justify-content:space-between;align-items:baseline}
+#queue li span{color:var(--mute);font-size:14px;white-space:nowrap}
+@media(max-width:700px){.evgrid{grid-template-columns:minmax(0,1fr)}.cust{flex-wrap:wrap}}
+</style>
+<section class="band ev"><div class="wrap">
+  <h2>Change the world mid-run</h2>
+  <p class="small">Events reach the crowd as news before the next round. Add one or more, then run another round to see who moves.</p>
+  <div class="evgrid">
+    <div>
+      <div class="chips" id="evChips"></div>
+      <div class="cust"><input type="text" id="evText" aria-label="Describe your own event" placeholder="Describe your own event, e.g. Central bank raises rates by 1%"><button type="button" id="evAdd">Add event</button></div>
+    </div>
+    <div>
+      <h3>Event log</h3>
+      <ul id="queue"></ul>
+      <div class="btns"><button class="go" type="button" id="more">Run one more round</button></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:16px}
+#gfig{min-height:380px}#lfig{min-height:380px}
+#graph .edge{stroke:var(--rule);stroke-width:1.2}#graph .rel{stroke:var(--contour);stroke-opacity:.6;stroke-dasharray:4 3}
+#graph text{font-size:12px;fill:var(--ink)}#graph .cen{fill:var(--mag)}#graph .cent{fill:#fff;font-weight:800;font-size:13px}
+#lines .grid{stroke:var(--rule)}#lines .zero{stroke:var(--contour);stroke-opacity:.6}
+#lines text{font-size:12px;fill:var(--mute)}#lines .evl{stroke:var(--mag);stroke-dasharray:4 4}#lines .evt{fill:var(--mag);font-weight:600}
+#lines .cur{stroke:var(--ink);stroke-opacity:.25;stroke-width:8}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>How the crowd sees it, and how it moved</h2>
+  <div class="two">
+    <div class="panel"><h3>Knowledge graph</h3><p class="small" id="gnote"></p><div class="fig" id="gfig"><svg id="graph" role="img" aria-label="Entities extracted from the brief, linked to the idea"></svg></div></div>
+    <div class="panel"><h3>Average stance by group, round by round</h3><p class="small">Up is backing, down is opposed. Magenta lines mark events.</p><div class="fig" id="lfig"><svg id="lines" role="img" aria-label="Average stance per group over rounds"></svg></div><div class="legend" id="legend2"></div></div>
+  </div>
+</div></section>
+
+<style>
+.feedbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.tabs{display:flex;border:1.5px solid var(--ink);border-radius:22px;overflow:hidden}
+.tabs button{border:0;border-radius:0}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.feedbar select{border:1px solid var(--rule);border-radius:8px;background:var(--card);padding:10px;min-height:44px}
+#feed{max-height:720px;overflow-y:auto;border:1px solid var(--rule);border-radius:14px;background:var(--card)}
+.post{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:14px 16px;border-bottom:1px solid var(--rule)}
+.post.reply{margin-left:28px;border-left:2px solid var(--rule)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+.meta{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:0 10px}.meta b{color:var(--ink)}
+.tx{margin:.2em 0;overflow-wrap:anywhere}
+.tag{font-size:13px;color:var(--mute)}.tag.objection{color:#c0392b}.tag.support{color:#1f8a70}
+.post.news{background:var(--sea)}.post.news .av{background:var(--mag)}
+.empty{padding:28px;color:var(--mute)}
+</style>
+<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>What the agents said</h2>
+  <div class="feedbar">
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="pulse" type="button">Pulse feed</button><button role="tab" aria-selected="false" data-t="forum" type="button">Forum threads</button></div>
+    <select id="fRole" aria-label="Show posts from"><option value="">Everyone</option></select>
+    <span class="small" id="fCount"></span>
+  </div>
+  <div id="feed"></div>
+</div></section>
+
+<style>
+.rep{background:var(--sea)}
+.rtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;margin-top:16px;align-items:start}
+.sig{font-size:clamp(64px,10vw,112px);font-weight:800;line-height:.9;color:var(--mag);font-variant-numeric:tabular-nums}
+.sig small{font-size:18px;color:var(--ink);font-weight:600;margin-left:6px}
+#verdict{font-size:18px;max-width:52ch}
+.meter{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em;gap:10px;align-items:center;padding:7px 0;font-size:15px}
+.meter .tr{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}.meter .tr i{display:block;height:100%;border-radius:6px}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.lists .panel ul{padding-left:1.1em;margin:.5em 0 0}.lists li{margin:.45em 0}
+.lists .who{display:block;font-size:13px;color:var(--mute)}
+.cons{margin-top:20px}.strip{position:relative;height:34px;background:var(--bg);border-radius:17px;margin:10px 0 4px}
+.strip i{position:absolute;top:9px;width:16px;height:16px;border-radius:50%;background:var(--ink);opacity:.45;transform:translateX(-50%)}
+.strip i.me{background:var(--mag);opacity:1}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.rtop,.lists{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band rep"><div class="wrap">
+  <div class="rowv" style="flex-wrap:wrap;gap:10px"><h2>Report</h2><button type="button" id="copy">Copy report</button></div>
+  <div class="rtop">
+    <div>
+      <div class="sig" id="sig">–<small>/100 swarm signal</small></div>
+      <p id="verdict"></p>
+      <p class="small" id="rsrc"></p>
+    </div>
+    <div class="panel" id="meters"></div>
+  </div>
+  <div class="lists">
+    <div class="panel"><h3>What pulls people in</h3><ul id="lPull"></ul></div>
+    <div class="panel"><h3>Objections to answer</h3><ul id="lObj"></ul></div>
+    <div class="panel"><h3>Second-order effects</h3><ul id="lSec"></ul></div>
+  </div>
+  <div class="lists" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+    <div class="panel"><h3>Experiments to run next</h3><ul id="lExp"></ul></div>
+    <div class="panel"><h3>Riskiest assumptions</h3><ul id="lAss"></ul></div>
+  </div>
+  <div class="panel cons">
+    <div class="rowv" style="flex-wrap:wrap;gap:10px"><h3>Is the signal stable?</h3><button type="button" id="recheck">Rerun 8 times</button></div>
+    <div class="strip" id="strip"></div><div class="scale"><span>0 pushes back</span><span>50</span><span>100 leans in</span></div>
+    <p class="small" id="consTxt">Reruns the opinion model with the same agents and events but different random seeds, to show how much of the signal is noise.</p>
+  </div>
+</div></section>
+
+<style>
+.chat{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;margin-top:16px;align-items:start}
+.chat select{width:100%;border:1px solid var(--rule);border-radius:8px;background:var(--card);padding:10px;min-height:44px}
+#log{min-height:260px;max-height:520px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:16px}
+.msg{max-width:78%;padding:10px 14px;border-radius:14px;background:var(--bg);overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:var(--ink);color:var(--bg)}
+.msg .by{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+.ask{display:flex;gap:8px;border-top:1px solid var(--rule);padding:12px}.ask input{flex:1;border:1px solid var(--rule);border-radius:8px;background:var(--bg);padding:10px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sugg button{font-weight:400;font-size:14px;border-color:var(--rule);min-height:40px}
+@media(max-width:860px){.chat{grid-template-columns:minmax(0,1fr)}.msg{max-width:92%}}
+</style>
+<section class="band" id="chatSec"><div class="wrap">
+  <h2>Question the crowd</h2>
+  <div class="chat">
+    <div>
+      <label for="who" style="font-weight:600;font-size:14px">Talk to</label>
+      <select id="who"></select>
+      <p class="small" id="whoNote"></p>
+      <div class="sugg" id="sugg"></div>
+    </div>
+    <div class="panel" style="padding:0"><div id="log" aria-live="polite"></div>
+      <form class="ask" id="askF"><input id="askI" aria-label="Your question" placeholder="Ask why, what would change their mind, what price works…"><button class="go" type="submit">Ask</button></form></div>
+  </div>
+</div></section>
+
+<style>footer{border-top:1px solid var(--rule)}footer a{color:var(--ink)}footer p{max-width:80ch}</style>
+<footer class="band small"><div class="wrap">
+  <p>How it works: the brief becomes a small knowledge graph and seven persona groups with starting attitudes. Each round, a share of agents posts; every agent reads a few posts weighted by the author's reach and moves toward views close enough to its own (a bounded-confidence opinion model). Events shift groups directly. With a live AI audience on (Claude inside the Claude app, or your own Groq, Gemini or Anthropic key on the website), the AI writes the graph, posts, report and chat; the scores always come from the simulation, never from the model's say-so. Keys stay in your browser and go only to the provider you chose.</p>
+  <p>Offline mode uses template posts and keyword extraction, so text is repetitive by design. Sample ideas are invented. Treat every output as a hypothesis to test with real people.</p>
+  <p>Shoal is a <a href="https://world-of-ai.co.in/">World of AI</a> product by planetAI LLP, built by <a href="https://www.linkedin.com/in/pawan-maheshwari-4b9b4715" rel="noopener">Pawan Maheshwari</a>.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+const ROLES=[
+ {id:'cust',name:'Early customers',short:'Early',w:.25,col:'#1f8a70',prior:.25,inf:1,share:.2},
+ {id:'main',name:'Mainstream buyers',short:'Mainstream',w:.25,col:'#3f6fd8',prior:-.05,inf:.8,share:.3},
+ {id:'inv',name:'Investors',short:'Investors',w:.2,col:'#a8551b',prior:-.1,inf:1.6,share:.12},
+ {id:'part',name:'Partners and channels',short:'Partners',w:.1,col:'#c98700',prior:.05,inf:1.2,share:.1},
+ {id:'media',name:'Analysts and media',short:'Media',w:.1,col:'#2a9fc1',prior:0,inf:2.2,share:.08},
+ {id:'reg',name:'Regulators',short:'Regulators',w:.1,col:'#7a64a8',prior:-.15,inf:1.8,share:.06},
+ {id:'comp',name:'Competitors',short:'Rivals',w:0,col:'#c0392b',prior:-.5,inf:1.4,share:.14}];
+const RI=Object.fromEntries(ROLES.map((r,i)=>[r.id,i]));
+const PERSONA={cust:['owner of a small business with a daily pain this targets','time-poor professional who tries new apps early','power user of the current workaround','community organiser who recommends tools to peers'],
+ main:['careful buyer who waits for reviews','price-sensitive household decision maker','user happy with the status quo','person who adopts what friends adopt'],
+ inv:['seed investor focused on unit economics','angel who backs local founders','VC partner hunting category leaders','corporate venture arm scout'],
+ part:['distributor looking for new margin','platform partnerships lead','bank or telco product manager','reseller with an existing customer base'],
+ media:['tech journalist','industry analyst','popular LinkedIn commentator','podcast host who covers startups'],
+ reg:['data protection official','consumer protection regulator','sector policy adviser'],
+ comp:['product head at the market incumbent','founder of a rival startup','strategy lead at an adjacent platform']};
+const QUIRK=['budget-conscious','risk-averse','data-driven','early adopter','community-minded','short on time','sceptical of AI claims','loyal to current tools'];
+const FIRST=['Thabo','Naledi','Sipho','Ayesha','Pieter','Lerato','Ravi','Zanele','Jonathan','Fatima','Kagiso','Priya','Mandla','Chloe','Tariq','Nomsa','Arjun','Elena','Bongani','Sarah','Wei','Amara','Johan','Keabetswe','Meera','Lindiwe','David','Yusuf','Anika','Themba','Grace','Kofi','Lucia','Hannah','Musa','Nikhil'];
+const LAST='MKDNPSVBRTZLCOGH';
+
+const THEMES={cust:{pos:['time saved','fair price','easy to start','word of mouth'],neg:['price','trust','habit','onboarding friction']},
+ main:{pos:['friends use it','simple','time saved'],neg:['unclear value','privacy','wait and see','price']},
+ inv:{pos:['big market','good timing'],neg:['unit economics','moat','regulatory drag']},
+ part:{pos:['new revenue','distribution fit'],neg:['margin share','integration cost']},
+ media:{pos:['fresh story','word of mouth'],neg:['hype','past failures']},
+ reg:{pos:['inclusion'],neg:['data protection','consumer protection']},
+ comp:{pos:['validates market'],neg:['copy feature','price war','distribution lock']}};
+const SENT={'time saved':"If {idea} really cuts the {kw} admin I do every week, I'm in. Time is what I'm short of.",
+ 'fair price':"{price} feels fair for what {idea} does. Cheaper than what I lose today.",
+ 'easy to start':"Tried the {idea} demo. Five minutes, no training, and it handled {kw} fine.",
+ 'word of mouth':"Two people I trust already use {idea}. That counts for more than any ad.",
+ 'friends use it':"Seeing friends use {idea} for {kw}. Might give it a go this month.",
+ 'simple':"Finally something for {kw} that doesn't need a manual. {idea} keeps it simple.",
+ 'big market':"The {kw} space is large and underserved. {idea} has a real wedge if they execute.",
+ 'good timing':"Timing works for {idea}: habits around {kw} have shifted in the last two years.",
+ 'new revenue':"We could bundle {idea} into our offer and earn on every {kw} transaction.",
+ 'distribution fit':"{idea} plugs into channels we already run. Low effort for us to trial.",
+ 'fresh story':"{idea} is a fresh angle on {kw}. Worth a feature if early numbers hold.",
+ 'inclusion':"If {idea} widens access to {kw} for people left out today, that serves the public.",
+ 'validates market':"Annoying to admit, but {idea} proves there is demand in {kw}.",
+ 'price':"{price} is steep for {idea}. Show me the saving in month one or I won't switch.",
+ 'trust':"Who is behind {idea}? Handing my {kw} data to a new startup needs proof first.",
+ 'habit':"My current way of handling {kw} is clunky but it works. {idea} has to be ten times better.",
+ 'onboarding friction':"Signed up for {idea} and got stuck on setup. Lost me before I saw any value.",
+ 'unclear value':"Read the {idea} pitch twice. Still not sure what problem it solves for me.",
+ 'privacy':"What happens to my data on {idea}? Nothing in the pitch on that.",
+ 'wait and see':"I'll wait a year and see if {idea} is still around before I try it.",
+ 'unit economics':"Acquiring {kw} customers is expensive. How does {idea} make money per user at {price}?",
+ 'moat':"What stops an incumbent copying {idea} in one quarter? I don't see a moat yet.",
+ 'regulatory drag':"{kw} is regulated. {idea} could burn its runway on compliance.",
+ 'copy feature':"We can ship {idea}'s main feature in a sprint and give it away to our base.",
+ 'price war':"If {idea} takes share in {kw}, we cut price. They can't outlast our balance sheet.",
+ 'distribution lock':"{idea} needs channels we already control. Good luck getting through.",
+ 'data protection':"{idea} processes personal data. Consent, storage and breach plans must be clear before scale.",
+ 'consumer protection':"Pricing and terms for {idea} must be plain for ordinary users of {kw}.",
+ 'margin share':"{idea} wants a cut of our {kw} margin. That's a hard sell to our board.",
+ 'integration cost':"Integrating {idea} with our systems is months of work for an unproven partner.",
+ 'hype':"Another AI-flavoured pitch in {kw}. {idea} needs numbers, not adjectives.",
+ 'past failures':"Others tried this in {kw} and folded. What is different about {idea}?"};
+const EXP={'price':'Run a price test: two landing pages at different prices, compare sign-up rates.','trust':'Add proof (named pilot users, a security page, a refund promise) and measure the conversion change.','habit':'Run a concierge pilot: 10 users do the job the old way and your way; time both.','onboarding friction':'Watch 5 first-time users set up and cut every step where they stall.','unclear value':'Rewrite the one-line value proposition and test it with 20 target users.','privacy':'Publish a plain-language data promise and test whether it lifts sign-ups.','wait and see':'Offer a free first month with a referral reward; track week-4 activation.','unit economics':'Run a small paid campaign to measure real acquisition cost and payback before raising.','moat':'Name one data or network effect that compounds; check whether early users create it.','regulatory drag':'Map the licences and rules per market with a compliance adviser before launch.','copy feature':'Focus on a segment incumbents ignore; get 10 paying users there.','price war':'Find a value metric rivals cannot match on price alone.','distribution lock':'Test one alternative channel (direct, WhatsApp, a partner) on a small budget.','data protection':'Run a data protection impact assessment before the pilot.','consumer protection':'Get terms reviewed for plain language; A/B test the pricing page.','margin share':'Offer one partner a 90-day pilot with no revenue share, then measure uplift.','integration cost':'Ship a no-integration version (CSV or link) for the first partner.','hype':'Lead with one hard number from a pilot instead of claims.','past failures':'List why earlier attempts failed and show which cause you remove.'};
+const EVENTS=[
+ {t:'A large incumbent copies the core feature',s:{cust:-.05,main:-.12,inv:-.22,part:-.08,media:.05,comp:.15}},
+ {t:'Regulator publishes strict new guidance for the sector',s:{reg:-.2,inv:-.15,part:-.12,cust:-.05,media:-.05}},
+ {t:'A respected influencer publicly backs the product',s:{main:.22,cust:.15,media:.15,inv:.05}},
+ {t:'Data breach at a rival in the same category',s:{main:-.15,reg:-.22,cust:-.1,inv:-.06,media:-.08}},
+ {t:'Founders cut the price by 30%',s:{cust:.2,main:.15,inv:-.15,comp:-.1,part:-.05}},
+ {t:'A major partner signs a distribution deal',s:{inv:.2,part:.2,main:.08,media:.1,comp:-.1}}];
+const PRESETS=[
+ {name:'SpazaLink',market:'South Africa, township retail',text:"SpazaLink: WhatsApp-based ordering and stock credit for township spaza shops. Owners order stock by voice note or chat; partner wholesalers deliver next day; SpazaLink offers 14-day stock credit scored on order history. Subscription R99 per month plus 1.5% on credit. Competes with wholesalers' own reps, informal cash-and-carry trips and fintech apps. Needs wholesaler partners and a credit licence."},
+ {name:'ShiftMate',market:'India and UK hospitals',text:"ShiftMate: an AI copilot that drafts nursing shift-handover notes from ward data and voice notes, flags missed medications and escalations. Hospitals pay ₹400 per bed per month. Integrates with existing hospital information systems. Competes with EHR vendors adding AI features. Needs clinical safety sign-off and patient data compliance."},
+ {name:'Carbon Receipt',market:'Global online shoppers',text:"Carbon Receipt: a browser extension that shows the estimated CO2 of each online purchase at checkout and suggests a greener swap. Free for shoppers; earns affiliate commission on swaps and sells anonymised demand data to brands. Competes with retailer sustainability badges and other green extensions."}];
+
+const LIVE_KEY='shoal.v1';
+const state={agents:[],posts:[],snaps:[],events:[],queue:[],idea:null,live:false,running:false,stop:false,view:0,sel:-1,report:null,seed:1,cons:null,mode:'offline'};
+let sample=null;
+
+/* ---------- controls ---------- */
+$('#preset').innerHTML=PRESETS.map((p,i)=>`<option value="${i}">${esc(p.name)} (sample)</option>`).join('')+'<option value="-1">My own idea</option>';
+function loadPreset(i){const p=PRESETS[i];if(!p)return;$('#seed').value=p.text;$('#market').value=p.market}
+$('#preset').onchange=e=>{if(+e.target.value>=0)loadPreset(+e.target.value);else{$('#seed').value='';$('#seed').focus()}};
+let saved=null;try{saved=JSON.parse(localStorage.getItem(LIVE_KEY)||'null')}catch(e){}
+if(saved&&saved.seed){$('#seed').value=saved.seed;$('#market').value=saved.market||'';$('#preset').value=saved.preset??0}else loadPreset(0);
+const outs=()=>{$('#nAgO').textContent=$('#nAg').value;$('#nRdO').textContent=$('#nRd').value};
+$('#nAg').oninput=outs;$('#nRd').oninput=outs;outs();
+function remember(){try{localStorage.setItem(LIVE_KEY,JSON.stringify({seed:$('#seed').value,market:$('#market').value,preset:$('#preset').value}))}catch(e){}}
+
+/* ---------- pipeline + status ---------- */
+function stage(s,st){const el=$(`#pipe [data-s="${s}"]`);if(el){el.classList.remove('on','done');if(st)el.classList.add(st)}}
+function status(t){$('#status').textContent=t}
+
+/* ---------- seed parsing (offline) ---------- */
+const STOP=new Set('about after again also among because before being between could every first from have into just like more most much only other over same some such than that their them then there these they this those through under until very what when where which while with would your their will need needs offers owners partner pays based using order orders existing'.split(' '));
+function parseOffline(seed,market){
+ const nm=(seed.split(':')[0]||'').trim();const name=nm&&nm.length<32?nm:seed.split(/\s+/).slice(0,3).join(' ');
+ const pm=seed.match(/(R|₹|\$|£|€|USD|ZAR|INR)\s?\d[\d,.]*(\s*(per|\/)\s*\w+(\s+per\s+\w+)?)?/i);
+ const words=(seed.toLowerCase().match(/[a-z][a-z-]{4,}/g)||[]).filter(w=>!STOP.has(w)&&!name.toLowerCase().includes(w));
+ const f={};words.forEach(w=>f[w]=(f[w]||0)+1);
+ const kw=Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,10).map(e=>e[0]);
+ const typeOf=w=>/compet|rival|incumb|vendor|rep/.test(w)?'competitor':/whole|partner|distrib|integrat|channel/.test(w)?'partner':/licen|complian|regul|safety|data/.test(w)?'regulator':/owner|shop|user|nurse|hospital|shopper|customer|household/.test(w)?'customer':'concept';
+ return{name,summary:seed.slice(0,180),kw:kw.length?kw:['this market'],price:pm?pm[0]:'this price',market,
+  entities:kw.map(w=>({name:w,type:typeOf(w)})),relations:[],segments:{},assumptions:['Target users feel the pain strongly enough to switch','Customers will pay the stated price','A channel exists to reach users cheaply']}}
+
+/* ---------- live calls ---------- */
+/* ---------- AI audience: Claude in the app, or the visitor's own key ---------- */
+const PROV={
+ claude:{label:'Claude (inside the Claude app)'},
+ groq:{label:'Groq, free tier key',model:'openai/gpt-oss-120b',help:'Free key from console.groq.com/keys. Free-tier limits may slow long runs.'},
+ gemini:{label:'Google Gemini key',model:'gemini-flash-latest',help:'Free key from aistudio.google.com/apikey.'},
+ anthropic:{label:'Anthropic (Claude) key',model:'claude-sonnet-5-5',help:'Key from console.anthropic.com. Billed to your account; a run costs a few cents.'}};
+const KEY_STORE='shoal-ai-keys';let MEM={};
+function keys(){try{return JSON.parse(localStorage.getItem(KEY_STORE)||'null')||MEM}catch(e){return MEM}}
+function saveKeys(o){MEM=o;try{localStorage.setItem(KEY_STORE,JSON.stringify(o))}catch(e){}}
+let prov='groq';
+function ready(){return prov==='claude'?!!sample:!!(keys()[prov]||{}).key}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function callKey(prompt,json){
+ const k=keys()[prov]||{},key=k.key,model=k.model||PROV[prov].model;if(!key)throw{code:'bad_key'};
+ let url,init;
+ if(prov==='anthropic'){url='https://api.anthropic.com/v1/messages';init={headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:{model,max_tokens:4000,messages:[{role:'user',content:prompt}]}}}
+ else if(prov==='gemini'){url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;init={headers:{'content-type':'application/json','x-goog-api-key':key},body:{contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:json?{responseMimeType:'application/json'}:{}}}}
+ else{url='https://api.groq.com/openai/v1/chat/completions';init={headers:{'content-type':'application/json',authorization:'Bearer '+key},body:{model,messages:[{role:'user',content:prompt}],max_tokens:4000,...(json?{response_format:{type:'json_object'}}:{})}}}
+ for(let attempt=0;attempt<2;attempt++){
+  let res;try{res=await fetch(url,{method:'POST',headers:init.headers,body:JSON.stringify(init.body)})}catch(e){throw{code:'network',message:'Could not reach the AI provider (network or browser blocked it).'}}
+  if(res.status===429||res.status===529||res.status===503){if(attempt===0){status('The AI provider asked us to slow down; retrying in a few seconds…');await wait(7000);continue}throw{code:'rate_limited'}}
+  if(res.status===401||res.status===403)throw{code:'bad_key'};
+  if(res.status===400||res.status===404){let m='';try{m=(await res.json()).error?.message||''}catch(e){}throw{code:'bad_request',message:m}}
+  if(!res.ok)throw{code:'upstream_error',message:'HTTP '+res.status};
+  const d=await res.json();
+  if(prov==='anthropic')return(d.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
+  if(prov==='gemini')return(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');
+  return d.choices?.[0]?.message?.content||''}}
+function extractJSON(t){t=String(t||'').replace(/```(?:json)?/gi,'');const a=t.indexOf('{'),z=t.lastIndexOf('}');if(a<0||z<a)throw{code:'invalid_json'};try{return JSON.parse(t.slice(a,z+1))}catch(e){throw{code:'invalid_json'}}}
+async function ask(prompt,tier){
+ if(prov==='claude')return await sample.json(prompt,{modelTier:tier||'default'});
+ return extractJSON(await callKey(prompt+'\nRespond with the JSON object only: no prose, no code fences.',true))}
+async function askText(prompt,onText){
+ if(prov==='claude'){const r=await sample(prompt,{cache:false,modelTier:'quick',onText});return r.text}
+ const t=await callKey(prompt,false);onText&&onText({text:t});return t}
+async function parseLive(seed,market){
+ const p=`You build the knowledge graph for a startup-idea simulation. Read the seed brief and return JSON only.
+Seed brief:
+"""${seed}"""
+Market: ${market||'unspecified'}
+Return exactly: {"name":"short product name","summary":"one sentence","keywords":["3-6 short domain nouns"],"price":"price from the brief or empty string","entities":[{"name":"","type":"customer|competitor|investor|regulator|partner|media|concept"}],"relations":[{"from":"entity name","to":"entity name","label":"2-4 words"}],"segments":{"cust":{"label":"","persona":"one line","prior":0},"main":{},"inv":{},"part":{},"media":{},"reg":{},"comp":{}},"assumptions":["3-5 riskiest assumptions"]}
+8-14 entities that are real kinds of actors in this market (name well-known incumbents only if widely known). Up to 10 relations. Segment keys: cust early adopters, main mainstream buyers, inv investors, part partners or channels, media analysts and press, reg regulators, comp competitors. prior is a realistic starting attitude from -1 opposed to 1 backing, not optimistic.`;
+ const v=await ask(p,'default');
+ const off=parseOffline(seed,market);
+ return{name:String(v.name||off.name).slice(0,40),summary:String(v.summary||off.summary),kw:(Array.isArray(v.keywords)&&v.keywords.length?v.keywords:off.kw).map(String).slice(0,6),price:String(v.price||off.price),market,
+  entities:(Array.isArray(v.entities)?v.entities:[]).slice(0,14).map(e=>({name:String(e.name||'').slice(0,40),type:String(e.type||'concept')})),
+  relations:(Array.isArray(v.relations)?v.relations:[]).slice(0,10).map(r=>({from:String(r.from||''),to:String(r.to||''),label:String(r.label||'')})),
+  segments:v.segments&&typeof v.segments==='object'?v.segments:{},assumptions:(Array.isArray(v.assumptions)?v.assumptions:off.assumptions).map(String).slice(0,5)}}
+
+/* ---------- agents ---------- */
+function spawn(n,r){
+ const ag=[];let k=0;
+ ROLES.forEach(role=>{
+  const seg=state.idea.segments[role.id]||{};const base=typeof seg.prior==='number'?clamp(seg.prior,-1,1)*.7+role.prior*.3:role.prior;
+  const c=Math.max(2,Math.round(n*role.share));
+  for(let i=0;i<c;i++){
+   const g=(r()+r()+r()-1.5)*.5;const first=FIRST[(k*7+i*3+Math.floor(r()*FIRST.length))%FIRST.length];
+   const persona=(seg.persona?String(seg.persona):PERSONA[role.id][i%PERSONA[role.id].length])+', '+QUIRK[Math.floor(r()*QUIRK.length)];
+   ag.push({i:ag.length,role:role.id,name:first+' '+LAST[Math.floor(r()*LAST.length)]+'.',handle:(first+Math.floor(r()*90+10)).toLowerCase(),persona,
+    stance:clamp(base+g,-1,1),open:.3+r()*.6,inf:role.inf*(.5+r()*r()*2.2),j:r()*2-1});k++}});
+ return ag}
+function snap(){state.snaps.push(Float32Array.from(state.agents.map(a=>a.stance)))}
+function means(s){const m={},c={};state.agents.forEach((a,i)=>{m[a.role]=(m[a.role]||0)+s[i];c[a.role]=(c[a.role]||0)+1});for(const k in m)m[k]/=c[k];return m}
+function signal(m){let t=0,w=0;ROLES.forEach(r=>{if(r.w&&m[r.id]!=null){t+=r.w*m[r.id];w+=r.w}});return Math.round(50+50*t/w)}
+function word(s){return s>.5?'Strongly backing':s>.15?'Leaning in':s>-.15?'Undecided':s>-.5?'Sceptical':'Opposed'}
+
+/* ---------- one round (shared numeric core) ---------- */
+function applyEvent(ev,agents,r){Object.entries(ev.s||{}).forEach(([k,v])=>agents.forEach(a=>{if(a.role===k)a.stance=clamp(a.stance+v*(.6+.8*a.open)+(r()-.5)*.04,-1,1)}))}
+function pickPosters(agents,r){const k=clamp(Math.round(agents.length*.18),6,14);const pool=agents.map(a=>({a,w:a.inf*(.5+Math.abs(a.stance))}));const out=[];
+ while(out.length<k&&pool.length){let t=pool.reduce((s,p)=>s+p.w,0),x=r()*t,i=0;for(;i<pool.length;i++){x-=pool[i].w;if(x<=0)break}out.push(pool.splice(Math.min(i,pool.length-1),1)[0].a)}return out}
+function influence(agents,recent,r){if(!recent.length)return;const tot=recent.reduce((s,p)=>s+p.w,0);
+ agents.forEach(a=>{let d=0;for(let k=0;k<3;k++){let x=r()*tot,p=recent[0];for(const q of recent){x-=q.w;if(x<=0){p=q;break}}if(p.a===a.i)continue;const diff=p.s-a.stance;if(Math.abs(diff)<.3+a.open*.5)d+=.1*a.open*diff}a.stance=clamp(a.stance+d,-1,1)})}
+
+function fill(t,role){const I=state.idea;return t.replace(/\{idea\}/g,I.name).replace(/\{kw\}/g,I.kw[Math.floor(Math.random()*Math.min(3,I.kw.length))]).replace(/\{price\}/g,I.price)}
+function offlinePosts(batch,round,r){
+ return batch.map(a=>{const band=a.stance>.15?'pos':a.stance<-.15?'neg':(r()<.5?'pos':'neg');const th=THEMES[a.role][band];const theme=th[Math.floor(r()*th.length)];
+  let reply=null;const opp=state.posts.filter(p=>p.a>=0&&p.round>=round-1&&!p.reply&&Math.sign(state.agents[p.a].stance)!==Math.sign(a.stance));
+  let text=fill(SENT[theme]);if(opp.length&&r()<.35){const p=opp[Math.floor(r()*opp.length)];reply=p.id;text='@'+state.agents[p.a].handle+' '+text}
+  const kind=band==='pos'?'support':'objection';
+  return{a:a.i,text,reply,kind,theme,plat:['inv','media','reg'].includes(a.role)?(r()<.6?'forum':'pulse'):(r()<.7?'pulse':'forum'),shift:0}})}
+async function livePosts(batch,round,news){
+ const I=state.idea;const recent=state.posts.slice(-14).map(p=>`#${p.id} ${p.a<0?'NEWS':state.agents[p.a].name+' ('+ROLES[RI[state.agents[p.a].role]].short+')'}: ${p.text}`).join('\n');
+ const p=`Simulate round ${round} of an online discussion about a startup idea in ${I.market||'its market'}.
+Idea: ${I.name}: ${I.summary}${I.price?' Price: '+I.price+'.':''}
+${news.length?'News this round: '+news.join(' | '):''}
+Recent posts:
+${recent||'(none yet)'}
+Agents posting now (id | group | persona | stance, -1 opposed to 1 backing):
+${batch.map(a=>`${a.i} | ${ROLES[RI[a.role]].name} | ${a.persona} | ${a.stance.toFixed(2)}`).join('\n')}
+Write one post per agent, in character and consistent with their stance, specific to this idea (situations, numbers, trade-offs), under 220 characters, no hashtags or emoji. About a third should reply to a recent post by its number. Return JSON only: {"posts":[{"agent":0,"reply_to":null,"platform":"pulse","text":"","kind":"support|objection|question","theme":"2-3 word topic","shift":0}]} where platform is pulse or forum and shift (-0.3 to 0.3) is how far this round moved the agent's own stance.`;
+ const v=await ask(p,'quick');const ids=new Set(batch.map(a=>a.i));const known=new Set(state.posts.map(p=>p.id));
+ return(Array.isArray(v.posts)?v.posts:[]).filter(q=>ids.has(+q.agent)&&q.text).map(q=>({a:+q.agent,text:String(q.text).slice(0,320),reply:known.has(+q.reply_to)?+q.reply_to:null,kind:['support','objection','question'].includes(q.kind)?q.kind:'question',theme:String(q.theme||'').toLowerCase().slice(0,30),plat:q.platform==='forum'?'forum':'pulse',shift:clamp(+q.shift||0,-.3,.3)}))}
+
+async function runRound(r){
+ const round=state.snaps.length;const rand=rng(state.seed*31+round);
+ const due=state.queue.splice(0);const news=[];
+ for(const ev of due){
+  if(!ev.s){ev.s=state.live?await liveShock(ev.t):offlineShock(ev.t)}
+  ev.round=round;state.events.push(ev);applyEvent(ev,state.agents,rand);news.push(ev.t);
+  state.posts.push({id:state.posts.length,a:-1,round,text:ev.t,kind:'news',theme:'event',plat:'pulse',reply:null})}
+ const batch=pickPosters(state.agents,rand);
+ status(`Round ${round} of ${state.target}: ${batch.length} agents posting${state.live?' ('+aiName()+' writing)':''}…`);
+ let made=null;
+ if(state.live){try{made=await livePosts(batch,round,news);if(!made.length)throw new Error('empty')}catch(e){made=null;liveFail(e)}}
+ if(!made)made=offlinePosts(batch,round,rand);
+ made.forEach(m=>{const a=state.agents[m.a];a.stance=clamp(a.stance+m.shift*.5,-1,1);state.posts.push({id:state.posts.length,round,...m})});
+ const recent=state.posts.filter(p=>p.a>=0&&p.round>=round-1).map(p=>({a:p.a,s:state.agents[p.a].stance,w:state.agents[p.a].inf}));
+ influence(state.agents,recent,rand);snap();state.view=state.snaps.length-1;renderAll()}
+
+function offlineShock(t){const s=t.toLowerCase();let v=0;
+ if(/ban|breach|lawsuit|fine|copies|cut funding|recession|rate|tax|strike|outage|scandal|fraud/.test(s))v=-.12;
+ if(/back|partner|fund|award|grant|endorse|deal|launch|subsid|growth|wins/.test(s))v=.12;
+ const o={};ROLES.forEach(r=>o[r.id]=r.id==='comp'?-v/2:v);return o}
+async function liveShock(t){try{const v=await ask(`A startup idea is being discussed: ${state.idea.name}: ${state.idea.summary}. This event happens: "${t}". Estimate how each group's attitude to the idea shifts. Return JSON only: {"cust":0,"main":0,"inv":0,"part":0,"media":0,"reg":0,"comp":0} with values from -0.3 to 0.3 (cust early adopters, main mainstream buyers, inv investors, part partners, media press, reg regulators, comp competitors).`,'quick');
+ const o={};ROLES.forEach(r=>o[r.id]=clamp(+v[r.id]||0,-.3,.3));return o}catch(e){liveFail(e);return offlineShock(t)}}
+let failNote='';
+function liveFail(e){const c=e&&e.code;
+ failNote=c==='rate_limited'?aiName()+' is rate-limited right now; this step used the offline engine.':c==='not_granted'?'The live AI audience was not allowed; switched to the offline engine.':c==='bad_key'?'The API key was refused. Check it in AI audience settings; the offline engine took over.':c==='bad_request'?'The provider rejected the request'+(e.message?' ('+String(e.message).slice(0,120)+')':'')+'. Check the model name in AI audience settings.':c==='network'?'Could not reach the AI provider; the offline engine took over.':'A live AI step failed; the offline engine covered it.';
+ if(c==='not_granted'||c==='bad_key'||c==='bad_request'){state.live=false;$('#live').checked=false}
+ try{console.warn('Shoal AI step failed',c,e&&e.message)}catch(_){}}
+
+/* ---------- run ---------- */
+async function run(fast){
+ if(state.running)return;const seed=$('#seed').value.trim();
+ if(seed.length<40){status('Add a few sentences about the idea: who it serves, how it makes money, who it competes with.');$('#seed').focus();return}
+ remember();state.running=true;state.stop=false;failNote='';$('#run').disabled=true;$('#stop').disabled=false;$('#more').disabled=true;
+ state.live=$('#live').checked&&ready();state.mode=state.live?'live':'offline';
+ state.seed=Math.floor(Math.random()*1e9);state.posts=[];state.snaps=[];state.events=[];state.report=null;state.sel=-1;state.cons=null;
+ const keep=state.queue.slice();state.queue=[];
+ ROLES.forEach(r=>stage(r.id));['graph','spawn','rounds','report'].forEach(s=>stage(s));
+ stage('graph','on');status(state.live?aiName()+' is reading the brief and building the graph…':'Reading the brief…');
+ const market=$('#market').value.trim();
+ state.idea=null;if(state.live){try{state.idea=await parseLive(seed,market)}catch(e){liveFail(e)}}
+ if(!state.idea)state.idea=parseOffline(seed,market);
+ stage('graph','done');stage('spawn','on');
+ state.agents=spawn(+$('#nAg').value,rng(state.seed));snap();state.view=0;dotsKey=null;renderAll();
+ if(!fast)await sleep(500);stage('spawn','done');stage('rounds','on');
+ state.target=+$('#nRd').value;state.queue=keep;
+ for(let i=0;i<state.target&&!state.stop;i++){await runRound();if(!fast&&!state.live)await sleep(650)}
+ stage('rounds','done');await writeReport();
+ state.running=false;$('#run').disabled=false;$('#stop').disabled=true;$('#more').disabled=false;
+ status((state.stop?'Stopped early. ':'')+`Done: ${state.agents.length} agents, ${state.snaps.length-1} rounds, ${state.posts.length} posts, ${state.mode==='live'?'live AI audience ('+aiName()+')':'offline engine'}.${failNote?' '+failNote:''}`);
+ consistency()}
+$('#ctl').onsubmit=e=>{e.preventDefault();run(false)};
+$('#stop').onclick=()=>{state.stop=true;status('Stopping after this round…')};
+$('#more').onclick=async()=>{if(state.running||!state.agents.length)return;state.running=true;$('#more').disabled=true;$('#run').disabled=true;stage('rounds','on');state.target=state.snaps.length;
+ await runRound();stage('rounds','done');await writeReport();state.running=false;$('#more').disabled=false;$('#run').disabled=false;status(`Round ${state.snaps.length-1} added.${failNote?' '+failNote:''}`);consistency()};
+
+/* ---------- events UI ---------- */
+$('#evChips').innerHTML=EVENTS.map((e,i)=>`<button type="button" data-e="${i}">${esc(e.t)}</button>`).join('');
+$('#evChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ev=EVENTS[+b.dataset.e];state.queue.push({t:ev.t,s:{...ev.s}});renderQueue()};
+$('#evAdd').onclick=()=>{const t=$('#evText').value.trim();if(!t){$('#evText').focus();return}state.queue.push({t:t.slice(0,140),s:null});$('#evText').value='';renderQueue()};
+$('#evText').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#evAdd').click()}};
+function renderQueue(){const items=[...state.events.map(e=>`<li>${esc(e.t)}<span>before round ${e.round}</span></li>`),...state.queue.map((e,i)=>`<li>${esc(e.t)}<span>waiting <button type="button" data-q="${i}" style="min-height:32px;padding:0 10px;font-size:13px">Remove</button></span></li>`)];
+ $('#queue').innerHTML=items.join('')||'<li class="small">No events yet. Pick one or describe your own.</li>'}
+$('#queue').onclick=e=>{const b=e.target.closest('[data-q]');if(b){state.queue.splice(+b.dataset.q,1);renderQueue()}};
+
+/* ---------- swarm chart ---------- */
+const sw=$('#swarm');let dotsKey=null;
+function drawSwarm(){
+ const W=sw.clientWidth,H=sw.clientHeight;if(!W||!state.snaps.length)return;
+ const narrow=W<520,L=narrow?84:150,R=14,T=12,B=30,lh=(H-T-B)/ROLES.length,x=v=>L+(v+1)/2*(W-L-R);
+ let bg='';[-1,-.5,0,.5,1].forEach(v=>bg+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}" class="${v===0?'c0':'cl'}"/>`);
+ ROLES.forEach((r,i)=>{const y=T+lh*i+lh/2;bg+=`<text x="${L-10}" y="${y+4}" text-anchor="end" class="ln">${narrow?r.short:r.name}</text>`;if(i)bg+=`<line x1="8" x2="${W-R}" y1="${T+lh*i}" y2="${T+lh*i}" class="lane"/>`});
+ bg+=`<text x="${x(-1)}" y="${H-8}" class="ax">Opposed</text><text x="${x(0)}" y="${H-8}" text-anchor="middle" class="ax">Undecided</text><text x="${x(1)}" y="${H-8}" text-anchor="end" class="ax">Backing</text>`;
+ $('#swbg').innerHTML=bg;
+ const s=state.snaps[state.view],m=means(s),m0=means(state.snaps[0]);let mm='';
+ ROLES.forEach((r,i)=>{const y0=T+lh*i+5,y1=T+lh*(i+1)-5,yc=T+lh*i+lh/2;if(m[r.id]==null)return;
+  if(state.view>0)mm+=`<line x1="${x(m0[r.id])}" x2="${x(m[r.id])}" y1="${yc}" y2="${yc}" class="drift"/><path d="M${x(m0[r.id])} ${y0+2}l4 4-4 4-4-4z" class="m0"/>`;
+  mm+=`<line x1="${x(m[r.id])}" x2="${x(m[r.id])}" y1="${y0}" y2="${y1}" class="mean"/>`});
+ $('#swmean').innerHTML=mm;
+ const key=state.agents.length+':'+state.seed;const g=$('#swdots');
+ if(dotsKey!==key){dotsKey=key;g.innerHTML='';state.agents.forEach(a=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','dot');c.setAttribute('cx',0);c.setAttribute('cy',0);c.setAttribute('fill',ROLES[RI[a.role]].col);c.dataset.i=a.i;const t=document.createElementNS('http://www.w3.org/2000/svg','title');t.textContent=a.name;c.appendChild(t);g.appendChild(c)})}
+ const sc=narrow?.8:1;
+ [...g.children].forEach((c,k)=>{const a=state.agents[k],li=RI[a.role];c.setAttribute('r',((2.6+Math.sqrt(a.inf)*2.2)*sc).toFixed(1));
+  c.style.transform=`translate(${x(s[k]).toFixed(1)}px,${(T+lh*li+lh/2+a.j*lh*.33).toFixed(1)}px)`;c.classList.toggle('sel',k===state.sel)})}
+sw.addEventListener('click',e=>{const c=e.target.closest('.dot');if(c)selectAgent(+c.dataset.i)});
+const swObs=new ResizeObserver(()=>drawSwarm());swObs.observe(sw);
+
+function legendHTML(m,m0){return ROLES.map(r=>`<span><i style="background:${r.col}"></i>${r.short} <b>${m[r.id]==null?'':(m[r.id]>=0?'+':'')+(m[r.id]??0).toFixed(2)}</b>${m0&&state.view>0?` <span class="small">from ${(m0[r.id]>=0?'+':'')+m0[r.id].toFixed(2)}</span>`:''}</span>`).join('')}
+function renderScrub(){const n=state.snaps.length-1;const rd=$('#rd');rd.max=Math.max(n,0);rd.value=state.view;$('#rdO').textContent=state.view===0?'Starting views':`Round ${state.view} of ${n}`;
+ if(state.snaps.length){$('#legend').innerHTML=legendHTML(means(state.snaps[state.view]),means(state.snaps[0]))}}
+$('#rd').oninput=e=>{state.view=+e.target.value;renderScrub();drawSwarm();drawLines()};
+let playing=null;
+$('#play').onclick=async()=>{if(playing||state.snaps.length<2)return;playing=1;for(let i=0;i<state.snaps.length;i++){state.view=i;renderScrub();drawSwarm();drawLines();await sleep(900)}playing=null};
+
+function selectAgent(i){state.sel=i;const a=state.agents[i];if(!a)return;const r=ROLES[RI[a.role]];const last=[...state.posts].reverse().find(p=>p.a===i);
+ $('#card').innerHTML=`<p><b>${esc(a.name)}</b> <span class="small">@${esc(a.handle)}</span>, ${esc(r.name.toLowerCase())}: ${esc(a.persona)}.</p><p>${word(state.snaps[0][i])} at the start, ${word(a.stance).toLowerCase()} now (${a.stance>=0?'+':''}${a.stance.toFixed(2)}). Reach ${a.inf.toFixed(1)}×.</p>${last?`<p class="small">Latest: “${esc(last.text)}”</p>`:''}<button type="button" id="askThem">Ask ${esc(a.name.split(' ')[0])} a question</button>`;
+ $('#askThem').onclick=()=>{$('#who').value=String(i);whoChanged();$('#chatSec').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#askI').focus(),400)};drawSwarm()}
+
+/* ---------- stance lines ---------- */
+const ls=$('#lines');
+function drawLines(){const W=ls.clientWidth,H=ls.clientHeight;if(!W||state.snaps.length<1)return;
+ const n=state.snaps.length,L=34,R=W<520?14:70,T=18,B=28,x=i=>L+(n<2?0:i/(n-1))*(W-L-R),y=v=>T+(1-(v+1)/2)*(H-T-B);
+ let s='';[-1,-.5,.5,1].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v>0?'+':''}${v}</text>`);
+ s+=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" class="zero"/><text x="${L-6}" y="${y(0)+4}" text-anchor="end">0</text>`;
+ s+=`<line x1="${x(state.view)}" x2="${x(state.view)}" y1="${T}" y2="${H-B}" class="cur"/>`;
+ state.events.forEach((e,k)=>{s+=`<line x1="${x(e.round-.5)}" x2="${x(e.round-.5)}" y1="${T}" y2="${H-B}" class="evl"/><text x="${x(e.round-.5)+4}" y="${T+10+k%3*13}" class="evt">E${k+1}</text>`});
+ const ms=state.snaps.map(means),labs=[];
+ ROLES.forEach(r=>{const pts=ms.map((m,i)=>`${x(i).toFixed(1)},${y(m[r.id]).toFixed(1)}`).join(' ');s+=`<polyline points="${pts}" fill="none" stroke="${r.col}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const lm=ms[n-1][r.id];s+=`<circle cx="${x(n-1)}" cy="${y(lm)}" r="3.5" fill="${r.col}"/>`;labs.push({y:y(lm)+4,r})});
+ if(W>=520){labs.sort((p,q)=>p.y-q.y);for(let i=1;i<labs.length;i++)labs[i].y=Math.max(labs[i].y,labs[i-1].y+13);const over=labs.length?labs[labs.length-1].y-(H-B+4):0;if(over>0)labs.forEach(l=>l.y-=over);labs.forEach(l=>s+=`<text x="${x(n-1)+7}" y="${l.y}" style="fill:${l.r.col};font-weight:600">${l.r.short}</text>`)}
+ for(let i=0;i<n;i++)if(n<=9||i%2===0)s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${i===0?'Start':i}</text>`;
+ ls.innerHTML=s;$('#legend2').innerHTML=W<520?ROLES.map(r=>`<span><i style="background:${r.col}"></i>${r.short}</span>`).join(''):''}
+const lsObs=new ResizeObserver(()=>drawLines());lsObs.observe(ls);
+
+/* ---------- knowledge graph ---------- */
+const gs=$('#graph');const TYPE_ROLE={customer:'cust',competitor:'comp',investor:'inv',regulator:'reg',partner:'part',media:'media'};
+function drawGraph(){const W=gs.clientWidth,H=gs.clientHeight;if(!W||!state.idea)return;const I=state.idea,cx=W/2,cy=H/2,R1=Math.min(W,H)*.23,R2=Math.min(W*.42,H*.44),narrow=W<520,cut=narrow?11:17;
+ const tr=t=>t.length>cut?t.slice(0,cut-1)+'…':t;let e='',n='';const pos={};
+ ROLES.forEach((r,i)=>{const a=-Math.PI/2+i/ROLES.length*Math.PI*2;pos[r.id]=[cx+Math.cos(a)*R1,cy+Math.sin(a)*R1,a]});
+ const ents=I.entities.slice(0,narrow?9:14);
+ ents.forEach((en,i)=>{const a=-Math.PI/2+(i+.5)/ents.length*Math.PI*2;const p=[cx+Math.cos(a)*R2,cy+Math.sin(a)*R2,a];pos['e:'+en.name.toLowerCase()]=p;const rid=TYPE_ROLE[en.type];const from=rid?pos[rid]:[cx,cy];e+=`<line x1="${from[0]}" x2="${p[0]}" y1="${from[1]}" y2="${p[1]}" class="edge"/>`});
+ I.relations.forEach(r=>{const a=pos['e:'+r.from.toLowerCase()],b=pos['e:'+r.to.toLowerCase()];if(a&&b)e+=`<path d="M${a[0]} ${a[1]}Q${cx} ${cy} ${b[0]} ${b[1]}" fill="none" class="rel"><title>${esc(r.label)}</title></path>`});
+ ROLES.forEach(r=>{const p=pos[r.id];e+=`<line x1="${cx}" x2="${p[0]}" y1="${cy}" y2="${p[1]}" class="edge"/>`;n+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${r.col}"/><text x="${p[0]}" y="${p[1]-14}" text-anchor="middle" style="font-weight:600">${r.short}</text>`});
+ ents.forEach(en=>{const p=pos['e:'+en.name.toLowerCase()];const rid=TYPE_ROLE[en.type];const anc=Math.cos(p[2])>.3?'start':Math.cos(p[2])<-.3?'end':'middle';const dx=anc==='start'?9:anc==='end'?-9:0,dy=anc==='middle'?(Math.sin(p[2])>0?18:-10):4;
+  n+=`<rect x="${p[0]-5}" y="${p[1]-5}" width="10" height="10" rx="2" fill="${rid?ROLES[RI[rid]].col:'var(--mute)'}"/><text x="${p[0]+dx}" y="${p[1]+dy}" text-anchor="${anc}"><title>${esc(en.name)} (${esc(en.type)})</title>${esc(tr(en.name))}</text>`});
+ const nm=tr(I.name);n+=`<circle cx="${cx}" cy="${cy}" r="${Math.max(30,nm.length*4)}" class="cen"/><text x="${cx}" y="${cy+5}" text-anchor="middle" class="cent">${esc(nm)}</text>`;
+ gs.innerHTML=e+n;
+ $('#gnote').textContent=state.mode==='live'?`The AI found ${I.entities.length} entities and ${I.relations.length} links. Squares are entities, coloured by the group they belong to; dashed curves are relationships.`:'Offline: frequent words from the brief, sorted into groups by simple rules. Turn on live agents for real entities and links.'}
+const gsObs=new ResizeObserver(()=>drawGraph());gsObs.observe(gs);
+
+/* ---------- feed ---------- */
+let tab='pulse';$('#fRole').innerHTML+=ROLES.map(r=>`<option value="${r.id}">${r.name}</option>`).join('');
+$$('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));renderFeed()});$('#fRole').onchange=renderFeed;
+function postHTML(p,reply){if(p.a<0)return`<article class="post news"><span class="av">!</span><div><p class="meta"><b>News</b><span>before round ${p.round}</span></p><p class="tx">${esc(p.text)}</p></div></article>`;
+ const a=state.agents[p.a],r=ROLES[RI[a.role]];return`<article class="post${reply?' reply':''}"><span class="av" style="background:${r.col}">${esc(a.name[0])}</span><div><p class="meta"><b>${esc(a.name)}</b><span>@${esc(a.handle)}</span><span>${r.short}</span><span>round ${p.round}</span></p><p class="tx">${esc(p.text)}</p><p class="tag ${esc(p.kind)}">${esc(p.kind)}${p.theme?': '+esc(p.theme):''}</p></div></article>`}
+function renderFeed(){const f=$('#fRole').value;const ok=p=>!f||(p.a>=0&&state.agents[p.a].role===f)||(p.a<0&&!f);let h='',c=0;
+ if(tab==='pulse'){const ps=state.posts.filter(p=>(p.plat==='pulse'||p.a<0)&&ok(p)).reverse();c=ps.length;h=ps.slice(0,150).map(p=>postHTML(p,false)).join('')}
+ else{const kids={};state.posts.forEach(p=>{if(p.reply!=null)(kids[p.reply]=kids[p.reply]||[]).push(p)});
+  const tops=state.posts.filter(p=>p.a>=0&&p.reply==null&&(p.plat==='forum'||kids[p.id])&&ok(p)).sort((a,b)=>(kids[b.id]||[]).length-(kids[a.id]||[]).length||b.round-a.round);c=tops.length;
+  h=tops.slice(0,60).map(p=>postHTML(p,false)+(kids[p.id]||[]).map(k=>postHTML(k,true)).join('')).join('')}
+ $('#feed').innerHTML=h||'<p class="empty">No posts here yet. Run a simulation, or pick another group.</p>';$('#fCount').textContent=c?`${c} ${tab==='pulse'?'posts':'threads'}`:''}
+
+/* ---------- report ---------- */
+function stats(){const m=means(state.snaps[state.snaps.length-1]),m0=means(state.snaps[0]);const pull={},obj={};
+ state.posts.forEach(p=>{if(p.a<0||!p.theme)return;const tgt=p.kind==='support'?pull:p.kind==='objection'?obj:null;if(!tgt)return;const t=tgt[p.theme]=tgt[p.theme]||{n:0,roles:new Set};t.n++;t.roles.add(ROLES[RI[state.agents[p.a].role]].short)});
+ const top=o=>Object.entries(o).sort((a,b)=>b[1].n-a[1].n).slice(0,5).map(([k,v])=>({theme:k,n:v.n,who:[...v.roles].join(', ')}));
+ const sd=Math.sqrt(state.agents.reduce((s,a)=>s+a.stance**2,0)/state.agents.length);
+ return{m,m0,sig:signal(m),sig0:signal(m0),pull:top(pull),obj:top(obj),polar:sd}}
+function offlineReport(S){const I=state.idea,sig=S.sig;
+ const head=sig>=65?'The swarm leans in':sig>=52?'Interest, with conditions':sig>=40?'A split crowd':'The swarm pushes back';
+ const best=ROLES.filter(r=>r.w).sort((a,b)=>S.m[b.id]-S.m[a.id]);
+ const sec=[];if(S.m.comp<-.4)sec.push('Rivals are hostile: expect a fast copy or a price cut from incumbents within a few quarters.');
+ if(S.m.cust-S.m.main>.3)sec.push('Early adopters are far warmer than mainstream buyers: a classic chasm. Growth may stall after the first wave.');
+ if(S.m.reg<-.15)sec.push('Regulators are cautious: compliance work may land before revenue and slow partner deals.');
+ if(S.m.inv<0&&S.m.cust>.1)sec.push('Customers like it more than investors do: consider revenue-first or grant funding before a priced round.');
+ if(S.polar>.55)sec.push('Views are polarised: public debate could amplify both praise and criticism, so prepare a crisp answer to the top objection.');
+ if(S.m.media>.2)sec.push('Media is warm: a launch story could lift mainstream awareness quickly.');
+ if(!sec.length)sec.push('No strong second-order pressure appeared in this run; add a world event to stress-test it.');
+ return{headline:head,verdict:`${head}. ${best[0].name} are the warmest group, ${best[best.length-1].name.toLowerCase()} the coolest. The signal moved from ${S.sig0} to ${sig} over ${state.snaps.length-1} rounds.`,
+  strengths:S.pull.map(p=>({point:p.theme[0].toUpperCase()+p.theme.slice(1),who:p.who+` (${p.n} posts)`})),
+  objections:S.obj.map(p=>({point:p.theme[0].toUpperCase()+p.theme.slice(1),who:p.who+` (${p.n} posts)`})),
+  second:sec,experiments:S.obj.slice(0,4).map(o=>EXP[o.theme]).filter(Boolean),assumptions:I.assumptions}}
+async function writeReport(){stage('report','on');const S=stats();let R=null;
+ if(state.live){status('The ReportAgent ('+aiName()+') is writing the report…');try{
+  const sampleP=state.posts.filter(p=>p.a>=0).slice(-30).map(p=>`${ROLES[RI[state.agents[p.a].role]].short}: ${p.text}`).join('\n');
+  const v=await ask(`You are the ReportAgent for a startup-idea swarm simulation. Write a sober, specific report. Do not invent numbers; only use the figures given.
+Idea: ${state.idea.name}: ${state.idea.summary}. Market: ${state.idea.market}.
+Swarm signal: ${S.sig0} at start, ${S.sig} now (0-100). Group stances now (-1..1): ${ROLES.map(r=>r.short+' '+S.m[r.id].toFixed(2)+' (start '+S.m0[r.id].toFixed(2)+')').join(', ')}.
+Events: ${state.events.map(e=>e.t).join(' | ')||'none'}.
+Top support themes: ${S.pull.map(p=>p.theme+' x'+p.n).join(', ')}. Top objections: ${S.obj.map(p=>p.theme+' x'+p.n).join(', ')}.
+Recent posts:
+${sampleP}
+Return JSON only: {"headline":"under 8 words","verdict":"two sentences","strengths":[{"point":"","who":"groups"}],"objections":[{"point":"","who":"groups"}],"second":["second-order effects, 3-5"],"experiments":["concrete cheap tests, 3-5"],"assumptions":["riskiest assumptions, 3-5"]}`,'default');
+  const arr=(x,f)=>(Array.isArray(x)?x:[]).slice(0,6).map(f);
+  R={headline:String(v.headline||''),verdict:String(v.verdict||''),strengths:arr(v.strengths,o=>({point:String(o.point||o),who:String(o.who||'')})),objections:arr(v.objections,o=>({point:String(o.point||o),who:String(o.who||'')})),second:arr(v.second,String),experiments:arr(v.experiments,String),assumptions:arr(v.assumptions,String)};
+ }catch(e){liveFail(e)}}
+ state.report=R||offlineReport(S);state.report.src=R?'live':'offline';state.report.S=S;renderReport();stage('report','done')}
+function li(a,f){return a.length?a.map(f).join(''):'<li class="small">Nothing stood out in this run.</li>'}
+function renderReport(){const R=state.report;if(!R)return;const S=R.S;
+ $('#sig').innerHTML=`${S.sig}<small>/100 swarm signal</small>`;$('#verdict').textContent=R.verdict;
+ $('#rsrc').textContent=`Started at ${S.sig0}. ${R.src==='live'?'Words by '+aiName()+' as ReportAgent; numbers from the simulation.':'Written by the offline engine from post themes.'} Weighted average of group stances; rivals are shown but not counted.`;
+ const D=[['Desirability',(S.m.cust+S.m.main)/2,'#1f8a70'],['Investability',S.m.inv,'#a8551b'],['Channel pull',S.m.part,'#c98700'],['Story strength',S.m.media,'#2a9fc1'],['Regulatory comfort',S.m.reg,'#7a64a8'],['Rival calm',S.m.comp,'#c0392b']];
+ $('#meters').innerHTML='<h3 style="margin-bottom:6px">Scorecard</h3>'+D.map(([k,v,c])=>{const p=Math.round(50+50*v);return`<div class="meter"><span>${k}</span><span class="tr"><i style="width:${p}%;background:${c}"></i></span><b>${p}</b></div>`}).join('')+'<p class="small">50 is neutral. Rival calm is low when competitors feel threatened.</p>';
+ $('#lPull').innerHTML=li(R.strengths,o=>`<li>${esc(o.point)}<span class="who">${esc(o.who)}</span></li>`);
+ $('#lObj').innerHTML=li(R.objections,o=>`<li>${esc(o.point)}<span class="who">${esc(o.who)}</span></li>`);
+ $('#lSec').innerHTML=li(R.second,t=>`<li>${esc(t)}</li>`);$('#lExp').innerHTML=li(R.experiments,t=>`<li>${esc(t)}</li>`);$('#lAss').innerHTML=li(R.assumptions,t=>`<li>${esc(t)}</li>`)}
+$('#copy').onclick=async()=>{const R=state.report;if(!R)return;const S=R.S;
+ const md=`# ${state.idea.name}: swarm report\n\nSignal ${S.sig}/100 (start ${S.sig0}). ${R.verdict}\n\nGroup stances: ${ROLES.map(r=>r.name+' '+S.m[r.id].toFixed(2)).join('; ')}\n\nEvents: ${state.events.map(e=>e.t).join('; ')||'none'}\n\n## Pulls\n${R.strengths.map(o=>'- '+o.point+' ('+o.who+')').join('\n')}\n\n## Objections\n${R.objections.map(o=>'- '+o.point+' ('+o.who+')').join('\n')}\n\n## Second-order effects\n${R.second.map(t=>'- '+t).join('\n')}\n\n## Experiments\n${R.experiments.map(t=>'- '+t).join('\n')}\n\n## Riskiest assumptions\n${R.assumptions.map(t=>'- '+t).join('\n')}\n\n${state.cons?`Stability: reruns ranged ${state.cons.min}–${state.cons.max}.\n\n`:''}Simulated with Shoal (${state.mode}). A rehearsal, not a forecast.`;
+ try{await navigator.clipboard.writeText(md);$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Copy blocked here'}setTimeout(()=>$('#copy').textContent='Copy report',1800)};
+
+/* ---------- consistency ---------- */
+function consistency(){if(!state.agents.length)return;const s0=state.snaps[0],vals=[];const rounds=state.snaps.length-1;
+ for(let k=0;k<8;k++){const r=rng(state.seed+977*(k+1));const ag=state.agents.map((a,i)=>({...a,stance:s0[i]}));
+  for(let rd=1;rd<=rounds;rd++){state.events.filter(e=>e.round===rd).forEach(e=>applyEvent(e,ag,r));const ps=pickPosters(ag,r);ps.forEach(a=>{a.stance=clamp(a.stance+(r()-.5)*.1,-1,1)});influence(ag,ps.map(a=>({a:a.i,s:a.stance,w:a.inf})),r)}
+  const m={},c={};ag.forEach(a=>{m[a.role]=(m[a.role]||0)+a.stance;c[a.role]=(c[a.role]||0)+1});for(const q in m)m[q]/=c[q];vals.push(signal(m))}
+ const me=state.report?state.report.S.sig:signal(means(state.snaps[state.snaps.length-1]));const min=Math.min(...vals,me),max=Math.max(...vals,me);state.cons={min,max};
+ $('#strip').innerHTML=vals.map(v=>`<i style="left:${v}%" title="Rerun: ${v}"></i>`).join('')+`<i class="me" style="left:${me}%" title="This run: ${me}"></i>`;
+ $('#consTxt').textContent=`Across 8 reruns of the opinion model (same agents and events, new random seeds) the signal ranged ${min} to ${max}; magenta is this run. Treat differences smaller than ${max-min} points as noise.${state.mode==='live'?' Reruns use the numeric model only, so live post text is not regenerated.':''}`}
+$('#recheck').onclick=()=>{state.seed+=13;consistency();state.seed-=13};
+
+/* ---------- chat ---------- */
+const chats={};
+function renderWho(){const sel=$('#who');const cur=sel.value;
+ sel.innerHTML='<option value="report">ReportAgent (whole simulation)</option>'+ROLES.map(r=>`<optgroup label="${r.name}">${state.agents.filter(a=>a.role===r.id).map(a=>`<option value="${a.i}">${esc(a.name)}, ${esc(word(a.stance).toLowerCase())}</option>`).join('')}</optgroup>`).join('');
+ if([...sel.options].some(o=>o.value===cur))sel.value=cur;whoChanged()}
+function whoChanged(){const v=$('#who').value;const a=v==='report'?null:state.agents[+v];
+ $('#whoNote').textContent=a?`${a.persona}. ${word(a.stance)} (${a.stance>=0?'+':''}${a.stance.toFixed(2)}).`:'Knows every post, event and score from this run.';
+ const S=a?['What would make you change your mind?','What price would you pay?','What worries you most?']:['What is the single biggest risk?','Which group should we win first?','What should we test this week?'];
+ $('#sugg').innerHTML=S.map(q=>`<button type="button">${q}</button>`).join('');renderLog()}
+$('#who').onchange=whoChanged;$('#sugg').onclick=e=>{const b=e.target.closest('button');if(b){$('#askI').value=b.textContent;$('#askF').requestSubmit()}};
+function renderLog(){const k=$('#who').value;const L=chats[k]||[];const a=k==='report'?null:state.agents[+k];
+ $('#log').innerHTML=L.length?L.map(m=>`<div class="msg${m.me?' me':''}">${m.me?'':`<span class="by">${esc(a?a.name:'ReportAgent')}</span>`}${esc(m.t)}</div>`).join(''):`<p class="small">${state.agents.length?'Ask a question below. '+(state.mode==='live'&&ready()?aiName()+' answers in character.':'Offline answers come from templates; turn on a live AI audience for real conversation.'):'Run a simulation first.'}</p>`;
+ $('#log').scrollTop=1e6}
+function offlineAnswer(a,q){const S=state.report?state.report.S:stats();const I=state.idea;
+ if(!a){const o=S.obj[0],b=ROLES.filter(r=>r.w).sort((x,y)=>S.m[y.id]-S.m[x.id])[0];return`Signal ${S.sig}/100. The warmest group is ${b.name.toLowerCase()}. The loudest objection is ${o?o.theme+' (raised by '+o.who+')':'unclear'}. ${o&&EXP[o.theme]?'Next test: '+EXP[o.theme]:''}`}
+ const neg=THEMES[a.role].neg[a.i%THEMES[a.role].neg.length],pos=THEMES[a.role].pos[a.i%THEMES[a.role].pos.length];
+ const mine=state.posts.filter(p=>p.a===a.i).map(p=>p.theme);const worry=mine.find(t=>THEMES[a.role].neg.includes(t))||neg;
+ if(/price|pay|cost/i.test(q))return a.stance>.15?`${I.price} is fine if it works as promised. I'd pay it for three months and then judge.`:`At ${I.price} I'm not convinced. Show me a saving bigger than the fee in the first month.`;
+ return `I'm ${word(a.stance).toLowerCase()}. ${a.stance>0?'What I like: '+pos+'.':'My main concern is '+worry+'.'} ${EXP[worry]?'What would move me: '+EXP[worry].replace(/^./,c=>c.toLowerCase()):''}`}
+$('#askF').onsubmit=async e=>{e.preventDefault();const q=$('#askI').value.trim();if(!q||!state.agents.length)return;const k=$('#who').value;const a=k==='report'?null:state.agents[+k];
+ const L=chats[k]=chats[k]||[];L.push({me:1,t:q});$('#askI').value='';const ans={t:'…'};L.push(ans);renderLog();
+ if(state.mode==='live'&&ready()){const S=state.report.S;const ctx=a?`You are ${a.name}, a ${ROLES[RI[a.role]].name.toLowerCase().replace(/s$/,'')} in a simulated discussion about the startup ${state.idea.name}: ${state.idea.summary}. Persona: ${a.persona}. Your stance now: ${word(a.stance)} (${a.stance.toFixed(2)} on -1..1). Your posts: ${state.posts.filter(p=>p.a===a.i).map(p=>p.text).join(' / ')||'none'}. Stay in character, be specific and honest, under 120 words.`
+   :`You are the ReportAgent of a startup-idea swarm simulation for ${state.idea.name}: ${state.idea.summary}. Signal ${S.sig}/100 (start ${S.sig0}). Group stances: ${ROLES.map(r=>r.short+' '+S.m[r.id].toFixed(2)).join(', ')}. Events: ${state.events.map(e=>e.t).join('; ')||'none'}. Report: ${state.report.verdict} Objections: ${state.report.objections.map(o=>o.point).join('; ')}. Answer from this evidence only, under 150 words, and say when the simulation cannot tell.`;
+  const convo=L.slice(0,-1).map(m=>(m.me?'User: ':'You: ')+m.t).join('\n');
+  try{ans.t=await askText(`${ctx}\n\nConversation so far:\n${convo}\n\nReply to the user's last message in plain text.`,({text})=>{ans.t=text;renderLog()})}catch(err){liveFail(err);ans.t=offlineAnswer(a,q)+' (offline answer)'}}
+ else ans.t=offlineAnswer(a,q);renderLog()};
+
+/* ---------- render all ---------- */
+function renderAll(){renderScrub();drawSwarm();drawLines();drawGraph();renderFeed();renderQueue();renderWho()}
+
+/* ---------- live availability ---------- */
+function aiName(){return {claude:'Claude',groq:'Groq',gemini:'Gemini',anthropic:'Claude'}[prov]}
+function renderProv(){const opts=Object.entries(PROV).filter(([k])=>k!=='claude'||sample);
+ $('#prov').innerHTML=opts.map(([k,v])=>`<option value="${k}">${esc(v.label)}</option>`).join('');$('#prov').value=prov;
+ const k=keys()[prov]||{};$('#keyBox').hidden=prov==='claude';$('#saveKey').textContent=prov==='claude'?'Test':'Save and test';$('#forgetKey').hidden=prov==='claude'||!k.key;
+ if(prov!=='claude'){$('#apikey').value=k.key||'';$('#model').value=k.model||PROV[prov].model;$('#keyHelp').textContent=PROV[prov].help+' The key is kept only in this browser and sent only to that provider.'}
+ liveNote()}
+function liveNote(){const n=+$('#nRd').value+2;
+ $('#liveNote').textContent=ready()?`${aiName()} plays the audience: about ${n} AI calls per run.${prov==='claude'?' You may be asked to allow it on the first run.':''}`:'Off until you add an API key below (Groq and Gemini offer free keys). Without one, the offline engine writes template posts.';
+ $('#live').disabled=!ready();if(!ready())$('#live').checked=false}
+$('#prov').onchange=e=>{prov=e.target.value;try{localStorage.setItem('shoal-ai-prov',prov)}catch(_){}renderProv()};
+$('#forgetKey').onclick=()=>{const o=keys();delete o[prov];saveKeys(o);$('#keySt').textContent='Key removed from this browser.';$('#keySt').className='small';renderProv()};
+$('#saveKey').onclick=async()=>{const st=$('#keySt');
+ if(prov!=='claude'){const key=$('#apikey').value.trim();if(!key){st.textContent='Paste a key first.';st.className='small bad';$('#apikey').focus();return}const o=keys();o[prov]={key,model:$('#model').value.trim()||PROV[prov].model};saveKeys(o)}
+ st.className='small';st.textContent='Testing the connection…';$('#saveKey').disabled=true;
+ try{const v=await ask('Connection test for a simulation app. Return JSON {"ok":true,"persona":"a one-line persona of a sceptical investor"}.','quick');
+  if(!v||v.ok!==true)throw{code:'invalid_json'};st.className='small ok';st.textContent=`Working. ${aiName()} replied in character: “${String(v.persona||'').slice(0,90)}”`;$('#live').disabled=false;$('#live').checked=true}
+ catch(e){st.className='small bad';st.textContent=e.code==='bad_key'?'The key was refused. Check it and try again.':e.code==='rate_limited'?'Rate-limited by the provider. Wait a minute and test again.':e.code==='bad_request'?'The provider rejected the request: '+String(e.message||'check the model name').slice(0,140):e.code==='network'?'Could not reach the provider from this browser.':e.code==='not_granted'?'Claude access was not allowed.':'The reply was not usable. Try again or pick another model.'}
+ finally{$('#saveKey').disabled=false;liveNote();$('#forgetKey').hidden=prov==='claude'||!(keys()[prov]||{}).key}};
+(async()=>{try{sample=(typeof claude!=='undefined'&&claude.use)?await claude.use('sample'):null}catch(e){sample=null}
+ let saved='';try{saved=localStorage.getItem('shoal-ai-prov')||''}catch(e){}
+ prov=sample?'claude':(saved&&saved!=='claude'&&PROV[saved]?saved:(Object.keys(keys()).find(k=>PROV[k])||'groq'));
+ renderProv();if(ready()&&!state.running)$('#live').checked=true;if(!ready())$('#aiset').open=false})();
+$('#nRd').addEventListener('input',liveNote);
+
+/* ---------- open mid-use: an instant offline run ---------- */
+(async()=>{$('#live').checked=false;await run(true);if(ready())$('#live').checked=true;status(`Showing an instant offline run of the sample idea. Edit the brief${ready()?' and run it with the live AI audience':', add an AI key in AI audience settings for a live audience'}, or add an event and run another round.`)})();
+}
+</script>
+</body>
+</html>
