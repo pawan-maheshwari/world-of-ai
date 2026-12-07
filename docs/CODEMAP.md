@@ -13,7 +13,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `harmonia.html` | 219 KB | 2877 | 2 |
 | `index.html` | 180 KB | 1776 | 3 |
 | `green-llm.html` | 161 KB | 2468 |  |
-| `shoal.html` | 115 KB | 1011 |  |
+| `shoal.html` | 120 KB | 1052 |  |
 | `origin-lens.html` | 86 KB | 1096 |  |
 | `assay.html` | 53 KB | 557 | 2 |
 | `range-studio.html` | 37 KB | 541 |  |
@@ -393,10 +393,9 @@ _(145 structural anchors, first 120 shown — grep for the rest)_
 - L440 data `STOP`
 - L453 data `PROV`
 - L458 data `KEY_STORE`
-- L534 data `SITE_TH`
-- L535 data `SITE_SENT`
-- L804 data `GCATS`
-- functions (103): $@343, esc@344, clamp@345, sleep@346, rng@347, loadPreset@427, outs@431, remember@433, stage@436, status@437, parseOffline@441, typeOf@447, keys@459, saveKeys@460, ready@462, wait@463, callKey@464, extractJSON@481, b64@482, canSee@484, ask@485, askText@489, parseLive@492, spawn@510, snap@521, means@522, signal@523, word@524, applyEvent@527, pickPosters@528, influence@530, fill@533, offlinePosts@537, livePosts@545, runRound@561, offlineShock@577, liveShock@581, liveFail@584, run@590, renderQueue@622, drawSwarm@628, legendHTML@648, renderScrub@649, selectAgent@655, drawLines@661, drawGraph@677, tr@678, postHTML@694, renderFeed@696, stats@704, top@706, offlineReport@713, writeReport@727, arr@740, li@744, renderReport@745, setMode@760, siteSt@767, fetchHtml@768, cleanUrl@772, textOf@781, digest@782, uniq@783, host@790, useSite@794, shrink@799, renderShots@800, shotNote@801, guideCheck@805, lineAt@809, attrs@810, firstIdx@812, inner@815, vis@816, short@817, guideSummary@856, renderGuide@857, renderAcc@859, pdfSafe@866, pesc@867, tw@868, buildPdf@869, rgb@871, newPage@872, need@873, txt@874, wrap@875, para@876, rect@877, line@878, circ@879, head@880, lst@906, reportName@930, consistency@941, renderWho@952, whoChanged@955, renderLog@960, offlineAnswer@963, renderAll@978, aiName@981, renderProv@982, liveNote@987
+- L536 data `SITE_SENT`
+- L840 data `GCATS`
+- functions (109): $@343, esc@344, clamp@345, sleep@346, rng@347, loadPreset@427, outs@431, remember@433, stage@436, status@437, parseOffline@441, typeOf@447, keys@459, saveKeys@460, ready@462, wait@463, callKey@464, extractJSON@481, b64@482, canSee@484, ask@485, askText@489, parseLive@492, spawn@510, snap@521, means@522, signal@523, word@524, applyEvent@527, pickPosters@528, influence@530, fill@533, siteThemes@547, siteCred@553, sayOnce@555, offlinePosts@557, livePosts@565, runRound@582, offlineShock@602, liveShock@606, liveFail@609, run@615, renderQueue@647, drawSwarm@653, legendHTML@673, renderScrub@674, selectAgent@680, drawLines@686, drawGraph@702, tr@703, postHTML@719, renderFeed@721, stats@729, top@731, offlineReport@738, writeReport@752, arr@765, li@769, renderReport@770, setMode@785, siteSt@792, wordsIn@796, fetchHtml@797, cleanUrl@802, textOf@811, digest@812, uniq@813, host@820, useSite@830, shrink@835, renderShots@836, shotNote@837, guideCheck@841, lineAt@845, attrs@846, firstIdx@848, inner@851, vis@852, short@853, guideSummary@892, renderGuide@893, renderAcc@895, pdfSafe@902, pesc@903, tw@904, buildPdf@905, rgb@907, newPage@908, need@909, txt@910, wrap@911, para@912, rect@913, line@914, circ@915, head@916, lst@942, reportName@966, consistency@977, cr@979, renderWho@990, whoChanged@993, renderLog@998, offlineAnswer@1001, renderAll@1016, audienceLabel@1019, aiName@1022, renderProv@1023, liveNote@1028
 ### `origin-lens.html`
 - L12 style
 - L209 style
