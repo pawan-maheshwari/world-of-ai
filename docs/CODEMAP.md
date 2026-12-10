@@ -9,7 +9,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | File | Size | Lines | Long lines |
 |---|---|---|---|
 | `stotra-sangraha.html` | 1.7 MB | 1732 | 46 |
-| `meridian-test-agents.html` | 674 KB | 4210 | 4 |
+| `meridian-test-agents.html` | 720 KB | 4518 | 4 |
 | `harmonia.html` | 219 KB | 2877 | 2 |
 | `index.html` | 180 KB | 1776 | 3 |
 | `green-llm.html` | 161 KB | 2468 |  |
@@ -86,128 +86,128 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L1614 data `LAY`
 - functions (24): $@1607, fit@1615, show@1621, byHash@1622, onScroll@1627, step@1631, setAuto@1633, setFs@1637, mark@1645, pageKit@1646, playKit@1647, stopSound@1648, followSound@1649, rnd@1658, setPalette@1661, sizeSky@1662, mix@1666, sky@1667, decorate@1692, updDarshan@1702, placeDarshan@1703, dzVis@1704, sizeFx@1716, fxLoop@1717
 ### `meridian-test-agents.html`
-_(161 structural anchors, first 120 shown — grep for the rest)_
+_(169 structural anchors, first 120 shown — grep for the rest)_
 - L15 style
-- L130 script
-- L146 div# `tabs`
-- L151 section `s-agents`
-- L159 section `s-coverage`
-- L160 h2 `Test activity across SAP Activate phases`
-- L177 section `s-si`
-- L178 h2 `Retail simplification items, mapped to their owning agent`
-- L189 section `s-design`
-- L190 h2 `ISTQB test designer`
-- L236 section `s-scripts`
-- L237 h2 `Script studio`
-- L247 section `s-plan`
-- L248 h2 `Test plan &amp; Gantt, calibrated on past projects`
-- L283 section `s-performance`
-- L284 h2 `Performance workload model`
-- L295 section `s-pilot`
-- L296 h2 `Pilot evidence`
-- L330 section `s-recon`
-- L331 h2 `Data reconciliation`
-- L346 section `s-interfaces`
-- L347 h2 `Interface mapping, ECC → S/4HANA`
-- L360 section `s-qcuip`
-- L361 h2 `QC / ALM test cases → UiPath for S/4HANA`
-- L393 section `s-pack`
-- L394 h2 `Agent pack for Claude Code`
-- L402 section `s-readme`
-- L403 h2 `Read me`
-- L414 script
-- L419 data `DOCS`
-- L430 data `CONVERSION_STEPS`
-- L449 data `SI_RETURN_CODES`
-- L458 data `ISTQB`
-- L504 data `ACTIVATE_PHASES`
-- L505 data `MATRIX`
-- L521 data `MODULES`
-- L1078 data `ROLE_AGENTS`
-- L1124 data `FSD_FEATURES`
-- L1126 data `PACK_VERSION`
-- L1127 data `SI_PRIMARY`
-- L1128 data `STATUS_LABEL`
-- L1134 script
-- L1138 data `LEVEL_CODE`
-- L1139 data `LEVEL_ENV`
-- L1140 data `TECH`
-- L1300 data `PW_HELPERS`
-- L1422 data `PW_AUTH`
-- L1438 data `PW_A11Y`
-- L1459 data `PW_CONFIG`
-- L1506 data `SE_HELPERS`
-- L1610 data `SE_CONFTEST`
-- L1781 data `SKILLS_ALL`
-- L1782 data `GUARDRAILS`
-- L1800 data `MODULE_NOTES`
-- L1941 data `LR_INIT`
-- L1959 script
-- L1960 script
-- L1966 data `PHASE_KEYS`
-- L1967 data `PHASE_LABEL`
-- L1971 data `SAMPLE_HISTORY`
-- L1981 data `BENCHMARKS`
-- L1987 data `DEFAULT_CFG`
-- L2055 data `OWN`
-- L2102 data `DAY`
-- L2159 data `SHARE_MAP`
-- L2225 script
-- L2228 data `PACK_VERSION`
-- L2259 data `DECISIONS`
-- L2260 data `GENESIS`
-- L2345 data `ALM_HEAD`
-- L2346 data `ALM_MAX_ROWS`
-- L2427 script
-- L2482 data `NOTE_RE`
-- L2488 data `SIC_ROLES`
-- L2501 data `ATC_ROLES`
-- L2511 data `CONV_OBJECTS`
-- L2578 data `CASE_ID`
-- L2603 data `PHASES`
-- L2619 data `DEFAULT_CRITERIA`
-- L2684 data `CSS`
-- L2695 script
-- L2724 style
-- L2731 h2 `' + esc(m.title) + '`
-- L2733 h2 `1. Test summary`
-- L2735 h2 `2. Test object and scope`
-- L2737 h2 `2. Test object and scope`
-- L2738 h2 `3. Evaluation against exit criteria`
-- L2739 h2 `4. Coverage and results by module`
-- L2743 h2 `5. Defects not fixed`
-- L2744 h2 `6. Performance`
-- L2747 h2 `' + sec + '. Governance and traceability`
-- L2749 h2 `' + n0 + '. Deviations from the test plan`
-- L2750 h2 `' + (n0 + 1) + '. Impediments and workarounds`
-- L2751 h2 `' + (n0 + 2) + '. Unmitigated risks`
-- L2752 h2 `' + (n0 + 3) + '. Lessons learned`
-- L2753 h2 `' + (n0 + 4) + '. Sign-off`
-- L2762 h2 `Pilot metrics`
-- L2770 h2 `How each number is calculated`
-- L2778 script
-- L2784 data `CAT`
-- L2792 data `RULES`
-- L2822 data `MATERIAL_CARRIERS`
-- L2823 data `MATNR_SI`
-- L2824 data `MODULE_HINTS`
-- L2828 data `INV_ROLES`
-- L2893 data `CATALOGUE`
-- L2932 data `CAT_HEAD`
-- L2954 h2 `How outcomes are decided`
-- L2959 script
-- L2960 style
-- L2970 script
-- L2976 data `LEVELS`
-- L2978 data `RECON_NA`
-- L3021 h2 `Gaps`
-- L3022 h2 `Modules`
-- L3024 h2 `What each column requires`
-- L3027 style
-- L3032 script
-- L3044 data `SRC`
-- L3053 data `TCODE_MAP`
-- functions (292): M@520, modById@1142, procById@1143, riskScore@1144, priority@1145, pad@1146, step@1147, decimals@1148, fmt@1149, dataOf@1150, baseSteps@1152, siFor@1162, genTestCases@1163, id@1169, mk@1170, saveStep@1175, testCasesToCSV@1258, esc@1259, q@1266, pyq@1267, camel@1268, genPlaywright@1269, genSelenium@1477, workloadModel@1630, num@1631, xmlEsc@1661, readPath@1662, v@1663, keyFields@1667, genJMeter@1668, prop@1672, sampler@1673, assertion@1682, genLoadRunner@1735, siOwner@1794, siRole@1795, riskTable@1796, fm@1797, fsdSection@1806, cell@1808, moduleAgentMd@1813, roleAgentMd@1859, num@2000, sanitize@2001, cleanHistory@2015, feats@2022, CI@2023, estimate@2026, z@2031, round1@2052, network@2057, lagDep@2060, mondayOf@2103, addWeeks@2104, iso@2105, parseFreezes@2106, inWindow@2111, freezeHit@2112, inFreeze@2113, freezeEndAfter@2114, schedule@2117, forward@2122, buildPlan@2142, SHARE@2160, ov@2163, csvq@2186, effortToCSV@2187, toCSV@2188, toMermaid@2192, xmlEsc@2200, toMSPDI@2201, hrs@2203, historyToCSV@2211, historyFromCSV@2213, sha256@2231, r@2237, utf8@2248, canon@2250, textHash@2252, idNorm@2254, caseHash@2256, appendEntry@2261, verifyLedger@2278, reconcileLedgers@2296, appendOnly@2310, status@2316, csvq@2326, PRIO@2327, stepRows@2328, reviewNote@2329, labelsOf@2330, toXrayCSV@2333, cloudAlmRows@2347, splitRows@2361, qTestRows@2366, toscaRows@2375, rowsToCSV@2383, CRC@2386, crc32@2387, zip@2388, u16@2390, xesc@2400, colName@2401, toXLSX@2402, enc@2403, styleOf@2405, sheetXml@2406, selectForExport@2418, parseDelimited@2435, readXLSX@2453, dec@2458, get@2462, xmlText@2463, mapHeader@2475, notesIn@2483, words@2484, similarity@2485, parseSICheck@2490, parseATC@2503, siCatalog@2515, objectIndex@2516, buildScope@2520, counts@2536, caseScope@2542, customCodeCases@2555, scopedCases@2574, attr@2579, parseJUnit@2580, parsePlaywrightJSON@2587, parseJTL@2592, q@2594, parseResults@2596, phaseOf@2604, parseDefects@2607, median@2620, pct@2621, buildModel@2622, ev@2647, esc@2682, fmt@2683, barSVG@2697, niceStep@2709, lineSVG@2711, xs@2714, tbl@2722, stCell@2723, listOr@2727, completionHTML@2729, completionMD@2756, metricsHTML@2760, SL@2790, mapHeader@2832, parseInventory@2835, dirOf@2841, highFreq@2842, norm@2843, has@2844, mapInterface@2850, mapInventory@2865, interfaceCases@2870, id@2876, mk@2877, catalogueInventory@2933, catalogueCSV@2934, catalogueCases@2935, esc@2938, mappingRows@2939, mappingCSV@2941, mappingHTML@2942, chip@2944, mappingXLSXSheets@2962, nfrCases@2979, req@2992, audit@2995, esc@3016, auditHTML@3017, cell@3018, add@3054, norm@3088, headerMap@3089, knownCodes@3095, tcodesIn@3097, paramsIn@3107, actionOf@3120, parseQC@3123, get@3129, detectModule@3154, pascal@3169, remapText@3170, convert@3171, by@3189, tmBulk@3193, csvCell@3194, remapCSV@3195, mapCSV@3201, planMD@3202, flakiness@3262, classifyFailure@3272, healPlan@3285, healMD@3304, cnt@3305, T@3363, sumP@3365, readOnly@3445, query@3446, se16h@3451, num@3454, normKey@3463, rowsToSide@3464, r6@3480, compare@3483, normKeyText@3505, runCycle@3506, by@3509, esc@3515, fmt@3516, stChip@3525, trendSVG@3527, signoffHTML@3533, differencesCSV@3548, reconSamples@3560, both@3564, bump@3576, glS4@3584, list@3585, samples@3613, csv@3616, xmlEsc@3651, $@3675, esc@3676, toast@3678, copy@3679, opt@3680, codeBlock@3682, route@3687, drawConst@3697, renderCard@3724, totalCases@3741, shade@3746, heatDetail@3748, renderEE@3755, renderSI@3763, fillProc@3773, renderDesign@3780, pr@3784, drawViz@3790, txt@3793, ledger@3840, saveLedger@3841, reviewer@3845, decide@3846, reviewFooter@3849, renderLedger@3857, moduleCases@3866, exportSet@3869, exportPayload@3870, renderScripts@3885, allModuleCases@3900, pvTable@3902, pvScopeView@3905, tile@3906, pvSave@3915, pvReadResults@3926, pvResView@3930, pvModel@3932, num@3934, pvShow@3938, rcCatalog@3947, rcShow@3949, rcHistory@3957, rcRender@3958, ifUnderTest@3981, extraCases@3982, ifRender@3983, quRender@4010, quShow@4018, quRun@4022, quCsv@4028, sfx@4029, hlRender@4036, wl@4049, renderPerf@4052, drawProf@4063, renderPack@4085, fmtD@4102, flagInputs@4104, renderHist@4117, tot@4119, renderPlan@4129, drawGantt@4145, X@4149, band@4153
+- L131 script
+- L147 div# `tabs`
+- L152 section `s-agents`
+- L160 section `s-coverage`
+- L161 h2 `Test activity across SAP Activate phases`
+- L178 section `s-si`
+- L179 h2 `Retail simplification items, mapped to their owning agent`
+- L190 section `s-design`
+- L191 h2 `ISTQB test designer`
+- L237 section `s-scripts`
+- L238 h2 `Script studio`
+- L248 section `s-plan`
+- L249 h2 `Test plan &amp; Gantt, calibrated on past projects`
+- L284 section `s-performance`
+- L285 h2 `Performance workload model`
+- L296 section `s-pilot`
+- L297 h2 `Pilot evidence`
+- L331 section `s-recon`
+- L332 h2 `Data reconciliation`
+- L347 section `s-interfaces`
+- L348 h2 `Interface mapping, ECC → S/4HANA`
+- L361 section `s-qcuip`
+- L362 h2 `QC / ALM test cases → UiPath for S/4HANA`
+- L406 section `s-pack`
+- L407 h2 `Agent pack for Claude Code`
+- L415 section `s-readme`
+- L416 h2 `Read me`
+- L427 script
+- L432 data `DOCS`
+- L443 data `CONVERSION_STEPS`
+- L462 data `SI_RETURN_CODES`
+- L471 data `ISTQB`
+- L517 data `ACTIVATE_PHASES`
+- L518 data `MATRIX`
+- L534 data `MODULES`
+- L1091 data `ROLE_AGENTS`
+- L1137 data `FSD_FEATURES`
+- L1139 data `PACK_VERSION`
+- L1140 data `SI_PRIMARY`
+- L1141 data `STATUS_LABEL`
+- L1147 script
+- L1151 data `LEVEL_CODE`
+- L1152 data `LEVEL_ENV`
+- L1153 data `TECH`
+- L1313 data `PW_HELPERS`
+- L1435 data `PW_AUTH`
+- L1451 data `PW_A11Y`
+- L1472 data `PW_CONFIG`
+- L1519 data `SE_HELPERS`
+- L1623 data `SE_CONFTEST`
+- L1794 data `SKILLS_ALL`
+- L1795 data `GUARDRAILS`
+- L1813 data `MODULE_NOTES`
+- L1955 data `LR_INIT`
+- L1973 script
+- L1974 script
+- L1980 data `PHASE_KEYS`
+- L1981 data `PHASE_LABEL`
+- L1985 data `SAMPLE_HISTORY`
+- L1995 data `BENCHMARKS`
+- L2001 data `DEFAULT_CFG`
+- L2069 data `OWN`
+- L2116 data `DAY`
+- L2173 data `SHARE_MAP`
+- L2239 script
+- L2242 data `PACK_VERSION`
+- L2273 data `DECISIONS`
+- L2274 data `GENESIS`
+- L2359 data `ALM_HEAD`
+- L2360 data `ALM_MAX_ROWS`
+- L2441 script
+- L2496 data `NOTE_RE`
+- L2502 data `SIC_ROLES`
+- L2515 data `ATC_ROLES`
+- L2525 data `CONV_OBJECTS`
+- L2592 data `CASE_ID`
+- L2617 data `PHASES`
+- L2633 data `DEFAULT_CRITERIA`
+- L2698 data `CSS`
+- L2709 script
+- L2738 style
+- L2745 h2 `' + esc(m.title) + '`
+- L2747 h2 `1. Test summary`
+- L2749 h2 `2. Test object and scope`
+- L2751 h2 `2. Test object and scope`
+- L2752 h2 `3. Evaluation against exit criteria`
+- L2753 h2 `4. Coverage and results by module`
+- L2757 h2 `5. Defects not fixed`
+- L2758 h2 `6. Performance`
+- L2761 h2 `' + sec + '. Governance and traceability`
+- L2763 h2 `' + n0 + '. Deviations from the test plan`
+- L2764 h2 `' + (n0 + 1) + '. Impediments and workarounds`
+- L2765 h2 `' + (n0 + 2) + '. Unmitigated risks`
+- L2766 h2 `' + (n0 + 3) + '. Lessons learned`
+- L2767 h2 `' + (n0 + 4) + '. Sign-off`
+- L2776 h2 `Pilot metrics`
+- L2784 h2 `How each number is calculated`
+- L2792 script
+- L2798 data `CAT`
+- L2806 data `RULES`
+- L2836 data `MATERIAL_CARRIERS`
+- L2837 data `MATNR_SI`
+- L2838 data `MODULE_HINTS`
+- L2842 data `INV_ROLES`
+- L2907 data `CATALOGUE`
+- L2946 data `CAT_HEAD`
+- L2968 h2 `How outcomes are decided`
+- L2973 script
+- L2974 style
+- L2984 script
+- L2990 data `LEVELS`
+- L2992 data `RECON_NA`
+- L3035 h2 `Gaps`
+- L3036 h2 `Modules`
+- L3038 h2 `What each column requires`
+- L3041 style
+- L3046 script
+- L3058 data `SRC`
+- L3067 data `TCODE_MAP`
+- functions (332): M@533, modById@1155, procById@1156, riskScore@1157, priority@1158, pad@1159, step@1160, decimals@1161, fmt@1162, dataOf@1163, baseSteps@1165, siFor@1175, genTestCases@1176, id@1182, mk@1183, saveStep@1188, testCasesToCSV@1271, esc@1272, q@1279, pyq@1280, camel@1281, genPlaywright@1282, genSelenium@1490, workloadModel@1643, num@1644, xmlEsc@1674, readPath@1675, v@1676, keyFields@1680, genJMeter@1681, prop@1685, sampler@1686, assertion@1695, genLoadRunner@1748, siOwner@1807, siRole@1808, riskTable@1809, fm@1810, fsdSection@1819, cell@1821, moduleAgentMd@1826, roleAgentMd@1872, num@2014, sanitize@2015, cleanHistory@2029, feats@2036, CI@2037, estimate@2040, z@2045, round1@2066, network@2071, lagDep@2074, mondayOf@2117, addWeeks@2118, iso@2119, parseFreezes@2120, inWindow@2125, freezeHit@2126, inFreeze@2127, freezeEndAfter@2128, schedule@2131, forward@2136, buildPlan@2156, SHARE@2174, ov@2177, csvq@2200, effortToCSV@2201, toCSV@2202, toMermaid@2206, xmlEsc@2214, toMSPDI@2215, hrs@2217, historyToCSV@2225, historyFromCSV@2227, sha256@2245, r@2251, utf8@2262, canon@2264, textHash@2266, idNorm@2268, caseHash@2270, appendEntry@2275, verifyLedger@2292, reconcileLedgers@2310, appendOnly@2324, status@2330, csvq@2340, PRIO@2341, stepRows@2342, reviewNote@2343, labelsOf@2344, toXrayCSV@2347, cloudAlmRows@2361, splitRows@2375, qTestRows@2380, toscaRows@2389, rowsToCSV@2397, CRC@2400, crc32@2401, zip@2402, u16@2404, xesc@2414, colName@2415, toXLSX@2416, enc@2417, styleOf@2419, sheetXml@2420, selectForExport@2432, parseDelimited@2449, readXLSX@2467, dec@2472, get@2476, xmlText@2477, mapHeader@2489, notesIn@2497, words@2498, similarity@2499, parseSICheck@2504, parseATC@2517, siCatalog@2529, objectIndex@2530, buildScope@2534, counts@2550, caseScope@2556, customCodeCases@2569, scopedCases@2588, attr@2593, parseJUnit@2594, parsePlaywrightJSON@2601, parseJTL@2606, q@2608, parseResults@2610, phaseOf@2618, parseDefects@2621, median@2634, pct@2635, buildModel@2636, ev@2661, esc@2696, fmt@2697, barSVG@2711, niceStep@2723, lineSVG@2725, xs@2728, tbl@2736, stCell@2737, listOr@2741, completionHTML@2743, completionMD@2770, metricsHTML@2774, SL@2804, mapHeader@2846, parseInventory@2849, dirOf@2855, highFreq@2856, norm@2857, has@2858, mapInterface@2864, mapInventory@2879, interfaceCases@2884, id@2890, mk@2891, catalogueInventory@2947, catalogueCSV@2948, catalogueCases@2949, esc@2952, mappingRows@2953, mappingCSV@2955, mappingHTML@2956, chip@2958, mappingXLSXSheets@2976, nfrCases@2993, req@3006, audit@3009, esc@3030, auditHTML@3031, cell@3032, add@3068, norm@3102, headerMap@3103, knownCodes@3109, tcodesIn@3111, paramsIn@3121, actionOf@3134, parseQC@3137, get@3143, detectModule@3168, pascal@3183, remapText@3184, convert@3185, by@3203, tmBulk@3207, csvCell@3208, remapCSV@3209, mapCSV@3215, planMD@3216, flakiness@3276, classifyFailure@3286, healPlan@3299, healMD@3318, cnt@3319, x@3385, vbStr@3386, ident@3387, key@3388, guid@3390, Doc@3397, header@3399, invoke@3413, indent@3418, seq@3419, typeInto@3420, click@3421, getText@3422, appCard@3423, verify@3424, doThrow@3425, wrap@3426, P@3429, compFor@3456, componentXaml@3457, fieldArg@3459, shortId@3479, harvestUFT@3480, targetMap@3498, targetsCSV@3504, parseFunctionLib@3515, linkDependents@3526, functionXaml@3528, functionsCSV@3531, defaultsFromParams@3536, mapArgs@3537, caseTargets@3551, xamlTestCase@3552, expText@3569, buildProject@3583, buildMD@3601, T@3648, sumP@3650, readOnly@3730, query@3731, se16h@3736, num@3739, normKey@3748, rowsToSide@3749, r6@3765, compare@3768, normKeyText@3790, runCycle@3791, by@3794, esc@3800, fmt@3801, stChip@3810, trendSVG@3812, signoffHTML@3818, differencesCSV@3833, reconSamples@3845, both@3849, bump@3861, glS4@3869, list@3870, samples@3898, csv@3901, xmlEsc@3936, $@3960, esc@3961, toast@3963, copy@3964, opt@3965, codeBlock@3967, route@3972, drawConst@3982, renderCard@4009, totalCases@4026, shade@4031, heatDetail@4033, renderEE@4040, renderSI@4048, fillProc@4058, renderDesign@4065, pr@4069, drawViz@4075, txt@4078, ledger@4125, saveLedger@4126, reviewer@4130, decide@4131, reviewFooter@4134, renderLedger@4142, moduleCases@4151, exportSet@4154, exportPayload@4155, renderScripts@4170, allModuleCases@4185, pvTable@4187, pvScopeView@4190, tile@4191, pvSave@4200, pvReadResults@4211, pvResView@4215, pvModel@4217, num@4219, pvShow@4223, rcCatalog@4232, rcShow@4234, rcHistory@4242, rcRender@4243, ifUnderTest@4266, extraCases@4267, ifRender@4268, quRender@4295, quShow@4303, quRun@4307, quCsv@4313, sfx@4314, hlRender@4321, pbParsed@4333, pbBuild@4334, pbRender@4337, pbShow@4345, wl@4357, renderPerf@4360, drawProf@4371, renderPack@4393, fmtD@4410, flagInputs@4412, renderHist@4425, tot@4427, renderPlan@4437, drawGantt@4453, X@4457, band@4461
 ### `harmonia.html`
 - L18 style
 - L361 style
