@@ -12,10 +12,10 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `meridian-test-agents.html` | 720 KB | 4518 | 4 |
 | `harmonia.html` | 219 KB | 2877 | 2 |
 | `index.html` | 180 KB | 1776 | 3 |
+| `assay.html` | 174 KB | 893 | 2 |
 | `green-llm.html` | 161 KB | 2468 |  |
 | `shoal.html` | 122 KB | 1065 |  |
 | `origin-lens.html` | 86 KB | 1096 |  |
-| `assay.html` | 77 KB | 893 | 2 |
 | `range-studio.html` | 37 KB | 541 |  |
 | `spaces/origin-lens-models/app.py` | 5 KB | 144 |  |
 | `tools/claude/codemap.py` | 5 KB | 129 |  |
@@ -314,6 +314,35 @@ _(169 structural anchors, first 120 shown — grep for the rest)_
 - L1503 data `ADD`
 - L1639 data `FILTERS`
 - functions (68): renderRows@976, selectBeacon@999, PTS@1037, ll@1041, rot@1045, slerp@1051, resize@1055, hudCoord@1063, draw@1075, loop@1146, pos@1161, animateTo@1181, onScroll@1198, setTheme@1207, hit@1221, botReply@1251, esc@1255, botScroll@1256, addMsg@1257, clearChips@1262, addChips@1263, typing@1269, botSend@1271, openBot@1284, closeBot@1291, copyLink@1299, done@1301, fb@1302, doShare@1305, fmtCount@1326, animateCount@1327, initVisitors@1332, openModal@1384, closeModal@1385, $@1415, h@1422, open3D@1426, close3D@1448, cssColor@1464, ll2v@1468, fmtLL@1472, hash@1477, vnoise@1478, fbm@1484, glowTex@1485, build@1494, counts@1630, resize@1632, inFilter@1640, buildFilters@1641, visibleOrder@1654, select@1655, deselect@1673, step@1674, flyTo@1676, startTour@1685, run@1687, stopTour@1691, bindInput@1696, end@1707, dist2@1712, clampPh@1722, zoom@1723, setPtr@1724, pick@1725, hoverPick@1729, facing@1732, loop@1733
+### `assay.html`
+- L12 style
+- L327 section `top`
+- L332 h2 `Assay`
+- L373 section `overview`
+- L377 h2 `Whose promises hold up?`
+- L388 section `ledger`
+- L392 h2 `Every claim, weighed`
+- L400 section `desk`
+- L404 h2 `New releases and audits`
+- L412 section `how`
+- L416 h2 `How a hallmark is struck`
+- L449 section `watch`
+- L453 h2 `Checked every morning`
+- L477 script
+- L479 data `ASSAY`
+- L486 data `SNAPSHOT`
+- L489 data `DESK_SNAPSHOT`
+- L492 data `METRICS`
+- L497 data `VERDICTS`
+- L503 data `ORDER`
+- L504 data `PIPCH`
+- L505 data `DIR_WORDS`
+- L576 data `SPAN`
+- L596 data `PROVIDER`
+- L599 data `DATA`
+- L600 data `OPEN`
+- L838 data `DESK`
+- functions (37): delta@507, refVerdict@513, purity@529, karatOf@536, esc@542, phrase@543, fmtDate@549, reduced@550, stamp@552, ring@563, meter@577, claimFigs@587, shortName@594, vsName@595, scored@603, countsOf@607, strip@608, renderPlate@612, renderOverview@620, renderFilters@639, claimCard@646, src@648, renderLedger@666, renderWatch@692, renderAll@702, rerender@703, getJSON@706, loadLive@707, setSource@716, openRelease@724, sim@760, apply@776, update@798, postCard@839, renderDesk@859, focusPost@866, focusRelease@871
 ### `green-llm.html`
 - L10 style
 - L356 style
@@ -433,35 +462,6 @@ _(169 structural anchors, first 120 shown — grep for the rest)_
 - L1039 data `MODEL_ON`
 - L1041 data `MODEL_MSG`
 - functions (75): $@402, clamp@404, sig@405, css@406, escH@407, pct@408, show@413, band@420, pt@428, arc@429, gauge@430, barColor@440, renderSignals@441, setVerdict@446, toast@447, copyReport@448, reEsc@458, words@480, splitSent@481, cv@482, isHead@484, analyzeText@485, normS@528, renderText@529, runText@554, excerpt@565, runTextJudge@567, num@585, renderCuesTo@595, countWords@596, loadScript@604, cleanPdf@605, cap@607, head@608, extractText@622, openDoc@641, resetText@656, latin@672, parseExif@673, parseTiff@684, u16@686, u32@687, str@688, ifd@690, metaText@708, add@710, readMeta@739, fft@753, toGray@760, residual@761, spectrum@767, at@779, pixelAnalysis@796, drawOverlay@821, loadImg@827, analyzeImage@830, renderImage@876, runJudge@910, num@917, renderCues@927, li@928, makeSample@942, getKey@972, setKey@973, toJpegB64@974, useKey@1002, openKeybox@1012, siteSetup@1013, ap@1032, callSpace@1042, modelReset@1051, modelBusy@1052, shortName@1053, runModelText@1054, runModelImage@1069
-### `assay.html`
-- L12 style
-- L326 section `top`
-- L331 h2 `Assay`
-- L372 section `overview`
-- L376 h2 `Whose promises hold up?`
-- L387 section `ledger`
-- L391 h2 `Every claim, weighed`
-- L399 section `desk`
-- L403 h2 `New releases and audits`
-- L411 section `how`
-- L415 h2 `How a hallmark is struck`
-- L448 section `watch`
-- L452 h2 `Checked every morning`
-- L476 script
-- L478 data `ASSAY`
-- L485 data `SNAPSHOT`
-- L488 data `DESK_SNAPSHOT`
-- L491 data `METRICS`
-- L496 data `VERDICTS`
-- L502 data `ORDER`
-- L503 data `PIPCH`
-- L504 data `DIR_WORDS`
-- L575 data `SPAN`
-- L595 data `PROVIDER`
-- L598 data `DATA`
-- L599 data `OPEN`
-- L838 data `DESK`
-- functions (37): delta@506, refVerdict@512, purity@528, karatOf@535, esc@541, phrase@542, fmtDate@548, reduced@549, stamp@551, ring@562, meter@576, claimFigs@586, shortName@593, vsName@594, scored@602, countsOf@606, strip@607, renderPlate@611, renderOverview@619, renderFilters@638, claimCard@645, src@647, renderLedger@665, renderWatch@691, renderAll@701, rerender@702, getJSON@705, loadLive@706, setSource@715, openRelease@723, sim@760, apply@776, update@798, postCard@839, renderDesk@859, focusPost@866, focusRelease@871
 ### `range-studio.html`
 - L16 script
 - L17 style
