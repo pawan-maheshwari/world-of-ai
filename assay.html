@@ -4,174 +4,313 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Assay · LLM claim validation · World of AI</title>
-<meta name="description" content="Assay, a World of AI product from planetAI LLP: every LLM launch claim, tested against independent measurement and stamped Hallmarked, Plated or Fool's gold.">
+<meta name="description" content="Assay, a World of AI product from planetAI LLP: every LLM launch claim, tested against independent measurement, stamped Hallmarked, Plated or Fool's gold, and given a purity score out of 24 karats.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
 <style>
-/* Assay "Luminous Ledger" palette, carried into World of AI */
+/* Assay "Assay Office" design: the Luminous Ledger palette plus a gold purity scale */
 :root{
-  --bg:#F3F4F8; --panel:#FFFFFF; --ink:#12163A; --muted:#565C7D; --line:#DADDEA;
+  --bg:#F3F4F8; --panel:#FFFFFF; --ink:#12163A; --muted:#565C7D; --line:#DADDEA; --soft:#EEF0F7;
   --blue:#2F3FD9; --blue-soft:#E7E9FC; --signal:#E8601F;
-  --ok:#2F8A58; --part:#C9601B; --bad:#C2366B; --na:#7F7168;
+  --ok:#2F8A58; --part:#C9601B; --bad:#B0368F; --na:#7F7168;
+  --ok-t:rgba(47,138,88,.13); --part-t:rgba(201,96,27,.13); --bad-t:rgba(176,54,143,.12);
+  --gold-a:#9C6F12; --gold-b:#E2B04A; --gold-ink:#8A5F0A;
   --stone:#0E1233; --stone-ink:#EEF0FF; --stone-muted:#A9AFD6; --stone-line:#2A3063;
+  --shadow:0 1px 2px rgba(18,22,58,.06),0 8px 24px -12px rgba(18,22,58,.18);
   box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0B0E24; --panel:#141836; --ink:#E8EAFA; --muted:#A0A6CC; --line:#262B55;
+    --bg:#0B0E24; --panel:#141836; --ink:#E8EAFA; --muted:#A0A6CC; --line:#262B55; --soft:#1A1F44;
     --blue:#7B88FF; --blue-soft:#1E2352; --signal:#FF8A4C;
-    --ok:#5DC08A; --part:#FF8A4C; --bad:#F06AA0; --na:#B3A294;
+    --ok:#48A876; --part:#E67A3A; --bad:#C070D4; --na:#B3A294;
+    --ok-t:rgba(72,168,118,.18); --part-t:rgba(230,122,58,.17); --bad-t:rgba(192,112,212,.17);
+    --gold-a:#C8962E; --gold-b:#F6D58A; --gold-ink:#F0C866;
     --stone:#060817; --stone-line:#20264F;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.6);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0B0E24; --panel:#141836; --ink:#E8EAFA; --muted:#A0A6CC; --line:#262B55;
+  --bg:#0B0E24; --panel:#141836; --ink:#E8EAFA; --muted:#A0A6CC; --line:#262B55; --soft:#1A1F44;
   --blue:#7B88FF; --blue-soft:#1E2352; --signal:#FF8A4C;
-  --ok:#5DC08A; --part:#FF8A4C; --bad:#F06AA0; --na:#B3A294;
+  --ok:#48A876; --part:#E67A3A; --bad:#C070D4; --na:#B3A294;
+  --ok-t:rgba(72,168,118,.18); --part-t:rgba(230,122,58,.17); --bad-t:rgba(192,112,212,.17);
+  --gold-a:#C8962E; --gold-b:#F6D58A; --gold-ink:#F0C866;
   --stone:#060817; --stone-line:#20264F;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.6);
 }
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
 h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.08;margin:0;font-weight:600}
 p{margin:0}
 a{color:var(--blue)}
+button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--signal);outline-offset:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* World of AI ribbon: the site-wide chrome every instrument carries */
-.woa-ribbon{background:#05070F;border-bottom:1px solid #1E2440}
+.woa-ribbon{background:#05070F;border-bottom:1px solid #1E2440;padding-top:env(safe-area-inset-top,0px)}
 .woa-in{max-width:1080px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:500 11px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;color:#9AA6C2}
 .woa-in a{color:#E8B85C;text-decoration:none;border-bottom:1px solid rgba(232,184,92,.35)}
 .woa-in a:hover{border-bottom-color:#E8B85C}
 .woa-mark{width:15px;height:15px;flex:none}
 .woa-here{font-weight:700;color:inherit}
-.woa-right{row-gap:4px}
 .woa-sep{opacity:.45}
-.woa-right{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.woa-right{margin-left:auto;display:flex;gap:10px;row-gap:4px;align-items:center;flex-wrap:wrap}
 @media (max-width:620px){.woa-right{margin-left:0;width:100%}}
 
-/* Hero */
-.hero{background:radial-gradient(900px 300px at 90% -20%,rgba(47,63,217,.55),transparent 65%),radial-gradient(460px 200px at 4% 120%,rgba(232,96,31,.22),transparent 70%),var(--stone);color:var(--stone-ink);padding:40px 0 44px}
-.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}
-@media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:28px}}
+/* Hero: the assay office */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 320px at 92% -20%,rgba(47,63,217,.55),transparent 65%),radial-gradient(520px 240px at 0% 115%,rgba(226,176,74,.20),transparent 70%),var(--stone);color:var(--stone-ink);padding:38px 0 40px}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:repeating-linear-gradient(135deg,#fff 0 1px,transparent 1px 9px)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:26px}}
 .wordmark{display:flex;align-items:center;gap:14px}
-.wordmark svg{width:52px;height:52px;flex:none}
-.wordmark h1{font-size:clamp(48px,9vw,76px);letter-spacing:-.025em;line-height:.9}
-.endorse{margin-top:12px;font-size:13.5px;color:var(--stone-muted)}
+.wordmark svg{width:50px;height:50px;flex:none}
+.wordmark h1{font-size:clamp(46px,9vw,74px);letter-spacing:-.025em;line-height:.9}
+.endorse{margin-top:12px;font-size:13px;color:var(--stone-muted);letter-spacing:.02em}
 .endorse b{color:#E8B85C;font-weight:600}
-.thesis{font-family:"Newsreader",Georgia,serif;font-size:clamp(20px,2.6vw,25px);line-height:1.35;margin-top:22px;max-width:30ch;color:var(--stone-ink)}
-.thesis-sub{color:var(--stone-muted);margin-top:14px;max-width:56ch}
-.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:9px;padding:11px 16px;font:600 14px/1 "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent}
+.thesis{font-family:"Newsreader",Georgia,serif;font-size:clamp(21px,2.7vw,27px);line-height:1.3;margin-top:20px;max-width:26ch}
+.thesis em{font-style:normal;background:linear-gradient(90deg,#E8B85C,#F6D58A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.legend-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.lg{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--stone-ink);border:1px solid var(--stone-line);border-radius:999px;padding:5px 11px 5px 8px;background:rgba(255,255,255,.04)}
+.lg i{width:10px;height:10px;border-radius:50%}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:11px 16px;font:600 14px/1 "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;min-height:42px}
 .btn.primary{background:var(--signal);color:#fff}
 .btn.primary:hover{filter:brightness(1.08)}
-.btn.ghost{border-color:var(--stone-line);color:var(--stone-ink);background:rgba(255,255,255,.03)}
+.btn.ghost{border-color:var(--stone-line);color:var(--stone-ink);background:rgba(255,255,255,.04)}
 .btn.ghost:hover{border-color:var(--stone-muted)}
 
-/* Tally: the hero's live instrument */
-.tally{background:rgba(255,255,255,.04);border:1px solid var(--stone-line);border-radius:14px;padding:18px}
-.tally-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--stone-muted)}
-.tally-head b{color:var(--stone-ink);font-weight:600}
-.tally-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-@media (max-width:460px){.tally-grid{grid-template-columns:repeat(2,1fr)}}
-.tcell{background:none;border:1px solid transparent;border-radius:10px;padding:8px 4px 10px;color:var(--stone-ink);cursor:pointer;text-align:center;font:inherit;transition:border-color .2s,background .2s}
-.tcell:hover{background:rgba(255,255,255,.04)}
-.tcell[aria-pressed="true"]{border-color:var(--stone-muted);background:rgba(255,255,255,.06)}
-.tcell .stamp{width:74px;margin:0 auto}
-.tcell .n{display:block;font:600 26px/1 "Newsreader",serif;margin-top:6px}
-.tcell .l{display:block;font-size:11.5px;color:var(--stone-muted);margin-top:3px}
-.status{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12.5px;color:var(--stone-muted)}
+/* The assay plate: overall purity + verdict counters */
+.plate{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--stone-line);border-radius:18px;padding:18px;box-shadow:0 20px 50px -30px rgba(0,0,0,.8)}
+.plate-top{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.plate-top .ring{width:112px;height:112px}
+.plate-k{font:500 11px/1.3 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#E8B85C}
+.plate-h{font:600 21px/1.2 "Newsreader",serif;margin-top:4px}
+.plate-s{font-size:13px;color:var(--stone-muted);margin-top:4px}
+.tally-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.tcell{background:none;border:1px solid transparent;border-radius:12px;padding:6px 2px 8px;cursor:pointer;text-align:center;transition:border-color .2s,background .2s}
+.tcell:hover{background:rgba(255,255,255,.05)}
+.tcell[aria-pressed="true"]{border-color:var(--stone-muted);background:rgba(255,255,255,.07)}
+.tcell .stamp{width:62px;margin:0 auto}
+.tcell .n{display:block;font:600 24px/1 "Newsreader",serif;margin-top:4px;color:var(--stone-ink)}
+.tcell .l{display:block;font-size:11px;color:var(--stone-muted);margin-top:2px}
+.status{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--stone-muted)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--na);flex:none}
 .dot.live{background:#5DC08A;box-shadow:0 0 0 0 rgba(93,192,138,.6);animation:pulse 2.2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(93,192,138,0)}100%{box-shadow:0 0 0 0 rgba(93,192,138,0)}}
 @media (prefers-reduced-motion:reduce){.dot.live{animation:none}}
 
+/* Sticky section nav */
+.secnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:9px;padding-bottom:9px}
+.secnav .wrap::-webkit-scrollbar{display:none}
+.secnav a{flex:none;text-decoration:none;color:var(--muted);font:600 13.5px/1 "Instrument Sans",sans-serif;padding:9px 13px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.secnav a:hover{color:var(--ink)}
+.secnav a.on{color:var(--ink);background:var(--panel);border-color:var(--line);box-shadow:var(--shadow)}
+
 /* Sections */
-section.band{padding:52px 0 8px}
-.band-head{max-width:66ch;margin-bottom:22px}
-.band-head h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.012em}
-.band-head p{color:var(--muted);margin-top:10px}
+section.band{padding:44px 0 6px}
+.band-head{max-width:64ch;margin-bottom:20px}
+.eyebrow{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink)}
+.band-head h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.012em;margin-top:8px}
+.band-head p{color:var(--muted);margin-top:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+
+/* Karat ring */
+.ring{display:block}
+.ring .trk{stroke:var(--line)}
+.plate .ring .trk{stroke:rgba(255,255,255,.14)}
+.ring .tk{stroke:var(--panel)}
+.plate .ring .tk{stroke:#121640}
+.ring .kv{font:700 26px "Newsreader",Georgia,serif;fill:var(--ink)}
+.plate .ring .kv{fill:var(--stone-ink)}
+.ring .kl{font:600 8.5px "JetBrains Mono",monospace;letter-spacing:.14em;fill:var(--muted)}
+.plate .ring .kl{fill:var(--stone-muted)}
+
+/* Overview: lab tiles + purity league */
+.labs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.labs{grid-template-columns:1fr}}
+.lab{padding:16px;display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center}
+.lab .ring{width:72px;height:72px}
+.lab h3{font-size:20px}
+.lab .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.strip{display:flex;gap:2px;height:10px;border-radius:99px;overflow:hidden;margin-top:9px;background:var(--soft)}
+.strip i{display:block;height:100%}
+.strip i:first-child{border-radius:99px 0 0 99px}.strip i:last-child{border-radius:0 99px 99px 0}
+.counts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted)}
+.counts span{display:inline-flex;align-items:center;gap:5px}
+.counts i{width:8px;height:8px;border-radius:50%}
+.league{margin-top:14px;padding:6px 6px 10px}
+.league-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 12px 6px;flex-wrap:wrap}
+.league-head h3{font-size:21px}
+.league-head span{font-size:12.5px;color:var(--muted)}
+.lrow{display:grid;grid-template-columns:22px minmax(0,1.3fr) minmax(0,2fr) 54px;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:10px 12px;cursor:pointer}
+.lrow:hover{background:var(--soft)}
+.lrank{font:500 12px "JetBrains Mono",monospace;color:var(--muted)}
+.lname{font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.lname small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.lbar{position:relative;height:14px;border-radius:99px;background:var(--soft);overflow:hidden}
+.lbar b{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,var(--gold-a),var(--gold-b));transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.lbar u{position:absolute;top:0;bottom:0;width:2px;background:var(--panel);opacity:.75}
+.lpips{display:flex;gap:3px;margin-top:6px}
+.lpips i{width:14px;height:5px;border-radius:3px}
+.lk{font:700 19px/1 "Newsreader",serif;text-align:right;color:var(--gold-ink)}
+.lk.na{color:var(--muted);font-size:13px;font-family:"Instrument Sans",sans-serif;font-weight:500}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.lbar b{animation:none}}
+@media (max-width:560px){
+  .lrow{grid-template-columns:18px minmax(0,1fr) 46px;row-gap:6px}
+  .lrow .lmid{grid-column:2 / 4;grid-row:2}
+}
 
 /* Ledger */
-.filterbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
-.fchip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 12px;font:500 13px/1 "Instrument Sans",sans-serif;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.fchip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 13px;font:500 13px/1 "Instrument Sans",sans-serif;cursor:pointer;display:inline-flex;gap:7px;align-items:center;min-height:36px}
 .fchip i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .fchip[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .fcount{color:var(--muted);font-size:13px;margin-left:auto}
-.scen{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
-.scen-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-.scen h3{font-size:23px}
-.meta{font-size:12.5px;color:var(--muted)}
-.scen-sum{color:var(--muted);margin-top:8px;max-width:78ch}
-.claim{display:grid;grid-template-columns:78px 1fr;gap:16px;align-items:start;border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
-@media (max-width:560px){.claim{grid-template-columns:60px 1fr;gap:12px}}
-.claim .stamp{width:100%;height:auto;display:block}
-.ctext{font-weight:600;line-height:1.4}
-.tagk{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--blue-soft);color:var(--blue);margin-left:6px;vertical-align:2px;white-space:nowrap}
-.cnote{color:var(--muted);font-size:13.5px;margin-top:6px}
-.cflag{color:var(--bad);font-size:13.5px;margin-top:4px}
-.bar{width:100%;height:auto;display:block;margin-top:10px;overflow:visible}
-details.more{margin-top:8px;font-size:13.5px}
-details.more summary{cursor:pointer;color:var(--blue);font-weight:500}
-details.more ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
-details.more li{margin:3px 0}
+.linkbtn{background:none;border:0;color:var(--blue);font:500 13px/1 "Instrument Sans",sans-serif;cursor:pointer;padding:8px 4px}
+.rel{margin-bottom:14px;scroll-margin-top:70px;overflow:hidden;transition:box-shadow .3s}
+.rel.flash{box-shadow:0 0 0 3px var(--gold-b)}
+.rel-head{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:16px 18px;cursor:pointer}
+.rel-head .ring{width:76px;height:76px}
+.rel-head .rh{display:block;font:600 22px/1.15 "Newsreader",Georgia,serif}
+.rel-head .meta{display:block}
+.rel-head .vs{font:500 14px "Instrument Sans",sans-serif;color:var(--muted)}
+.meta{font-size:12.5px;color:var(--muted);margin-top:4px}
+.pips{display:flex;gap:4px;margin-top:9px;flex-wrap:wrap}
+.pip{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 "Instrument Sans",sans-serif;color:#fff}
+.pip.noref{background:transparent;border:1.5px dashed var(--na);color:var(--na)}
+.chev{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .25s}
+.rel[data-open="true"] .chev{transform:rotate(180deg)}
+@media (max-width:560px){.rel-head{grid-template-columns:62px 1fr 30px;gap:12px;padding:14px}.rel-head .ring{width:62px;height:62px}.rel-head .rh{font-size:19px}.chev{width:30px;height:30px}}
+.rel-body{border-top:1px solid var(--line);padding:4px 18px 18px}
+.rel[data-open="false"] .rel-body{display:none}
+.sum{margin-top:14px;color:var(--muted);font-size:14.5px;max-width:78ch}
+.sum.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sum-act{display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;font-size:13px}
+.claims{display:grid;gap:12px;margin-top:14px}
+.cl{border:1px solid var(--line);border-radius:14px;padding:14px;background:linear-gradient(180deg,var(--panel),var(--soft))}
+.cl-top{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:start}
+.cl-top .stamp{width:54px;height:54px}
+.ctext{font-weight:600;line-height:1.35}
+.tagk{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--blue-soft);color:var(--blue);margin-left:6px;vertical-align:2px;white-space:nowrap}
+.vword{font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;margin-top:6px;display:flex;align-items:center;gap:6px}
+.vword i{width:8px;height:8px;border-radius:50%}
+
+/* Touchstone meter: share of the promise that survived measurement */
+.meter-wrap{margin-top:12px}
+.meter{position:relative;height:22px;border-radius:8px;background:var(--soft);overflow:visible}
+.meter .z{position:absolute;top:0;bottom:0}
+.meter .z.b{left:0;width:26.67%;background:var(--bad-t);border-radius:8px 0 0 8px}
+.meter .z.p{left:26.67%;width:26.67%;background:var(--part-t)}
+.meter .z.o{left:53.33%;right:0;background:var(--ok-t);border-radius:0 8px 8px 0}
+.meter .f{position:absolute;left:0;top:5px;height:12px;border-radius:0 4px 4px 0;transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.meter .pr{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2.5px dashed var(--ink)}
+.meter .wrong{position:absolute;left:4px;top:3px;font:700 11px/16px "Instrument Sans",sans-serif;color:var(--bad)}
+.meter-ax{position:relative;height:16px;font:500 10.5px/16px "JetBrains Mono",monospace;color:var(--muted)}
+.meter-ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.meter-ax span:first-child{transform:none}
+.meter-ax .pa{color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){.meter .f{animation:none}}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.fig{border-radius:10px;background:var(--panel);border:1px solid var(--line);padding:8px 10px;min-width:0}
+.fig .k{font:500 10.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fig .v{font:600 15px/1.25 "Instrument Sans",sans-serif;margin-top:3px}
+.fig.hi .v{font:700 20px/1.1 "Newsreader",serif}
+@media (max-width:420px){.figs{grid-template-columns:1fr 1fr}.fig.hi{grid-column:1 / 3}}
+.awaiting{margin-top:12px;border:1.5px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--muted)}
+.cflag{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13px;color:var(--bad);background:var(--bad-t);border-radius:10px;padding:8px 10px}
+details.ev{margin-top:10px;font-size:13.5px}
+details.ev summary{cursor:pointer;color:var(--blue);font-weight:600;list-style:none;display:inline-flex;gap:6px;align-items:center}
+details.ev summary::-webkit-details-marker{display:none}
+details.ev summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid currentColor;font-size:12px;line-height:1}
+details.ev[open] summary::before{content:"–"}
+details.ev ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+details.ev li{margin:4px 0}
 .empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
-
-/* Verdict scale explainer */
-.scale-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
-.scale-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media (max-width:760px){.scale-row{grid-template-columns:1fr}}
-.ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-top:12px}
-.ctrl label span{font-weight:500;color:var(--muted)}
-.ctrl input[type=range]{width:100%;accent-color:var(--blue);margin-top:6px}
-.ctrl .check{display:flex;gap:8px;align-items:center;font-weight:500;margin-top:14px;font-size:13.5px}
-.outcome{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
-.outcome .stamp{width:120px}
-.outcome p{color:var(--muted);font-size:14px}
-.outcome b{color:var(--ink)}
-
-/* Watch */
-.watch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media (max-width:760px){.watch-grid{grid-template-columns:1fr}}
-.wcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-.wcard h3{font-size:19px}
-.wcard .big{font:600 34px/1 "Newsreader",serif;margin-top:10px}
-.wcard p{color:var(--muted);font-size:13.5px;margin-top:6px}
-.plist{list-style:none;padding:0;margin:10px 0 0;font:13px/1.7 "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
-.plist b{color:var(--ink);font-family:"Instrument Sans",sans-serif;font-weight:600}
 
 /* Release desk */
 .desk-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .rss{font:500 12.5px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--signal);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
-.posts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.posts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media (max-width:760px){.posts{grid-template-columns:1fr}}
-.post{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:20px;transition:box-shadow .3s}
-.post.detected{border-left-color:var(--signal)}
+.post{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:70px;transition:box-shadow .3s;box-shadow:var(--shadow)}
+.post.detected{border-top-color:var(--signal)}
 .post.flash{box-shadow:0 0 0 3px var(--signal)}
 .post-meta{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);flex-wrap:wrap}
 .kind{font:600 10.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:5px;background:var(--blue-soft);color:var(--blue)}
 .post.detected .kind{background:rgba(232,96,31,.14);color:var(--signal)}
-.post h3{font-size:21px}
+.post h3{font-size:20px}
 .post p{color:var(--muted);font-size:14px}
-.tstrip{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line)}
+.post p.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tstrip{display:flex;gap:2px;height:10px;border-radius:99px;overflow:hidden;background:var(--soft)}
 .tstrip i{display:block;height:100%}
 .hl{list-style:none;margin:0;padding:0;font-size:13.5px}
 .hl li{display:flex;gap:8px;align-items:baseline;margin:4px 0}
 .hl li i{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-1px)}
 .queue{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--signal)}
 .post-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
-.mini{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:7px 11px;font:500 12.5px/1 "Instrument Sans",sans-serif;cursor:pointer;text-decoration:none}
+.mini{border:1px solid var(--line);background:none;border-radius:9px;padding:8px 12px;font:500 12.5px/1 "Instrument Sans",sans-serif;cursor:pointer;text-decoration:none;color:var(--ink);min-height:34px;display:inline-flex;align-items:center}
 .mini:hover{border-color:var(--blue);color:var(--blue)}
 .desk-more{margin-top:14px}
-footer{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+
+/* How it works */
+.how{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
+@media (max-width:820px){.how{grid-template-columns:1fr}}
+.how .card{padding:18px}
+.how h3{font-size:21px}
+.how .lead{color:var(--muted);font-size:14px;margin-top:6px}
+.ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-top:14px}
+.ctrl label span{font-weight:500;color:var(--muted)}
+.ctrl input[type=range]{width:100%;accent-color:var(--blue);margin-top:8px;height:28px}
+.ctrl .check{display:flex;gap:8px;align-items:center;font-weight:500;margin-top:14px;font-size:13.5px}
+.outcome{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;margin-top:16px}
+.outcome .stamp{width:84px}
+.outcome p{color:var(--muted);font-size:14px}
+.outcome b{color:var(--ink)}
+.kscale{margin-top:14px}
+.kbar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:linear-gradient(90deg,var(--soft),var(--gold-a) 55%,var(--gold-b))}
+.kticks{position:relative;height:40px;margin-top:6px;font-size:12px;color:var(--muted)}
+.kticks span{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.kticks span b{display:block;font:700 16px/1.1 "Newsreader",serif;color:var(--ink)}
+.kticks span:first-child{transform:none;text-align:left}
+.kticks span:last-child{transform:translateX(-100%);text-align:right}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:14px;color:var(--muted)}
+.steps li b{color:var(--ink)}
+.steps li span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);font:700 13px "Instrument Sans",sans-serif}
+
+/* Watch */
+.watch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.watch-grid{grid-template-columns:1fr}}
+.wcard{padding:18px}
+.wcard h3{font-size:19px}
+.wcard .big{font:600 34px/1 "Newsreader",serif;margin-top:10px}
+.wcard p{color:var(--muted);font-size:13.5px;margin-top:6px}
+.plist{list-style:none;padding:0;margin:10px 0 0;font:13px/1.7 "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
+.plist b{color:var(--ink);font-family:"Instrument Sans",sans-serif;font-weight:600}
+.wcard .ctas .btn.ghost{color:var(--ink);border-color:var(--line);background:none}
+footer{margin-top:52px;border-top:1px solid var(--line);padding:24px 0 96px;color:var(--muted);font-size:13px}
 footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 footer a{color:var(--muted)}
-.theme-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 10px;font:500 12.5px/1 inherit;cursor:pointer}
+.theme-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:7px 11px;font:500 12.5px/1 "Instrument Sans",sans-serif;cursor:pointer}
+
+/* Floating back-to-top: a crucible ring that fills with gold as you read */
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:54px;height:54px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--stone);color:#fff;box-shadow:0 10px 26px -8px rgba(14,18,51,.55),0 0 0 1px rgba(255,255,255,.08);display:grid;place-items:center;opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .25s,transform .25s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{transform:translateY(-2px)}
+.totop svg{position:absolute;inset:0;width:54px;height:54px;transform:rotate(-90deg)}
+.totop .rt{stroke:rgba(255,255,255,.16)}
+.totop .rp{stroke:url(#tgold);transition:stroke-dashoffset .1s linear}
+.totop .arrow{position:relative;width:22px;height:22px}
+@media (prefers-reduced-motion:reduce){.totop,.totop .rp{transition:none}}
 </style>
 </head>
 <body>
@@ -184,7 +323,7 @@ footer a{color:var(--muted)}
   </div>
 </div>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
       <div class="wordmark">
@@ -192,63 +331,114 @@ footer a{color:var(--muted)}
         <h1>Assay</h1>
       </div>
       <p class="endorse">LLM claim validation · a <b>World of AI</b> product by planetAI LLP</p>
-      <p class="thesis">Every model launch arrives with a number. Assay checks whether that number survives independent measurement.</p>
-      <p class="thesis-sub">Vendor says 40% cheaper, 30% faster, half the tokens. Assay sets each claim against third-party benchmarks and your own test tasks, then strikes a hallmark: the gain is real, partly real, or marketing.</p>
+      <p class="thesis">Every model launch arrives with a number. Assay tests how much of it is <em>real gold</em>.</p>
+      <div class="legend-row" aria-label="The three hallmarks">
+        <span class="lg"><i style="background:var(--ok)"></i>Hallmarked · verified</span>
+        <span class="lg"><i style="background:var(--part)"></i>Plated · partly true</span>
+        <span class="lg"><i style="background:var(--bad)"></i>Fool's gold · marketing</span>
+      </div>
       <div class="ctas">
-        <a class="btn primary" id="labLink" href="#" target="_blank" rel="noopener">Open the lab ↗</a>
-        <a class="btn ghost" id="pdfLink" href="#" target="_blank" rel="noopener">Latest audit report (PDF)</a>
-        <a class="btn ghost" href="#ledger">Read the ledger ↓</a>
+        <a class="btn primary" href="#ledger">See the claims ↓</a>
+        <a class="btn ghost" id="pdfLink" href="#" target="_blank" rel="noopener">Latest audit (PDF)</a>
+        <a class="btn ghost" id="labLink" href="#" target="_blank" rel="noopener">Open the lab ↗</a>
       </div>
     </div>
-    <div class="tally" aria-live="polite">
-      <div class="tally-head"><span>Claims assayed to date</span><b id="tTotal">–</b></div>
+    <div class="plate" aria-live="polite">
+      <div class="plate-top">
+        <div id="allRing"></div>
+        <div>
+          <div class="plate-k">Industry purity</div>
+          <div class="plate-h" id="plateH">Weighing the ledger…</div>
+          <div class="plate-s" id="tTotal">–</div>
+        </div>
+      </div>
       <div class="tally-grid" id="tally"></div>
       <div class="status"><span class="dot" id="srcDot"></span><span id="srcText">Loading the ledger…</span></div>
     </div>
   </div>
 </header>
 
+<nav class="secnav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#overview">Overview</a>
+    <a href="#ledger">Claims ledger</a>
+    <a href="#desk">Release desk</a>
+    <a href="#how">How it works</a>
+    <a href="#watch">Release watch</a>
+  </div>
+</nav>
+
 <main>
-  <section class="band" id="desk">
+  <section class="band" id="overview">
     <div class="wrap">
       <div class="band-head">
-        <div class="desk-top"><h2>Release desk</h2><a class="rss" id="rssLink" href="#" target="_blank" rel="noopener">RSS feed</a></div>
-        <p>When a lab ships a new model, the watcher posts it here the same day. When its launch claims have been checked against independent data, the verdicts follow. Each post can be copied or shared as it is.</p>
+        <div class="eyebrow">At a glance</div>
+        <h2>Whose promises hold up?</h2>
+        <p>Each release gets a purity score out of 24 karats: how much of what the lab promised survived independent measurement. 24k means every claim delivered in full.</p>
       </div>
-      <div class="posts" id="posts"></div>
-      <div class="desk-more" id="deskMore"></div>
+      <div class="labs" id="labs"></div>
+      <div class="card league">
+        <div class="league-head"><h3>Purity league</h3><span>Tap a release to open its claims</span></div>
+        <div id="league"></div>
+      </div>
     </div>
   </section>
 
   <section class="band" id="ledger">
     <div class="wrap">
       <div class="band-head">
-        <h2>The public ledger</h2>
-        <p>Each release Assay has examined, claim by claim. The dashed line is what the vendor promised; the bar is what independent measurement delivered. Tap a hallmark above or a filter below to narrow the list.</p>
+        <div class="eyebrow">The public ledger</div>
+        <h2>Every claim, weighed</h2>
+        <p>The dashed line is the lab's promise. The bar is what independent measurement delivered. Tap a release to open it, or a hallmark to filter.</p>
       </div>
-      <div class="filterbar" id="filters"></div>
+      <div class="toolbar" id="filters"></div>
       <div id="scenarios"></div>
     </div>
   </section>
 
-  <section class="band" id="scale">
+  <section class="band" id="desk">
     <div class="wrap">
       <div class="band-head">
-        <h2>How a hallmark is struck</h2>
-        <p>Assay divides the measured gain by the claimed gain. Deliver at least 80% of the promise and the claim is hallmarked; 40 to 80% is plated; under 40%, or a move in the wrong direction, is fool's gold. A gain that costs measured quality is capped at plated. Try it.</p>
+        <div class="eyebrow">Release desk</div>
+        <div class="desk-top"><h2>New releases and audits</h2><a class="rss" id="rssLink" href="#" target="_blank" rel="noopener">RSS feed</a></div>
+        <p>The watcher posts a new model the day it ships, then the verdicts once its claims are checked. Copy or share any post as it is.</p>
       </div>
-      <div class="scale-card">
-        <div class="scale-row">
-          <div class="ctrl">
-            <label for="sClaim">Vendor claims an improvement of <span id="vClaim">40%</span></label>
-            <input type="range" id="sClaim" min="5" max="100" step="1" value="40">
-            <label for="sMeas">Independent measurement shows <span id="vMeas">30%</span></label>
-            <input type="range" id="sMeas" min="-30" max="120" step="1" value="30">
-            <label class="check"><input type="checkbox" id="sGuard"> Quality benchmark fell by 2 points or more</label>
-          </div>
-          <div>
-            <svg class="bar" id="simBar" viewBox="0 0 600 70" role="img" aria-label="Claimed versus measured"></svg>
-            <div class="outcome" style="margin-top:12px"><div id="simStamp"></div><p id="simText"></p></div>
+      <div class="posts" id="posts"></div>
+      <div class="desk-more" id="deskMore"></div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="band-head">
+        <div class="eyebrow">How it works</div>
+        <h2>How a hallmark is struck</h2>
+        <p>Measured gain divided by claimed gain. Try it.</p>
+      </div>
+      <div class="how">
+        <div class="card ctrl">
+          <h3>Strike a hallmark</h3>
+          <label for="sClaim">The lab claims <span id="vClaim">40% cheaper</span></label>
+          <input type="range" id="sClaim" min="5" max="100" step="1" value="40">
+          <label for="sMeas">Measurement shows <span id="vMeas">30% cheaper</span></label>
+          <input type="range" id="sMeas" min="-30" max="120" step="1" value="30">
+          <label class="check"><input type="checkbox" id="sGuard"> Quality fell by 2 points or more</label>
+          <div id="simMeter"></div>
+          <div class="outcome"><div id="simStamp"></div><p id="simText"></p></div>
+        </div>
+        <div class="card">
+          <h3>The rules</h3>
+          <ol class="steps">
+            <li><span>1</span><div><b>Hallmarked</b> when measurement delivers at least 80% of the promise.</div></li>
+            <li><span>2</span><div><b>Plated</b> at 40 to 80%, or when the gain cost measured quality.</div></li>
+            <li><span>3</span><div><b>Fool's gold</b> under 40%, or when it moved the wrong way.</div></li>
+            <li><span>4</span><div><b>Unassayed</b> when no independent data exists yet.</div></li>
+          </ol>
+          <div class="kscale">
+            <h3 style="font-size:18px;margin-top:18px">Karat purity</h3>
+            <p class="lead">Each assayed claim counts the share of its promise delivered, up to 100%. The average, scaled to 24, is the release's karat.</p>
+            <div class="kbar" style="margin-top:12px" aria-hidden="true"></div>
+            <div class="kticks"><span style="left:0"><b>0k</b>all marketing</span><span style="left:50%"><b>12k</b>half delivered</span><span style="left:75%"><b>18k</b></span><span style="left:100%"><b>24k</b>all delivered</span></div>
           </div>
         </div>
       </div>
@@ -258,13 +448,14 @@ footer a{color:var(--muted)}
   <section class="band" id="watch">
     <div class="wrap">
       <div class="band-head">
-        <h2>The release watch</h2>
-        <p>Every day at 09:00 IST a GitHub Actions job reads the release notes of OpenAI, Anthropic and Google, flags any new model and posts it to the release desk. A full audit report is published every Monday and whenever something changes.</p>
+        <div class="eyebrow">Release watch</div>
+        <h2>Checked every morning</h2>
+        <p>At 09:00 IST a GitHub Actions job reads OpenAI, Anthropic and Google release notes and flags new models. A full audit report follows every Monday and after each new release.</p>
       </div>
       <div class="watch-grid">
-        <div class="wcard"><h3>Last watch run</h3><div class="big" id="wLast">–</div><p id="wNew">–</p></div>
-        <div class="wcard"><h3>Models under watch</h3><div class="big" id="wCount">–</div><ul class="plist" id="wList"></ul></div>
-        <div class="wcard"><h3>Take it further</h3><p>Bring your own API keys to the lab and run the live packs on your own tasks. Keys stay in your browser.</p><div class="ctas" style="margin-top:14px"><a class="btn primary" id="labLink2" href="#" target="_blank" rel="noopener">Open the lab ↗</a></div></div>
+        <div class="card wcard"><h3>Last watch run</h3><div class="big" id="wLast">–</div><p id="wNew">–</p></div>
+        <div class="card wcard"><h3>Models under watch</h3><div class="big" id="wCount">–</div><ul class="plist" id="wList"></ul></div>
+        <div class="card wcard"><h3>Take it further</h3><p>Bring your own API keys to the lab and run the live packs on your own tasks. Keys stay in your browser.</p><div class="ctas" style="margin-top:14px"><a class="btn primary" id="labLink2" href="#" target="_blank" rel="noopener">Open the lab ↗</a></div></div>
       </div>
     </div>
   </section>
@@ -276,6 +467,11 @@ footer a{color:var(--muted)}
     <button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">Theme: auto</button>
   </div>
 </footer>
+
+<button class="totop" id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 54 54" aria-hidden="true"><defs><linearGradient id="tgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8962E"/><stop offset="1" stop-color="#F6D58A"/></linearGradient></defs><circle class="rt" cx="27" cy="27" r="24" fill="none" stroke-width="3"/><circle class="rp" id="toTopRing" cx="27" cy="27" r="24" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"/></svg>
+  <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
 
 <script>
 /* ---------- Where the subsidiary lives. Change these if Assay moves. ---------- */
@@ -303,6 +499,8 @@ const VERDICTS = {
   bad:  { word:"Fool's gold",sub:"MARKETING",      color:"var(--bad)",  label:"Fool's gold" },
   noref:{ word:"Unassayed",  sub:"NO PUBLIC DATA", color:"var(--na)",   label:"Unassayed" }
 };
+const ORDER = ["ok","part","bad","noref"];
+const PIPCH = { ok:"✓", part:"½", bad:"✕", noref:"?" };
 const DIR_WORDS = { cost_task:["cheaper","more expensive"], cost_correct:["cheaper","more expensive"], latency:["faster","slower"], output_speed:["faster","slower"], out_tokens:["fewer tokens","more tokens"], total_tokens:["fewer tokens","more tokens"], score_rel:["higher score","lower score"], accuracy:["points higher","points lower"], index_points:["points higher","points lower"] };
 
 function delta(metric, oldV, newV){
@@ -326,6 +524,18 @@ function refVerdict(c){
   }
   return { key, note, flag, ratio, point };
 }
+/* Purity of one claim: the share of its promise delivered, 0 to 1. Null when unassayed. */
+function purity(v){
+  if(v.key === "noref") return null;
+  if(!isFinite(v.ratio) || v.point < 0) return 0;
+  let p = Math.max(0, Math.min(1, v.ratio));
+  if(v.flag) p = Math.min(p, .79);
+  return p;
+}
+function karatOf(vs){
+  const ps = vs.map(purity).filter(p => p !== null);
+  return ps.length ? Math.round(24 * ps.reduce((a, b) => a + b, 0) / ps.length) : null;
+}
 
 /* ---------- Helpers ---------- */
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -336,9 +546,10 @@ function phrase(metric, v){
   return `${n}${unit} ${v >= 0 ? up : down}`;
 }
 function fmtDate(iso){ const t = Date.parse(iso); if(!isFinite(t)) return String(iso || "–"); return new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}); }
-let stampSeq = 0;
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+let seq = 0;
 function stamp(key){
-  const v = VERDICTS[key]; const id = "arc" + (stampSeq++); const long = v.word.length > 9;
+  const v = VERDICTS[key]; const id = "arc" + (seq++); const long = v.word.length > 9;
   return `<svg class="stamp" viewBox="0 0 120 120" role="img" aria-label="${esc(v.word)}: ${esc(v.sub.toLowerCase())}">
     <g transform="rotate(-9 60 60)" fill="none" stroke="${v.color}">
       <circle cx="60" cy="60" r="55" stroke-width="3"/><circle cx="60" cy="60" r="47" stroke-width="1.2"/>
@@ -347,75 +558,135 @@ function stamp(key){
       <text x="60" y="${long ? 70 : 72}" text-anchor="middle" font-size="${long ? 16 : 19}" font-weight="700" fill="${v.color}" stroke="none" font-family="Newsreader,Georgia,serif">${esc(v.word)}</text>
     </g></svg>`;
 }
-/* Claimed-vs-delivered bar: dashed line = promise, filled bar = what was measured */
-function bar(metric, claimed, measured, key){
-  const W = 600, L = 8, R = 592, col = VERDICTS[key].color;
-  let min = Math.min(0, measured, claimed), max = Math.max(0, measured, claimed);
-  const span = (max - min) || 1; min -= span * .06; max += span * .06;
-  const x = v => L + (v - min) / (max - min) * (R - L);
-  const anchor = px => px < 120 ? "start" : px > 480 ? "end" : "middle";
-  const a = Math.min(x(0), x(measured)), w = Math.max(2, Math.abs(x(measured) - x(0)));
-  return `<line x1="${L}" y1="36" x2="${R}" y2="36" stroke="var(--line)"/>
-    <line x1="${x(0)}" y1="24" x2="${x(0)}" y2="48" stroke="var(--muted)"/>
-    <rect x="${a}" y="29" width="${w}" height="14" rx="3" fill="${col}" opacity=".88"/>
-    <line x1="${x(claimed)}" y1="16" x2="${x(claimed)}" y2="56" stroke="var(--blue)" stroke-width="2.5" stroke-dasharray="5 4"/>
-    <text x="${x(claimed)}" y="11" font-size="12.5" font-weight="600" fill="var(--blue)" text-anchor="${anchor(x(claimed))}">Claimed ${esc(phrase(metric, claimed))}</text>
-    <text x="${x(measured)}" y="68" font-size="12.5" font-weight="600" fill="${col}" text-anchor="${anchor(x(measured))}">Measured ${esc(phrase(metric, measured))}</text>`;
+/* Karat ring: 24 hallmark ticks, gold arc for the purity reached */
+function ring(k, label){
+  const id = "kg" + (seq++), r = 46, C = 2 * Math.PI * r, f = k === null ? 0 : k / 24;
+  let ticks = "";
+  for(let i = 0; i < 24; i++){ const a = i / 24 * 2 * Math.PI - Math.PI / 2; ticks += `<line class="tk" x1="${60 + 40 * Math.cos(a)}" y1="${60 + 40 * Math.sin(a)}" x2="${60 + 52 * Math.cos(a)}" y2="${60 + 52 * Math.sin(a)}" stroke-width="1.6"/>`; }
+  return `<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${esc(label || "")} ${k === null ? "not yet assayed" : k + " karat purity out of 24"}">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--gold-a)"/><stop offset="1" stop-color="var(--gold-b)"/></linearGradient></defs>
+    <circle class="trk" cx="60" cy="60" r="${r}" fill="none" stroke-width="12"/>
+    ${k ? `<circle cx="60" cy="60" r="${r}" fill="none" stroke="url(#${id})" stroke-width="12" stroke-dasharray="${(C * f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/>` : ""}
+    ${ticks}
+    <text class="kv" x="60" y="66" text-anchor="middle">${k === null ? "–" : k + "k"}</text>
+    <text class="kl" x="60" y="82" text-anchor="middle">KARAT</text></svg>`;
 }
+/* Touchstone meter: 0 to 150% of the promise, zones at 40% and 80%, dashed promise line at 100% */
+const SPAN = 1.5, pos = r => Math.max(0, Math.min(r, SPAN)) / SPAN * 100;
+function meter(v){
+  const wrong = v.point < 0 || !isFinite(v.ratio), w = wrong ? 0 : pos(v.ratio), col = VERDICTS[v.key].color;
+  const over = !wrong && v.ratio > SPAN ? " ▸" : "";
+  return `<div class="meter-wrap"><div class="meter" role="img" aria-label="${wrong ? "Moved the wrong way" : Math.round(v.ratio * 100) + "% of the promise delivered"}">
+      <div class="z b"></div><div class="z p"></div><div class="z o"></div>
+      ${wrong ? `<span class="wrong">◂ wrong way</span>` : `<div class="f" style="width:${w.toFixed(1)}%;background:${col}"></div>`}
+      <div class="pr" style="left:${pos(1).toFixed(2)}%"></div>
+    </div>
+    <div class="meter-ax" aria-hidden="true"><span style="left:0">0</span><span style="left:${pos(.4)}%">40%</span><span style="left:${pos(.8)}%">80%</span><span class="pa" style="left:${pos(1)}%">promise</span><span style="left:96%">150%${over}</span></div></div>`;
+}
+function claimFigs(c, v){
+  const delivered = (v.point < 0 || !isFinite(v.ratio)) ? "0%" : Math.round(v.ratio * 100) + "%";
+  return `<div class="figs">
+    <div class="fig"><div class="k">Promised</div><div class="v">${esc(phrase(c.metric, Number(c.claimed)))}</div></div>
+    <div class="fig"><div class="k">Measured</div><div class="v">${esc(phrase(c.metric, v.point))}</div></div>
+    <div class="fig hi"><div class="k">Delivered</div><div class="v" style="color:${VERDICTS[v.key].color}">${delivered}</div></div></div>`;
+}
+const shortName = t => String(t || "").split(/ against | vs\.? /i)[0];
+const vsName = t => { const m = String(t || "").split(/ against | vs\.? /i); return m[1] ? "vs " + m[1] : ""; };
+const PROVIDER = { openai:"OpenAI", anthropic:"Anthropic", gemini:"Google", google:"Google" };
 
 /* ---------- State ---------- */
 let DATA = null, FILTER = "all";
+const OPEN = new Set();
+let firstPaint = true;
 
-function scoredClaims(){
-  const rows = [];
-  for(const sc of DATA.scenarios) for(const c of (sc.claims || [])) rows.push({ sc, c, v: refVerdict(c) });
-  return rows;
+function scored(){ return [...DATA.scenarios].sort((a, b) => String(b.released).localeCompare(String(a.released))).map(sc => {
+  const rows = (sc.claims || []).map(c => ({ c, v: refVerdict(c) }));
+  return { sc, rows, k: karatOf(rows.map(r => r.v)) };
+}); }
+function countsOf(rows){ const n = { ok:0, part:0, bad:0, noref:0 }; rows.forEach(r => n[r.v.key]++); return n; }
+function strip(n, total){
+  return `<div class="strip" role="img" aria-label="${ORDER.filter(k => n[k]).map(k => n[k] + " " + VERDICTS[k].label).join(", ")}">${ORDER.filter(k => n[k]).map(k => `<i title="${n[k]} ${VERDICTS[k].label}" style="width:${n[k] / total * 100}%;background:${VERDICTS[k].color}"></i>`).join("")}</div>`;
 }
-function renderTally(){
-  const rows = scoredClaims(), counts = { ok:0, part:0, bad:0, noref:0 };
-  rows.forEach(r => counts[r.v.key] = (counts[r.v.key] || 0) + 1);
-  document.getElementById("tTotal").textContent = rows.length + " claims · " + DATA.scenarios.length + " releases";
-  document.getElementById("tally").innerHTML = ["ok","part","bad","noref"].map(k =>
-    `<button class="tcell" data-f="${k}" aria-pressed="${FILTER === k}">${stamp(k)}<span class="n">${counts[k]}</span><span class="l">${VERDICTS[k].sub.toLowerCase()}</span></button>`).join("");
+
+function renderPlate(S){
+  const all = S.flatMap(s => s.rows), n = countsOf(all), k = karatOf(all.map(r => r.v));
+  document.getElementById("allRing").innerHTML = ring(k, "All releases");
+  document.getElementById("plateH").textContent = k === null ? "Not yet assayed" : `${k} karats of every 24 promised`;
+  document.getElementById("tTotal").textContent = `${all.length} claims across ${S.length} releases`;
+  document.getElementById("tally").innerHTML = ORDER.map(key =>
+    `<button class="tcell" data-f="${key}" aria-pressed="${FILTER === key}">${stamp(key)}<span class="n">${n[key]}</span><span class="l">${VERDICTS[key].label}</span></button>`).join("");
+}
+function renderOverview(S){
+  const by = {};
+  S.forEach(s => { const p = s.sc.vendor || "Other"; (by[p] = by[p] || { rel:0, rows:[] }).rel++; by[p].rows.push(...s.rows); });
+  document.getElementById("labs").innerHTML = Object.keys(by).sort().map(p => {
+    const g = by[p], n = countsOf(g.rows), k = karatOf(g.rows.map(r => r.v));
+    return `<div class="card lab">${ring(k, p)}<div><h3>${esc(p)}</h3><div class="sub">${g.rel} release${g.rel > 1 ? "s" : ""} · ${g.rows.length} claims</div>${strip(n, g.rows.length)}
+      <div class="counts">${ORDER.filter(x => n[x]).map(x => `<span><i style="background:${VERDICTS[x].color}"></i>${n[x]} ${VERDICTS[x].label}</span>`).join("")}</div></div></div>`;
+  }).join("");
+  const ranked = [...S].sort((a, b) => (b.k ?? -1) - (a.k ?? -1) || String(b.sc.released).localeCompare(String(a.sc.released)));
+  document.getElementById("league").innerHTML = ranked.map((s, i) => {
+    const tip = `${s.sc.title}: ${s.k === null ? "not yet assayed" : s.k + " karats"}. ${s.rows.length} claims.`;
+    return `<button class="lrow" data-go="${esc(s.sc.id)}" title="${esc(tip)}">
+      <span class="lrank">${i + 1}</span>
+      <span class="lname">${esc(shortName(s.sc.title))}<small>${esc(s.sc.vendor)} · ${esc(fmtDate(s.sc.released))}</small></span>
+      <span class="lmid"><span class="lbar" aria-hidden="true"><b style="width:${s.k === null ? 0 : s.k / 24 * 100}%"></b><u style="left:50%"></u><u style="left:75%"></u></span>
+        <span class="lpips" aria-hidden="true">${s.rows.map(r => `<i style="background:${VERDICTS[r.v.key].color}"></i>`).join("")}</span></span>
+      <span class="lk ${s.k === null ? "na" : ""}">${s.k === null ? "n/a" : s.k + "k"}</span></button>`;
+  }).join("");
+}
+function renderFilters(shown){
   document.getElementById("filters").innerHTML =
     `<button class="fchip" data-f="all" aria-pressed="${FILTER === "all"}">All claims</button>` +
-    ["ok","part","bad","noref"].map(k => `<button class="fchip" data-f="${k}" aria-pressed="${FILTER === k}"><i style="background:${VERDICTS[k].color}"></i>${VERDICTS[k].label}</button>`).join("") +
-    `<span class="fcount" id="fcount"></span>`;
+    ORDER.map(k => `<button class="fchip" data-f="${k}" aria-pressed="${FILTER === k}"><i style="background:${VERDICTS[k].color}"></i>${VERDICTS[k].label}</button>`).join("") +
+    `<span class="fcount">${shown} ${shown === 1 ? "claim" : "claims"}</span>` +
+    (FILTER === "all" ? `<button class="linkbtn" id="toggleAll">${OPEN.size >= DATA.scenarios.length ? "Collapse all" : "Expand all"}</button>` : "");
 }
-function renderLedger(){
-  const out = [], sorted = [...DATA.scenarios].sort((a, b) => String(b.released).localeCompare(String(a.released)));
+function claimCard(sc, c, v){
+  const kind = c.kind === "stress" || c.scope === "outside" ? "Assay stress test" : c.scope === "proxy" ? "Proxy measure" : "";
+  const src = id => (sc.sources || []).find(s => s.id === id);
+  const refs = c.ref && c.ref.sources ? c.ref.sources.map(src).filter(Boolean) : [];
+  const assayed = c.ref && isFinite(v.point);
+  return `<div class="cl">
+    <div class="cl-top">${stamp(v.key)}<div>
+      <div class="ctext">${esc(c.text)}${kind ? `<span class="tagk">${kind}</span>` : ""}</div>
+      <div class="vword" style="color:${VERDICTS[v.key].color}"><i style="background:${VERDICTS[v.key].color}"></i>${esc(VERDICTS[v.key].word)}</div>
+    </div></div>
+    ${assayed ? meter(v) + claimFigs(c, v) : `<div class="awaiting">Awaiting independent data. ${esc(v.note)}</div>`}
+    ${v.flag ? `<div class="cflag"><span aria-hidden="true">⚠</span><span>${esc(v.flag)}</span></div>` : ""}
+    ${(assayed || c.scopeNote || refs.length) ? `<details class="ev"><summary>Evidence and sources</summary><ul>
+      ${assayed ? `<li>${esc(v.note)}</li>` : ""}
+      ${c.ref ? `<li>Reference: ${esc(c.ref.baseline)} → ${esc(c.ref.candidate)} ${esc(c.ref.unit || "")}${c.ref.note ? ". " + esc(c.ref.note) : ""}</li>` : ""}
+      ${c.scopeNote ? `<li>${esc(c.scopeNote)}</li>` : ""}
+      ${refs.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>, ${esc(s.publisher)}, ${esc(fmtDate(s.date))}</li>`).join("")}
+    </ul></details>` : ""}
+  </div>`;
+}
+function renderLedger(S){
+  if(firstPaint && S[0]){ OPEN.add(S[0].sc.id); firstPaint = false; }
   let shown = 0;
-  for(const sc of sorted){
-    const claims = (sc.claims || []).map(c => ({ c, v: refVerdict(c) })).filter(r => FILTER === "all" || r.v.key === FILTER);
-    if(!claims.length && FILTER !== "all") continue;
-    shown += claims.length;
-    const src = id => (sc.sources || []).find(s => s.id === id);
-    const rows = claims.map(({ c, v }) => {
-      const kind = c.kind === "stress" || c.scope === "outside" ? "Assay stress test" : c.scope === "proxy" ? "Proxy measure" : "";
-      const refs = c.ref && c.ref.sources ? c.ref.sources.map(src).filter(Boolean) : [];
-      return `<div class="claim">
-        ${stamp(v.key)}
-        <div>
-          <div class="ctext">${esc(c.text)}${kind ? `<span class="tagk">${kind}</span>` : ""}</div>
-          ${c.ref && isFinite(v.point) ? `<svg class="bar" viewBox="0 0 600 72" role="img" aria-label="Claimed ${esc(phrase(c.metric, Number(c.claimed)))}, measured ${esc(phrase(c.metric, v.point))}">${bar(c.metric, Number(c.claimed), v.point, v.key)}</svg>` : ""}
-          <p class="cnote">${esc(v.note)}</p>
-          ${v.flag ? `<p class="cflag">${esc(v.flag)}</p>` : ""}
-          ${(c.ref || c.scopeNote || refs.length) ? `<details class="more"><summary>Evidence</summary><ul>
-            ${c.ref ? `<li>Reference: ${esc(c.ref.baseline)} → ${esc(c.ref.candidate)} ${esc(c.ref.unit || "")}${c.ref.note ? ". " + esc(c.ref.note) : ""}</li>` : ""}
-            ${c.scopeNote ? `<li>${esc(c.scopeNote)}</li>` : ""}
-            ${refs.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>, ${esc(s.publisher)}, ${esc(fmtDate(s.date))}</li>`).join("")}
-          </ul></details>` : ""}
-        </div></div>`;
-    }).join("");
-    const vs = src(sc.vendorSource);
-    out.push(`<article class="scen">
-      <div class="scen-top"><h3>${esc(sc.title)}</h3><span class="meta">${esc(sc.vendor)} · released ${esc(fmtDate(sc.released))} · checked ${esc(fmtDate(sc.checked))}</span></div>
-      <p class="scen-sum">${esc(sc.summary)}${vs ? ` <a href="${esc(vs.url)}" target="_blank" rel="noopener">Vendor announcement ↗</a>` : ""}</p>
-      ${rows || `<p class="cnote" style="margin-top:14px">No claims with this hallmark in this release.</p>`}
-    </article>`);
-  }
-  document.getElementById("scenarios").innerHTML = out.join("") || `<div class="empty">No claims carry this hallmark yet.</div>`;
-  const fc = document.getElementById("fcount"); if(fc) fc.textContent = shown + (shown === 1 ? " claim shown" : " claims shown");
+  const out = S.map(s => {
+    const sc = s.sc, rows = s.rows.filter(r => FILTER === "all" || r.v.key === FILTER);
+    if(!rows.length && FILTER !== "all") return "";
+    shown += rows.length;
+    const open = FILTER !== "all" || OPEN.has(sc.id);
+    const vs = (sc.sources || []).find(x => x.id === sc.vendorSource);
+    return `<article class="card rel" id="rel-${esc(sc.id)}" data-open="${open}">
+      <button class="rel-head" data-rel="${esc(sc.id)}" aria-expanded="${open}" aria-controls="body-${esc(sc.id)}">
+        ${ring(s.k, sc.title)}
+        <span><span class="rh">${esc(shortName(sc.title))} <span class="vs">${esc(vsName(sc.title))}</span></span>
+          <span class="meta">${esc(sc.vendor)} · released ${esc(fmtDate(sc.released))} · checked ${esc(fmtDate(sc.checked))}</span>
+          <span class="pips" aria-label="${s.rows.length} claims">${s.rows.map(r => `<span class="pip ${r.v.key === "noref" ? "noref" : ""}" title="${esc(VERDICTS[r.v.key].label)}: ${esc(r.c.text)}" style="${r.v.key === "noref" ? "" : "background:" + VERDICTS[r.v.key].color}">${PIPCH[r.v.key]}</span>`).join("")}</span></span>
+        <span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="rel-body" id="body-${esc(sc.id)}">
+        <p class="sum clamp">${esc(sc.summary)}</p>
+        <div class="sum-act"><button class="linkbtn" data-more style="padding:4px 0">Read the full summary</button>${vs ? `<a href="${esc(vs.url)}" target="_blank" rel="noopener" style="padding:4px 0">Vendor announcement ↗</a>` : ""}</div>
+        <div class="claims">${rows.map(r => claimCard(sc, r.c, r.v)).join("") || `<p class="awaiting">No claims with this hallmark in this release.</p>`}</div>
+      </div></article>`;
+  }).join("");
+  document.getElementById("scenarios").innerHTML = out || `<div class="empty">No claims carry this hallmark yet.</div>`;
+  renderFilters(shown);
 }
 function renderWatch(){
   const w = DATA.watch || {}, l = DATA.latest || {};
@@ -425,10 +696,10 @@ function renderWatch(){
   const models = w.models || [], by = {};
   models.forEach(m => (by[m.provider] = by[m.provider] || []).push(m.id));
   document.getElementById("wCount").textContent = models.length;
-  const names = { openai:"OpenAI", anthropic:"Anthropic", gemini:"Google", google:"Google" };
-  document.getElementById("wList").innerHTML = Object.keys(by).map(p => `<li><b>${esc(names[p] || p)}</b> ${by[p].map(esc).join(", ")}</li>`).join("");
+  document.getElementById("wList").innerHTML = Object.keys(by).map(p => `<li><b>${esc(PROVIDER[p] || p)}</b> ${by[p].map(esc).join(", ")}</li>`).join("");
 }
-function renderAll(){ renderTally(); renderLedger(); renderWatch(); }
+function renderAll(){ const S = scored(); renderPlate(S); renderOverview(S); renderLedger(S); renderWatch(); }
+function rerender(){ const S = scored(); renderPlate(S); renderLedger(S); }
 
 /* ---------- Load: live from the Assay repo, snapshot as fallback ---------- */
 async function getJSON(path){ const r = await fetch(ASSAY.raw + path, { cache:"no-store" }); if(!r.ok) throw new Error(path + " " + r.status); return r.json(); }
@@ -449,21 +720,50 @@ function setSource(live){
 }
 
 /* ---------- Interaction ---------- */
+function openRelease(id){
+  OPEN.add(id); if(FILTER !== "all"){ FILTER = "all"; }
+  rerender();
+  const el = document.getElementById("rel-" + id); if(!el) return;
+  el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block:"start" });
+  el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2000);
+}
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-f]"); if(!b || !DATA) return;
-  FILTER = (FILTER === b.dataset.f && b.classList.contains("tcell")) ? "all" : b.dataset.f;
-  renderTally(); renderLedger();
-  if(b.classList.contains("tcell")) document.getElementById("ledger").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  if(!DATA) return;
+  const f = e.target.closest("[data-f]");
+  if(f){
+    FILTER = (FILTER === f.dataset.f && f.classList.contains("tcell")) ? "all" : f.dataset.f;
+    rerender();
+    if(f.classList.contains("tcell")) document.getElementById("ledger").scrollIntoView({ behavior: reduced() ? "auto" : "smooth" });
+    return;
+  }
+  const h = e.target.closest("[data-rel]");
+  if(h){
+    const id = h.dataset.rel, art = h.closest(".rel"), open = art.dataset.open !== "true";
+    if(open) OPEN.add(id); else OPEN.delete(id);
+    if(FILTER !== "all" && !open){ return; }
+    art.dataset.open = open; h.setAttribute("aria-expanded", open);
+    const t = document.getElementById("toggleAll"); if(t) t.textContent = OPEN.size >= DATA.scenarios.length ? "Collapse all" : "Expand all";
+    return;
+  }
+  const g = e.target.closest("[data-go]"); if(g){ openRelease(g.dataset.go); return; }
+  if(e.target.closest("[data-more]")){
+    const b = e.target.closest("[data-more]"), p = b.closest(".rel-body").querySelector(".sum");
+    const on = p.classList.toggle("clamp"); b.textContent = on ? "Read the full summary" : "Show less"; return;
+  }
+  if(e.target.id === "toggleAll"){
+    if(OPEN.size >= DATA.scenarios.length) OPEN.clear(); else DATA.scenarios.forEach(s => OPEN.add(s.id));
+    rerender();
+  }
 });
 
 /* Verdict simulator */
 function sim(){
   const claimed = +document.getElementById("sClaim").value, meas = +document.getElementById("sMeas").value, fell = document.getElementById("sGuard").checked;
-  document.getElementById("vClaim").textContent = claimed + "%";
-  document.getElementById("vMeas").textContent = (meas > 0 ? "+" : "") + meas + "%";
+  document.getElementById("vClaim").textContent = phrase("cost_task", claimed);
+  document.getElementById("vMeas").textContent = meas === 0 ? "no change" : phrase("cost_task", meas);
   const c = { metric:"cost_task", claimed, ref:{ baseline:100, candidate:100 - meas }, guard: fell ? { label:"Quality index", baseline:50, candidate:47 } : null };
   const v = refVerdict(c);
-  document.getElementById("simBar").innerHTML = bar("cost_task", claimed, meas, v.key);
+  document.getElementById("simMeter").innerHTML = meter(v);
   document.getElementById("simStamp").innerHTML = stamp(v.key);
   document.getElementById("simText").innerHTML = `<b>${esc(VERDICTS[v.key].word)}.</b> ${esc(v.note)}${v.flag ? " " + esc(v.flag) : ""}`;
 }
@@ -476,6 +776,39 @@ function sim(){
   const apply = () => { const m = modes[i]; if(m === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", m); btn.textContent = "Theme: " + m; };
   btn.addEventListener("click", () => { i = (i + 1) % 3; try{ localStorage.setItem("assay-woa-theme", modes[i]); }catch(e){} apply(); });
   apply();
+})();
+
+/* Section nav: highlight the section in view */
+(function(){
+  const links = [...document.querySelectorAll(".secnav a")];
+  const map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+  if(!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if(!en.isIntersecting) return;
+    links.forEach(a => a.classList.remove("on"));
+    const a = map.get(en.target.id); if(a){ a.classList.add("on"); a.scrollIntoView({ block:"nearest", inline:"nearest" }); }
+  }), { rootMargin:"-45% 0px -50% 0px" });
+  map.forEach((a, id) => { const s = document.getElementById(id); if(s) io.observe(s); });
+})();
+
+/* Floating back-to-top with a scroll-progress ring */
+(function(){
+  const btn = document.getElementById("toTop"), ringEl = document.getElementById("toTopRing"), C = 150.8;
+  let ticking = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight, y = scrollY;
+    btn.classList.toggle("show", y > 480);
+    ringEl.style.strokeDashoffset = (C * (1 - (max > 0 ? Math.min(1, y / max) : 0))).toFixed(1);
+    ticking = false;
+  };
+  addEventListener("scroll", () => { if(!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive:true });
+  addEventListener("resize", update);
+  btn.addEventListener("click", () => {
+    scrollTo({ top:0, behavior: reduced() ? "auto" : "smooth" });
+    document.getElementById("top").setAttribute("tabindex", "-1");
+    document.getElementById("top").focus({ preventScroll:true });
+  });
+  update();
 })();
 
 /* Links */
@@ -503,23 +836,23 @@ document.getElementById("repoLink").href = ASSAY.repo;
 
 /* ---------- Release desk ---------- */
 let DESK = DESK_SNAPSHOT, DESK_ALL = false;
-const PROVIDER = { openai:"OpenAI", anthropic:"Anthropic", gemini:"Google", google:"Google" };
 function postCard(p){
   const t = p.tally, n = t ? t.ok + t.part + t.bad : 0;
-  const strip = n ? `<div class="tstrip" role="img" aria-label="${["ok","part","bad"].map(k => t[k] + " " + VERDICTS[k].label).join(", ")}">${["ok","part","bad"].filter(k => t[k]).map(k => `<i style="width:${t[k] / n * 100}%;background:${VERDICTS[k].color}"></i>`).join("")}</div>` : "";
+  const tstrip = n ? `<div class="tstrip" role="img" aria-label="${["ok","part","bad"].map(k => t[k] + " " + VERDICTS[k].label).join(", ")}">${["ok","part","bad"].filter(k => t[k]).map(k => `<i title="${t[k]} ${VERDICTS[k].label}" style="width:${t[k] / n * 100}%;background:${VERDICTS[k].color}"></i>`).join("")}</div>` : "";
   const word = Object.fromEntries(Object.entries(VERDICTS).map(([k, v]) => [v.label, v.color]));
   const hl = (p.highlights || []).map(h => { const i = h.indexOf(": "), w = h.slice(0, i); return `<li><i style="background:${word[w] || "var(--na)"}"></i><span><b>${esc(w)}</b> ${esc(h.slice(i + 2))}</span></li>`; }).join("");
   const li = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(p.url);
+  const sid = p.scenario && DATA && DATA.scenarios.some(s => s.id === p.scenario) ? p.scenario : "";
   return `<article class="post ${p.kind === "detected" ? "detected" : ""}" id="post-${esc(p.id)}">
     <div class="post-meta"><span class="kind">${p.kind === "detected" ? "New release" : "Audit complete"}</span><span>${esc(PROVIDER[p.provider] || p.provider)} · ${esc(fmtDate(p.date))}</span></div>
     <h3>${esc(p.headline)}</h3>
-    <p>${esc(p.body)}</p>
-    ${strip}${hl ? `<ul class="hl">${hl}</ul>` : ""}
+    <p class="clamp">${esc(p.body)}</p>
+    ${tstrip}${hl ? `<ul class="hl">${hl}</ul>` : ""}
     ${p.kind === "detected" ? `<div class="queue"><span class="dot live"></span>In the audit queue</div>` : ""}
     <div class="post-act">
       <button class="mini" data-copy="${esc(p.id)}">Copy post</button>
       <a class="mini" href="${li}" target="_blank" rel="noopener">Share on LinkedIn</a>
-      ${p.kind === "audited" ? `<a class="mini" href="#ledger">See the evidence</a>` : ""}
+      ${p.kind === "audited" ? (sid ? `<button class="mini" data-go="${esc(sid)}">See the evidence</button>` : `<a class="mini" href="#ledger">See the evidence</a>`) : ""}
     </div>
   </article>`;
 }
@@ -535,6 +868,9 @@ function focusPost(){
   const el = document.getElementById("post-" + m[1]); if(!el) return;
   el.scrollIntoView({ block:"center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2400);
 }
+function focusRelease(){
+  const m = location.hash.match(/^#rel-(.+)$/); if(m && DATA && DATA.scenarios.some(s => s.id === m[1])) openRelease(m[1]);
+}
 document.addEventListener("click", async e => {
   if(e.target.id === "deskToggle"){ DESK_ALL = !DESK_ALL; renderDesk(); return; }
   const b = e.target.closest("[data-copy]"); if(!b) return;
@@ -543,15 +879,15 @@ document.addEventListener("click", async e => {
   catch(err){ b.textContent = "Copy failed"; }
   setTimeout(() => b.textContent = "Copy post", 1800);
 });
-window.addEventListener("hashchange", () => { renderDesk(); focusPost(); });
+window.addEventListener("hashchange", () => { renderDesk(); focusPost(); focusRelease(); });
 document.getElementById("rssLink").href = ASSAY.lab + "watch/announcements.xml";
-renderDesk(); focusPost();
-getJSON("watch/announcements.json").then(f => { if(f && Array.isArray(f.posts) && f.posts.length){ DESK = f; renderDesk(); focusPost(); } }).catch(() => {});
 
 /* Boot: paint the snapshot at once, then swap in live data */
 DATA = SNAPSHOT; renderAll(); sim(); setSource(false);
+renderDesk(); focusPost(); focusRelease();
 document.getElementById("srcText").textContent = "Checking the Assay repository for the latest ledger…";
-loadLive().then(d => { DATA = d; renderAll(); setSource(true); }).catch(() => setSource(false));
+getJSON("watch/announcements.json").then(f => { if(f && Array.isArray(f.posts) && f.posts.length){ DESK = f; renderDesk(); focusPost(); } }).catch(() => {});
+loadLive().then(d => { DATA = d; firstPaint = true; OPEN.clear(); renderAll(); renderDesk(); setSource(true); focusRelease(); }).catch(() => setSource(false));
 </script>
 </body>
 </html>

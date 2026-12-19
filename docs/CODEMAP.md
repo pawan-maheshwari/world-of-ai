@@ -15,7 +15,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `green-llm.html` | 161 KB | 2468 |  |
 | `shoal.html` | 122 KB | 1065 |  |
 | `origin-lens.html` | 86 KB | 1096 |  |
-| `assay.html` | 53 KB | 557 | 2 |
+| `assay.html` | 77 KB | 893 | 2 |
 | `range-studio.html` | 37 KB | 541 |  |
 | `spaces/origin-lens-models/app.py` | 5 KB | 144 |  |
 | `tools/claude/codemap.py` | 5 KB | 129 |  |
@@ -435,26 +435,33 @@ _(169 structural anchors, first 120 shown — grep for the rest)_
 - functions (75): $@402, clamp@404, sig@405, css@406, escH@407, pct@408, show@413, band@420, pt@428, arc@429, gauge@430, barColor@440, renderSignals@441, setVerdict@446, toast@447, copyReport@448, reEsc@458, words@480, splitSent@481, cv@482, isHead@484, analyzeText@485, normS@528, renderText@529, runText@554, excerpt@565, runTextJudge@567, num@585, renderCuesTo@595, countWords@596, loadScript@604, cleanPdf@605, cap@607, head@608, extractText@622, openDoc@641, resetText@656, latin@672, parseExif@673, parseTiff@684, u16@686, u32@687, str@688, ifd@690, metaText@708, add@710, readMeta@739, fft@753, toGray@760, residual@761, spectrum@767, at@779, pixelAnalysis@796, drawOverlay@821, loadImg@827, analyzeImage@830, renderImage@876, runJudge@910, num@917, renderCues@927, li@928, makeSample@942, getKey@972, setKey@973, toJpegB64@974, useKey@1002, openKeybox@1012, siteSetup@1013, ap@1032, callSpace@1042, modelReset@1051, modelBusy@1052, shortName@1053, runModelText@1054, runModelImage@1069
 ### `assay.html`
 - L12 style
-- L192 h2 `Assay`
-- L212 section `desk`
-- L215 h2 `Release desk`
-- L223 section `ledger`
-- L226 h2 `The public ledger`
-- L234 section `scale`
-- L237 h2 `How a hallmark is struck`
-- L258 section `watch`
-- L261 h2 `The release watch`
-- L280 script
-- L282 data `ASSAY`
-- L289 data `SNAPSHOT`
-- L292 data `DESK_SNAPSHOT`
-- L295 data `METRICS`
-- L300 data `VERDICTS`
-- L306 data `DIR_WORDS`
-- L367 data `DATA`
-- L505 data `DESK`
-- L506 data `PROVIDER`
-- functions (23): delta@308, refVerdict@314, esc@331, phrase@332, fmtDate@338, stamp@340, bar@351, x@355, anchor@356, scoredClaims@369, renderTally@374, renderLedger@385, src@392, renderWatch@420, renderAll@431, getJSON@434, loadLive@435, setSource@444, sim@460, apply@476, postCard@507, renderDesk@526, focusPost@533
+- L326 section `top`
+- L331 h2 `Assay`
+- L372 section `overview`
+- L376 h2 `Whose promises hold up?`
+- L387 section `ledger`
+- L391 h2 `Every claim, weighed`
+- L399 section `desk`
+- L403 h2 `New releases and audits`
+- L411 section `how`
+- L415 h2 `How a hallmark is struck`
+- L448 section `watch`
+- L452 h2 `Checked every morning`
+- L476 script
+- L478 data `ASSAY`
+- L485 data `SNAPSHOT`
+- L488 data `DESK_SNAPSHOT`
+- L491 data `METRICS`
+- L496 data `VERDICTS`
+- L502 data `ORDER`
+- L503 data `PIPCH`
+- L504 data `DIR_WORDS`
+- L575 data `SPAN`
+- L595 data `PROVIDER`
+- L598 data `DATA`
+- L599 data `OPEN`
+- L838 data `DESK`
+- functions (37): delta@506, refVerdict@512, purity@528, karatOf@535, esc@541, phrase@542, fmtDate@548, reduced@549, stamp@551, ring@562, meter@576, claimFigs@586, shortName@593, vsName@594, scored@602, countsOf@606, strip@607, renderPlate@611, renderOverview@619, renderFilters@638, claimCard@645, src@647, renderLedger@665, renderWatch@691, renderAll@701, rerender@702, getJSON@705, loadLive@706, setSource@715, openRelease@723, sim@760, apply@776, update@798, postCard@839, renderDesk@859, focusPost@866, focusRelease@871
 ### `range-studio.html`
 - L16 script
 - L17 style
