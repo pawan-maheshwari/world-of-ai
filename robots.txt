@@ -1,0 +1,11 @@
+# World of AI · world-of-ai.co.in · planetAI LLP
+# Every crawler, including AI search, AI assistant and AI training crawlers, may read the
+# public pages. A short guide for AI agents is at /llms.txt, with Markdown copies under /md/.
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /docs/
+Disallow: /spaces/
+Disallow: /CLAUDE.md
+
+Sitemap: https://world-of-ai.co.in/sitemap.xml

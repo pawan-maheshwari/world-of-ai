@@ -1,0 +1,30 @@
+# World of AI
+
+> World of AI (world-of-ai.co.in) is planetAI LLP's hub of practical, ethical AI tools, built to make AI accessible to India's next billion. Its free, privacy-first tools check AI model launch claims (Assay), detect AI-written text and AI images (Origin Lens), measure the carbon and water footprint of LLM use (GREEN-LLM Index), score responsible AI use (HARMONIA), simulate how a crowd reacts to a startup idea (Shoal), test SAP S/4HANA migrations with AI agents (Meridian Test Agents) and plan retail ranges with AI agents (Range Studio).
+
+Publisher: planetAI LLP, Bengaluru, India. Each tool is a single web page that runs in the browser; most need no sign-in. Plain Markdown copies of every page are linked below.
+
+## Tools
+
+- [Assay: LLM claim validation](https://world-of-ai.co.in/md/assay.md): checks AI model launch claims (cheaper, faster, fewer tokens) against independent measurement and stamps each Hallmarked, Plated or Fool's gold, with a karat score per lab. Live page: https://world-of-ai.co.in/assay.html
+- [Origin Lens: AI content detector](https://world-of-ai.co.in/md/origin-lens.md): scores text, documents and images 0 to 100 for AI likelihood and highlights the sentences or regions behind the score. Live page: https://world-of-ai.co.in/origin-lens.html
+- [GREEN-LLM Index](https://world-of-ai.co.in/md/green-llm.md): environmental accounting for LLM use across five dimensions of energy, carbon and water, graded A to E. Live page: https://world-of-ai.co.in/green-llm.html
+- [HARMONIA](https://world-of-ai.co.in/md/harmonia.md): ethical-AI index that scores prompts and AI providers on six dimensions on a Fibonacci scale and compares national AI-governance roadmaps. Live page: https://world-of-ai.co.in/harmonia.html
+- [Shoal](https://world-of-ai.co.in/md/shoal.md): multi-agent simulator that rehearses a startup idea or a website with AI customers, investors, media, regulators and rivals. Live page: https://world-of-ai.co.in/shoal.html
+- [Meridian Test Agents](https://world-of-ai.co.in/md/meridian-test-agents.md): 35 ISTQB-aligned Claude Code agents for SAP ECC to S/4HANA 2025 Retail and Finance migration testing; free agent pack. Live page: https://world-of-ai.co.in/meridian-test-agents.html
+- [planetAI Range Studio](https://world-of-ai.co.in/md/range-studio.md): premium, on-premises agentic range planning for retailers, with a planner approving every recommendation. Live page: https://world-of-ai.co.in/range-studio.html
+
+## Heritage
+
+- [Stotra Sangraha](https://world-of-ai.co.in/md/stotra-sangraha.md): twelve Hindu stotras in full Devanagari, with when to read each and temple soundscapes. Live page: https://world-of-ai.co.in/stotra-sangraha.html
+
+## About
+
+- [World of AI overview](https://world-of-ai.co.in/md/index.md): who runs the site, its principles and how the tools fit together.
+
+## Optional
+
+- [AIShorts](https://aishorts.biz): daily AI news in plain English, a planetAI LLP sister site.
+- [DISHA Career Lab](https://dishacareerlab.com): psychometric career guidance for Indian students in Class 8 to 12.
+- [AI University](https://ai-university.co.in): free practical and ethical AI lessons in 7 age-calibrated tracks.
+- [Assay ledger data](https://github.com/pawan-maheshwari/assay): the public data behind Assay's verdicts.
