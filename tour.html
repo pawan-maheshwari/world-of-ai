@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The World of AI tour · one line through eight beacons · planetAI LLP</title>
+<meta name="description" content="A scroll tour of World of AI by planetAI LLP: one line drawn through eight free beacons, from daily AI news and open lessons to career guidance and the tools that keep AI honest (GREEN-LLM, HARMONIA, Assay, Origin Lens, Shoal).">
+<meta name="theme-color" content="#05070F">
+<link rel="canonical" href="https://world-of-ai.co.in/tour.html">
+<meta property="og:title" content="The World of AI tour · one line through eight beacons">
+<meta property="og:description" content="Scroll to draw one line through World of AI: news, lessons, career guidance, and the tools that keep AI honest.">
+<meta property="og:url" content="https://world-of-ai.co.in/tour.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="World of AI">
+<link rel="alternate" type="text/markdown" href="/md/tour.md" title="Markdown copy for AI agents">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='none' stroke='%23F2EFE6' stroke-width='6'/><circle cx='50' cy='50' r='12' fill='%23E8B85C'/></svg>">
+<style>
+/* Ground first, so nothing flashes before it paints. Tokens are index.html's own. */
+html,body{background:#05070F;color:#F2EFE6;margin:0}
+:root{
+  --void:#05070F; --deep:#080C1A; --panel:#0C1122; --raise:#121A31; --line:#212B45; --line-soft:#18213A;
+  --gold:#E8B85C; --gold-bright:#F7D799; --paper:#F2EFE6; --mist:#9AA6C2; --dim:#5A688B;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --in:cubic-bezier(.16,1,.3,1); --swap:cubic-bezier(.2,.7,.1,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{font:400 16px/1.55 var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.mono{font-family:var(--mono)}
+.label{font:500 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.serif-word{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold)}
+
+/* World of AI ribbon (shared with the product pages) */
+.woa-ribbon{background:#05070F;border-bottom:1px solid #1E2440;padding-top:env(safe-area-inset-top,0px);position:relative;z-index:5}
+.woa-in{max-width:1120px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:500 11px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;color:#9AA6C2}
+.woa-in a{color:#E8B85C;text-decoration:none;border-bottom:1px solid rgba(232,184,92,.35)}
+.woa-in a:hover{border-bottom-color:#E8B85C}
+.woa-mark{width:15px;height:15px;flex:none}
+.woa-here{font-weight:700;color:inherit}
+.woa-sep{opacity:.45}
+.woa-right{margin-left:auto;display:flex;gap:10px;row-gap:4px;align-items:center;flex-wrap:wrap}
+@media (max-width:620px){.woa-right{margin-left:0;width:100%}}
+
+/* ---------- Hero: type-led, still ---------- */
+.hero{min-height:calc(100svh - 38px);display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,8vh,96px) clamp(20px,6vw,96px) 40px;position:relative}
+.hero .label{color:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,8vw,112px);line-height:.95;letter-spacing:-.03em;margin:22px 0 0;max-width:12ch}
+.hero .lead{max-width:38rem;margin:28px 0 0;color:var(--mist);font-size:clamp(16px,1.4vw,19px)}
+.hero .cue{margin-top:44px;display:flex;align-items:center;gap:14px;color:var(--mist)}
+.hero .cue i{display:block;width:1px;height:48px;background:linear-gradient(var(--gold),transparent);animation:drip 2.4s var(--in) infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hud{position:absolute;left:clamp(20px,6vw,96px);right:clamp(20px,6vw,96px);bottom:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font:500 10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.hud b{color:var(--mist);font-weight:500}
+
+/* ---------- The drawn line: pinned stage ---------- */
+.stage{position:relative;height:620svh;background:var(--void)}
+.pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;overflow:hidden;padding:clamp(20px,4vh,40px) clamp(16px,5vw,80px) clamp(16px,3vh,28px)}
+.st-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 32px;flex-wrap:wrap}
+.st-head .label{color:var(--gold)}
+.st-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4.4vw,60px);line-height:1;letter-spacing:-.025em;margin:10px 0 0;max-width:18ch}
+.readout{color:var(--dim);font-variant-numeric:tabular-nums;text-align:right}
+.readout b{color:var(--paper);font-weight:500}
+.chart{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px 0}
+.chart svg{width:100%;height:100%;max-height:100%;display:block;overflow:visible}
+.ghost{fill:none;stroke:var(--paper);stroke-opacity:.12;stroke-width:1.5;stroke-dasharray:3 7}
+.leg{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round}
+.node .ring{fill:var(--void);stroke:var(--line);stroke-width:1.6}
+.node .core{fill:var(--dim)}
+.node text{font:500 13px var(--mono);letter-spacing:.14em;fill:var(--dim);text-transform:uppercase}
+.node.on .ring{stroke:var(--gold)}
+.node.on .core{fill:var(--paper)}
+.node.on text{fill:var(--mist)}
+.node.now text{fill:var(--gold)}
+.node.now .ring{fill:rgba(232,184,92,.16)}
+.stars circle{fill:var(--paper)}
+.cap{border-top:1px solid var(--line-soft);padding-top:16px;display:grid;grid-template-columns:auto 1fr auto;gap:10px 40px;align-items:end;min-height:132px}
+.cap .step{color:var(--gold);white-space:nowrap}
+.cap h3{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em;line-height:1.05;margin:0}
+.cap p{margin:6px 0 0;color:var(--mist);max-width:42rem;font-size:15px}
+.cap a.go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:var(--gold-bright);text-decoration:none;font-weight:500;font-size:14px;border-bottom:1px solid rgba(232,184,92,.4);padding-bottom:1px}
+.cap a.go:hover{color:var(--paper);border-bottom-color:var(--paper)}
+.cap .swap.in{animation:leg-in .6s var(--swap)}
+@keyframes leg-in{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+.bars{display:flex;gap:6px;padding-bottom:6px}
+.bars span{width:22px;height:4px;border-radius:999px;background:rgba(242,239,230,.14);transition:background-color .5s var(--in)}
+.bars span.on{background:var(--gold)}
+.stoplist{margin:0;padding:0}
+.no-js-list{display:none}
+html:not(.js) .no-js-list{display:block;padding:24px clamp(16px,5vw,80px)}
+html:not(.js) .stage{height:auto}
+html:not(.js) .pin{position:static;height:auto}
+html:not(.js) .chart,html:not(.js) .cap{display:none}
+@media (max-width:760px){
+  .cap{grid-template-columns:1fr auto;min-height:168px}
+  .cap .step{grid-column:1}
+  .cap .bars{grid-column:2;grid-row:1;justify-self:end}
+  .cap .swap{grid-column:1/-1}
+  .cap p{font-size:14px}
+  .bars{gap:4px}
+  .bars span{width:14px}
+  .readout{text-align:left}
+  .node text{font-size:15px}
+  .st-head h2{max-width:none}
+}
+
+/* ---------- Below the line ---------- */
+.band{padding:clamp(72px,12vh,140px) clamp(20px,6vw,96px);max-width:1360px;margin:0 auto}
+.band .label{color:var(--gold)}
+.band h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.6vw,60px);line-height:1;letter-spacing:-.025em;margin:14px 0 0;max-width:20ch}
+.band > p{color:var(--mist);max-width:40rem;margin:20px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;list-style:none;padding:0}
+.card{background:var(--panel);border:1px solid var(--line-soft);border-radius:28px;padding:28px;box-shadow:inset 0 1px 0 rgba(242,239,230,.05);display:flex;flex-direction:column;text-decoration:none;transition:border-color .2s var(--in),transform .2s var(--in)}
+.card:hover{border-color:var(--line)}
+@media (hover:hover){.card:hover{transform:translate3d(0,-3px,0)}}
+.card .label{color:var(--dim)}
+.card h3{font-family:var(--serif);font-weight:500;font-size:26px;letter-spacing:-.02em;margin:14px 0 0;line-height:1.1}
+.card p{color:var(--mist);font-size:15px;margin:10px 0 22px;flex:1}
+.card .more{color:var(--gold-bright);font-weight:500;font-size:14px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+
+.close{padding:clamp(56px,10vh,110px) clamp(20px,6vw,96px) 36px;border-top:1px solid var(--line-soft)}
+.wm-box{width:100%}
+.wordmark{display:inline-block;white-space:nowrap;font-family:var(--serif);font-weight:500;line-height:.85;letter-spacing:-.045em;font-size:12vw}
+.wordmark em{font-style:italic;font-weight:400;color:var(--gold)}
+.close-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:36px}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--line);color:var(--paper);transition:border-color .2s var(--in),background-color .2s var(--in)}
+.pill:hover{border-color:var(--mist)}
+.pill.pri{background:var(--gold);border-color:var(--gold);color:#120d03}
+.pill.pri:hover{background:var(--gold-bright);border-color:var(--gold-bright)}
+.foot{color:var(--dim)}
+
+/* Reveals: visible without JavaScript */
+.js [data-reveal]{opacity:0;transform:translate3d(0,24px,0);transition:opacity .8s var(--in),transform .8s var(--in);transition-delay:calc(var(--i,0) * 70ms)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .js [data-reveal]{opacity:1;transform:none;transition:none}
+  .hero .cue i{animation:none}
+  .cap .swap.in{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="woa-ribbon">
+  <div class="woa-in">
+    <svg class="woa-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/><ellipse cx="50" cy="50" rx="45" ry="13" fill="none" stroke="currentColor" stroke-width="4" opacity=".55"/><circle cx="50" cy="50" r="9" fill="#E8B85C"/></svg>
+    <span>A <a href="index.html">World&nbsp;of&nbsp;AI</a> tour<span class="woa-sep"> · </span>planetAI&nbsp;LLP</span>
+    <span class="woa-right"><a href="index.html">⌂&nbsp;Home</a><span class="woa-sep">·</span><a href="index.html#3d" title="Explore the World of AI in 3D">◈&nbsp;3D&nbsp;World</a><span class="woa-sep">·</span><b class="woa-here" aria-current="page">Scroll&nbsp;tour</b><span class="woa-sep">·</span><a href="index.html#atlas">The&nbsp;Atlas</a></span>
+  </div>
+</div>
+
+<main>
+<!-- ========== HERO ========== -->
+<section class="hero" aria-labelledby="hero-title">
+  <span class="label">planetAI LLP · a scroll through the World of AI</span>
+  <h1 id="hero-title">From a headline to a <span class="serif-word">judgement</span>.</h1>
+  <p class="lead">News to build awareness. Education to build skill. Guidance to make the decision. Then the tools that keep the intelligence itself honest. Scroll, and one line runs through all eight.</p>
+  <div class="cue label"><i aria-hidden="true"></i>Scroll to draw the line</div>
+  <div class="hud" aria-hidden="true">
+    <span><b>12.97°N 77.59°E</b> · Bengaluru · <b id="ist">--:--</b> IST</span>
+    <span>8 free beacons · <b>1 line</b></span>
+  </div>
+</section>
+
+<!-- ========== THE LINE (pinned, drawn by the scroll) ========== -->
+<section class="stage" id="line" aria-labelledby="line-title">
+  <div class="pin">
+    <div class="st-head">
+      <div>
+        <span class="label">One line · eight beacons</span>
+        <h2 id="line-title">Awareness first. Then <span class="serif-word">assurance</span>.</h2>
+      </div>
+      <p class="readout label" aria-hidden="true">Stop <b id="stopN">01</b> / 08<br><span id="coord">35.0°N 15.0°E</span></p>
+    </div>
+
+    <div class="chart">
+      <svg id="chart" role="img" aria-label="A line drawn through eight World of AI beacons, one after another, as you scroll."></svg>
+    </div>
+
+    <div class="cap">
+      <span class="step label" id="stepLabel">01 · Awareness</span>
+      <div class="swap" id="swap" aria-live="polite">
+        <h3 id="capName">AIShorts</h3>
+        <p id="capDesc">Daily AI news distilled into plain English, with quizzes and live market data. The daily AI habit for Bharat.</p>
+        <a class="go" id="capLink" href="https://aishorts.biz" target="_blank" rel="noopener">Read today →</a>
+      </div>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+    </div>
+
+    <!-- Every stop as a plain list: read by screen readers, shown when script is off. -->
+    <div class="no-js-list" id="stopsList">
+      <ol class="stoplist">
+        <li><strong>Awareness: <a href="https://aishorts.biz" target="_blank" rel="noopener">AIShorts</a></strong>. Daily AI news distilled into plain English, with quizzes and live market data.</li>
+        <li><strong>Skill: <a href="https://ai-university.co.in" target="_blank" rel="noopener">AI University</a></strong>. Practical, ethical AI across 120+ lessons and 7 age-calibrated tracks. Core learning free, with no login walls.</li>
+        <li><strong>Decision: <a href="https://dishacareerlab.com" target="_blank" rel="noopener">DISHA Career Lab</a></strong>. Scientific 5-D psychometric career guidance for Class 8 to 12.</li>
+        <li><strong>Footprint: <a href="green-llm.html">GREEN-LLM Index</a></strong>. Environmental accounting for AI use across five dimensions of energy, carbon and water.</li>
+        <li><strong>Conscience: <a href="harmonia.html">HARMONIA</a></strong>. Score any prompt or provider on six dimensions of responsible use, on the Fibonacci scale.</li>
+        <li><strong>Claims: <a href="assay.html">Assay</a></strong>. Every model launch claim set against independent measurement and stamped Hallmarked, Plated or Fool’s gold.</li>
+        <li><strong>Origin: <a href="origin-lens.html">Origin Lens</a></strong>. Scores text, documents and images from 0 to 100 for AI likelihood.</li>
+        <li><strong>Rehearsal: <a href="shoal.html">Shoal</a></strong>. Rehearse a startup idea with a crowd of AI agents, round by round.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BELOW THE LINE ========== -->
+<section class="band" aria-labelledby="more-title">
+  <span class="label" data-reveal>Off the line · licensed and heritage</span>
+  <h2 id="more-title" data-reveal style="--i:1">The work that pays for the free beacons.</h2>
+  <p data-reveal style="--i:2">The free beacons build awareness and skill. Premium software pays for them: licensed products that run on a customer's own machines, with governance built in. And one shelf carries older wisdom forward.</p>
+  <ul class="cards">
+    <li data-reveal style="--i:0"><a class="card" href="range-studio.html">
+      <span class="label">Premium · retail</span>
+      <h3>planetAI Range Studio</h3>
+      <p>Agentic range planning for retailers. A supervisor and seven specialist agents build a cluster-level range plan, explain every recommendation, and wait for a planner to approve it.</p>
+      <span class="more">Explore Range Studio →</span>
+    </a></li>
+    <li data-reveal style="--i:1"><a class="card" href="meridian-test-agents.html">
+      <span class="label">Free agent pack · SAP</span>
+      <h3>Meridian Test Agents</h3>
+      <p>35 ISTQB-aligned Claude Code agents for SAP ECC to S/4HANA 2025 Retail migration testing: test cases for all 71 Retail simplification items, scripts and data reconciliation.</p>
+      <span class="more">Open the studio →</span>
+    </a></li>
+    <li data-reveal style="--i:2"><a class="card" href="stotra-sangraha.html">
+      <span class="label">Heritage</span>
+      <h3>Stotra Sangraha</h3>
+      <p>Twelve Hindu stotras in full public-domain Devanagari, each with when to read it, its source, temple-instrument soundscapes and a reader built for phones.</p>
+      <span class="more">Open the hymns →</span>
+    </a></li>
+  </ul>
+</section>
+
+<section class="close" aria-label="World of AI">
+  <div class="wm-box"><span class="wordmark" id="wordmark">World of <em>AI</em></span></div>
+  <div class="close-row">
+    <div class="pills">
+      <a class="pill pri" href="index.html">Spin the planet →</a>
+      <a class="pill" href="index.html#atlas">See the full Atlas</a>
+    </div>
+    <span class="label foot">planetAI LLP · Bengaluru · AI for every planet</span>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  /* ---------------- Content: every word on the line lives here ---------------- */
+  const STOPS = [
+    {key:'Awareness', short:'AIShorts', name:'AIShorts', coord:'35.0°N 15.0°E', url:'https://aishorts.biz', ext:true, action:'Read today',
+     desc:'Daily AI news distilled into plain English, with quizzes and live market data. The daily AI habit for Bharat.'},
+    {key:'Skill', short:'AI Univ.', name:'AI University', coord:'14.0°S 48.0°W', url:'https://ai-university.co.in', ext:true, action:'Start learning',
+     desc:'Practical, ethical AI across 120+ lessons and 7 age-calibrated tracks. Core learning free, with no login walls.'},
+    {key:'Decision', short:'DISHA', name:'DISHA Career Lab', coord:'18.0°N 79.0°E', url:'https://dishacareerlab.com', ext:true, action:'Find your path',
+     desc:'Scientific 5-D psychometric career guidance for Class 8 to 12, with on-device ML aligned to JEE, NEET, CLAT and real Indian colleges.'},
+    {key:'Footprint', short:'GREEN-LLM', name:'GREEN-LLM Index', coord:'62.0°N 25.0°E', url:'green-llm.html', action:'Measure your usage',
+     desc:'Environmental accounting for AI use. Score any LLM workflow across five dimensions of energy, carbon and water, then scale it to a planetary view.'},
+    {key:'Conscience', short:'HARMONIA', name:'HARMONIA', coord:'9.0°N 8.0°E', url:'harmonia.html', action:'Tune your prompt',
+     desc:'Score any prompt or provider on six dimensions of responsible use, read it on the Fibonacci scale, and hear whether it resolves or rings dissonant.'},
+    {key:'Claims', short:'Assay', name:'Assay', coord:'1.3°N 103.8°E', url:'assay.html', action:'Read the ledger',
+     desc:'Every model launch claim (cheaper, faster, fewer tokens) set against independent measurement and stamped Hallmarked, Plated or Fool\u2019s gold.'},
+    {key:'Origin', short:'Origin Lens', name:'Origin Lens', coord:'33.9°S 18.4°E', url:'origin-lens.html', action:'Check a sample',
+     desc:'Scores text, documents and images from 0 to 100 for AI likelihood and highlights the exact sentences or regions behind the score.'},
+    {key:'Rehearsal', short:'Shoal', name:'Shoal', coord:'1.3°S 36.8°E', url:'shoal.html', action:'Run the swarm',
+     desc:'Rehearse a startup idea with a crowd of AI agents. Customers, investors, media, regulators and rivals argue over it, round by round.'}
+  ];
+
+  /* ---------------- Scroll math (Scrolltide engine) ---------------- */
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+  const range=(v,a,b)=>clamp((v-a)/(b-a));
+  const easeOutCubic=t=>1-Math.pow(1-t,3);
+  function pinProgress(el){const r=el.getBoundingClientRect();const vh=innerHeight;return{p:clamp(-r.top/Math.max(1,r.height-vh)),rect:r,vh};}
+  const subs=new Set();
+  function onFrame(fn){subs.add(fn);return()=>subs.delete(fn);}
+  (function loop(t){subs.forEach(fn=>fn(t));requestAnimationFrame(loop);})(0);
+
+  const pad=n=>String(n).padStart(2,'0');
+  const $=id=>document.getElementById(id);
+
+  /* The plain list of every stop stays for screen readers; script hides it visually. */
+  $('stopsList').classList.add('sr-only');
+  $('stopsList').style.display='block';
+
+  /* ---------------- Layouts: a wide chart and a tall one (two cuts) ---------------- */
+  // 0.00–0.06  arrive: the first beacon is lit, nothing drawn yet
+  // 0.06–0.92  seven legs ink themselves in order, the rider on the leg being drawn
+  // 0.92–1.00  hold on the whole line before the page moves on
+  const WINDOW=[0.06,0.92];
+  const LAYOUTS={
+    wide:{vb:[1200,540], pts:[[70,410],[230,230],[390,380],[545,170],[700,330],[850,140],[1000,300],[1135,160]], lab:[1,-1,1,-1,1,-1,1,-1]},
+    tall:{vb:[400,560],  pts:[[60,520],[320,450],[90,380],[330,310],[80,240],[320,175],[95,105],[330,38]],     lab:[0,0,0,0,0,0,0,0]}
+  };
+  function legPaths(P){
+    const out=[];
+    for(let i=0;i<P.length-1;i++){
+      const p0=P[i-1]||P[i], p1=P[i], p2=P[i+1], p3=P[i+2]||P[i+1];
+      const c1=[p1[0]+(p2[0]-p0[0])/6, p1[1]+(p2[1]-p0[1])/6];
+      const c2=[p2[0]-(p3[0]-p1[0])/6, p2[1]-(p3[1]-p1[1])/6];
+      out.push(`M${p1[0]} ${p1[1]} C${c1[0].toFixed(1)} ${c1[1].toFixed(1)}, ${c2[0].toFixed(1)} ${c2[1].toFixed(1)}, ${p2[0]} ${p2[1]}`);
+    }
+    return out;
+  }
+
+  const svg=$('chart'), NS='http://www.w3.org/2000/svg';
+  let legs=[], nodes=[], rider=null, layoutName='';
+  const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
+
+  function build(){
+    const name=(innerWidth<760||innerWidth/innerHeight<0.95)?'tall':'wide';
+    if(name===layoutName)return false;
+    layoutName=name;
+    const L=LAYOUTS[name], [W,H]=L.vb, P=L.pts;
+    svg.innerHTML='';
+    svg.setAttribute('viewBox',`-20 -20 ${W+40} ${H+40}`);
+    svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+    // A faint star chart behind the line: the atlas the beacons sit on.
+    const stars=mk('g',{class:'stars','aria-hidden':'true'},svg);
+    for(let i=0;i<(name==='wide'?64:40);i++){mk('circle',{cx:(i*173)%W,cy:(i*97)%H,r:i%7===0?1.3:.7,opacity:(.08+((i*37)%40)/200).toFixed(2)},stars);}
+    const d=legPaths(P);
+    const ghost=mk('g',{'aria-hidden':'true'},svg); d.forEach(p=>mk('path',{d:p,class:'ghost'},ghost));
+    const lg=mk('g',{'aria-hidden':'true'},svg);
+    legs=d.map(p=>mk('path',{d:p,class:'leg',pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1},lg));
+    const ng=mk('g',{'aria-hidden':'true'},svg);
+    nodes=P.map((pt,i)=>{
+      const g=mk('g',{class:'node',transform:`translate(${pt[0]} ${pt[1]})`},ng);
+      mk('circle',{class:'ring',r:9},g); mk('circle',{class:'core',r:3.2},g);
+      const t=mk('text',{},g);
+      if(name==='wide'){t.setAttribute('text-anchor','middle');t.setAttribute('y',L.lab[i]>0?34:-24);}
+      else{const right=pt[0]<200;t.setAttribute('text-anchor',right?'start':'end');t.setAttribute('x',right?22:-22);t.setAttribute('y',5);}
+      t.textContent=(name==='wide'?STOPS[i].short:STOPS[i].short);
+      return g;
+    });
+    rider=mk('g',{'aria-hidden':'true',transform:`translate(${P[0][0]} ${P[0][1]})`},svg);
+    mk('circle',{r:13,fill:'#E8B85C',opacity:.22},rider); mk('circle',{r:5,fill:'#F2EFE6'},rider);
+    lastIdx=-1; lastP=-1;
+    return true;
+  }
+
+  /* Progress bars */
+  const bars=$('bars'); STOPS.forEach(()=>bars.appendChild(document.createElement('span')));
+  const barEls=[...bars.children];
+
+  /* ---------------- Drive the stage ---------------- */
+  const stage=$('line'), swap=$('swap');
+  let lastP=-1, lastIdx=-1;
+  function setStep(i){
+    const s=STOPS[i];
+    $('stopN').textContent=pad(i+1);
+    $('coord').textContent=s.coord;
+    $('stepLabel').textContent=`${pad(i+1)} · ${s.key}`;
+    $('capName').textContent=s.name;
+    $('capDesc').textContent=s.desc;
+    const a=$('capLink'); a.href=s.url; a.textContent=s.action+' →';
+    if(s.ext){a.target='_blank';a.rel='noopener';}else{a.removeAttribute('target');a.removeAttribute('rel');}
+    swap.classList.remove('in'); void swap.offsetWidth; swap.classList.add('in');
+    nodes.forEach((n,j)=>{n.classList.toggle('on',j<=i);n.classList.toggle('now',j===i);});
+    barEls.forEach((b,j)=>b.classList.toggle('on',j<=i));
+  }
+  function render(force){
+    const {p,rect,vh}=pinProgress(stage);
+    if(!force&&(rect.bottom<0||rect.top>vh))return;
+    if(!force&&Math.abs(p-lastP)<0.00005)return;
+    lastP=p;
+    const u=range(p,WINDOW[0],WINDOW[1])*legs.length;     // 0 → 7
+    const active=clamp(Math.floor(u),0,legs.length-1);    // the leg being drawn
+    legs.forEach((path,i)=>{
+      const k=easeOutCubic(clamp(u-i));
+      path.style.strokeDashoffset=String(1-k);
+      if(i===active){const pt=path.getPointAtLength(path.getTotalLength()*k);rider.setAttribute('transform',`translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);}
+    });
+    // A beacon counts as reached once its leg has eased most of the way in.
+    const idx=clamp(Math.floor(u+0.35),0,STOPS.length-1);
+    if(idx!==lastIdx){lastIdx=idx;setStep(idx);}
+  }
+  build();
+  onFrame(()=>render(false));
+  addEventListener('resize',()=>{if(build())render(true);});
+
+  /* ---------------- Live readout: Bengaluru time ---------------- */
+  const ist=$('ist');
+  const tick=()=>{try{ist.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'});}catch(e){}};
+  tick(); setInterval(tick,30000);
+
+  /* ---------------- Reveals ---------------- */
+  const targets=document.querySelectorAll('[data-reveal]');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'});
+    targets.forEach(t=>io.observe(t));
+  } else targets.forEach(t=>t.classList.add('is-in'));
+  setTimeout(()=>{ /* never leave a section hidden if the observer stalls */
+    targets.forEach(t=>{const r=t.getBoundingClientRect();if(r.top<innerHeight)t.classList.add('is-in');});
+  },2000);
+
+  /* ---------------- Wordmark that fits edge to edge ---------------- */
+  const wm=$('wordmark');
+  function fit(){const parent=wm.parentElement;wm.style.fontSize='100px';const nat=wm.offsetWidth;if(nat>0)wm.style.fontSize=(96*parent.clientWidth/nat)+'px'; /* 4% spare for the italic AI's overhang */}
+  fit(); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(wm.parentElement);
+})();
+</script>
+</body>
+</html>

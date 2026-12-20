@@ -21,6 +21,7 @@ Publisher: planetAI LLP, Bengaluru, India. Each tool is a single web page that r
 ## About
 
 - [World of AI overview](https://world-of-ai.co.in/md/index.md): who runs the site, its principles and how the tools fit together.
+- [The World of AI tour](https://world-of-ai.co.in/md/tour.md): a scroll tour that draws one line through the eight free beacons, from daily AI news to the tools that keep AI honest. Live page: https://world-of-ai.co.in/tour.html
 
 ## Optional
 

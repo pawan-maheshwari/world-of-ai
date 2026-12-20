@@ -8,15 +8,15 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 
 | File | Size | Lines | Long lines |
 |---|---|---|---|
-| `stotra-sangraha.html` | 1.7 MB | 1732 | 46 |
-| `meridian-test-agents.html` | 720 KB | 4518 | 4 |
-| `harmonia.html` | 219 KB | 2877 | 2 |
-| `index.html` | 180 KB | 1776 | 3 |
-| `assay.html` | 179 KB | 928 | 2 |
-| `green-llm.html` | 161 KB | 2468 |  |
-| `shoal.html` | 122 KB | 1065 |  |
-| `origin-lens.html` | 86 KB | 1096 |  |
-| `range-studio.html` | 37 KB | 541 |  |
+| `stotra-sangraha.html` | 1.7 MB | 1742 | 46 |
+| `meridian-test-agents.html` | 721 KB | 4524 | 4 |
+| `harmonia.html` | 221 KB | 2884 | 2 |
+| `index.html` | 183 KB | 1787 | 4 |
+| `assay.html` | 181 KB | 938 | 2 |
+| `green-llm.html` | 163 KB | 2479 |  |
+| `shoal.html` | 124 KB | 1076 |  |
+| `origin-lens.html` | 87 KB | 1106 |  |
+| `range-studio.html` | 38 KB | 549 |  |
 | `spaces/origin-lens-models/app.py` | 5 KB | 144 |  |
 | `tools/claude/codemap.py` | 5 KB | 129 |  |
 | `tools/claude/check_html.py` | 2 KB | 65 |  |
@@ -27,187 +27,188 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 ### `stotra-sangraha.html`
 - L9 style
 - L129 style
-- L155 section `contents`
-- L163 h2 `Stotra Sangraha`
-- L194 section `S01-Vishnu-Sahasranama`
-- L204 h2 `Vishnu Sahasranama`
-- L223 section `S01-Vishnu-Sahasranama-Text-1`
-- L230 h2 `Vishnu Sahasranama — Part 1 of 3`
-- L313 section `S01-Vishnu-Sahasranama-Text-2`
-- L320 h2 `Vishnu Sahasranama — Part 2 of 3`
-- L399 section `S01-Vishnu-Sahasranama-Text-3`
-- L406 h2 `Vishnu Sahasranama — Part 3 of 3`
-- L476 section `S02-Hanuman-Chalisa`
-- L486 h2 `Hanuman Chalisa`
-- L505 section `S02-Hanuman-Chalisa-Text`
-- L512 h2 `Hanuman Chalisa`
-- L570 section `S03-Aditya-Hridaya-Stotra`
-- L580 h2 `Aditya Hridaya Stotra`
-- L599 section `S03-Aditya-Hridaya-Stotra-Text`
-- L606 h2 `Aditya Hridaya Stotra`
-- L649 section `S04-Kanakadhara-Stotra`
-- L659 h2 `Kanakadhara Stotra`
-- L678 section `S04-Kanakadhara-Stotra-Text`
-- L685 h2 `Kanakadhara Stotra`
-- L759 section `S05-Shiva-Tandav-Stotram`
-- L769 h2 `Shiva Tandav Stotram`
-- L788 section `S05-Shiva-Tandav-Stotram-Text`
-- L795 h2 `Shiva Tandav Stotram`
-- L849 section `S06-Durga-Kavach`
-- L859 h2 `Durga Kavach`
-- L878 section `S06-Durga-Kavach-Text`
-- L885 h2 `Durga Kavach`
-- L954 section `S07-Batuk-Bhairav-Stotra`
-- L964 h2 `Batuk Bhairav Stotra`
-- L983 section `S07-Batuk-Bhairav-Stotra-Text`
-- L990 h2 `Batuk Bhairav Stotra`
-- L1075 section `S08-Rudrashtakam`
-- L1085 h2 `Rudrashtakam`
-- L1104 section `S08-Rudrashtakam-Text`
-- L1111 h2 `Rudrashtakam`
-- L1145 section `S09-Lalita-Sahasranama`
-- L1155 h2 `Lalita Sahasranama`
-- L1174 section `S09-Lalita-Sahasranama-Text-1`
-- L1181 h2 `Lalita Sahasranama — Part 1 of 3`
-- L1259 section `S09-Lalita-Sahasranama-Text-2`
-- L1266 h2 `Lalita Sahasranama — Part 2 of 3`
-- L1342 section `S09-Lalita-Sahasranama-Text-3`
-- L1349 h2 `Lalita Sahasranama — Part 3 of 3`
-- L1425 section `S10-Ashta-Lakshmi-Stotra`
-- L1435 h2 `Ashta Lakshmi Stotra`
-- L1452 section `S11-Argala-Stotra`
-- L1462 h2 `Argala Stotra`
-- L1481 section `S11-Argala-Stotra-Text`
-- L1488 h2 `Argala Stotra`
-- L1532 section `S12-Santana-Gopala-Mantra`
-- L1542 h2 `Santana Gopala Mantra`
-- L1572 script
-- L1575 data `KITS`
-- L1614 data `LAY`
-- functions (24): $@1607, fit@1615, show@1621, byHash@1622, onScroll@1627, step@1631, setAuto@1633, setFs@1637, mark@1645, pageKit@1646, playKit@1647, stopSound@1648, followSound@1649, rnd@1658, setPalette@1661, sizeSky@1662, mix@1666, sky@1667, decorate@1692, updDarshan@1702, placeDarshan@1703, dzVis@1704, sizeFx@1716, fxLoop@1717
+- L149 script
+- L165 section `contents`
+- L173 h2 `Stotra Sangraha`
+- L204 section `S01-Vishnu-Sahasranama`
+- L214 h2 `Vishnu Sahasranama`
+- L233 section `S01-Vishnu-Sahasranama-Text-1`
+- L240 h2 `Vishnu Sahasranama — Part 1 of 3`
+- L323 section `S01-Vishnu-Sahasranama-Text-2`
+- L330 h2 `Vishnu Sahasranama — Part 2 of 3`
+- L409 section `S01-Vishnu-Sahasranama-Text-3`
+- L416 h2 `Vishnu Sahasranama — Part 3 of 3`
+- L486 section `S02-Hanuman-Chalisa`
+- L496 h2 `Hanuman Chalisa`
+- L515 section `S02-Hanuman-Chalisa-Text`
+- L522 h2 `Hanuman Chalisa`
+- L580 section `S03-Aditya-Hridaya-Stotra`
+- L590 h2 `Aditya Hridaya Stotra`
+- L609 section `S03-Aditya-Hridaya-Stotra-Text`
+- L616 h2 `Aditya Hridaya Stotra`
+- L659 section `S04-Kanakadhara-Stotra`
+- L669 h2 `Kanakadhara Stotra`
+- L688 section `S04-Kanakadhara-Stotra-Text`
+- L695 h2 `Kanakadhara Stotra`
+- L769 section `S05-Shiva-Tandav-Stotram`
+- L779 h2 `Shiva Tandav Stotram`
+- L798 section `S05-Shiva-Tandav-Stotram-Text`
+- L805 h2 `Shiva Tandav Stotram`
+- L859 section `S06-Durga-Kavach`
+- L869 h2 `Durga Kavach`
+- L888 section `S06-Durga-Kavach-Text`
+- L895 h2 `Durga Kavach`
+- L964 section `S07-Batuk-Bhairav-Stotra`
+- L974 h2 `Batuk Bhairav Stotra`
+- L993 section `S07-Batuk-Bhairav-Stotra-Text`
+- L1000 h2 `Batuk Bhairav Stotra`
+- L1085 section `S08-Rudrashtakam`
+- L1095 h2 `Rudrashtakam`
+- L1114 section `S08-Rudrashtakam-Text`
+- L1121 h2 `Rudrashtakam`
+- L1155 section `S09-Lalita-Sahasranama`
+- L1165 h2 `Lalita Sahasranama`
+- L1184 section `S09-Lalita-Sahasranama-Text-1`
+- L1191 h2 `Lalita Sahasranama — Part 1 of 3`
+- L1269 section `S09-Lalita-Sahasranama-Text-2`
+- L1276 h2 `Lalita Sahasranama — Part 2 of 3`
+- L1352 section `S09-Lalita-Sahasranama-Text-3`
+- L1359 h2 `Lalita Sahasranama — Part 3 of 3`
+- L1435 section `S10-Ashta-Lakshmi-Stotra`
+- L1445 h2 `Ashta Lakshmi Stotra`
+- L1462 section `S11-Argala-Stotra`
+- L1472 h2 `Argala Stotra`
+- L1491 section `S11-Argala-Stotra-Text`
+- L1498 h2 `Argala Stotra`
+- L1542 section `S12-Santana-Gopala-Mantra`
+- L1552 h2 `Santana Gopala Mantra`
+- L1582 script
+- L1585 data `KITS`
+- L1624 data `LAY`
+- functions (24): $@1617, fit@1625, show@1631, byHash@1632, onScroll@1637, step@1641, setAuto@1643, setFs@1647, mark@1655, pageKit@1656, playKit@1657, stopSound@1658, followSound@1659, rnd@1668, setPalette@1671, sizeSky@1672, mix@1676, sky@1677, decorate@1702, updDarshan@1712, placeDarshan@1713, dzVis@1714, sizeFx@1726, fxLoop@1727
 ### `meridian-test-agents.html`
-_(169 structural anchors, first 120 shown — grep for the rest)_
+_(170 structural anchors, first 120 shown — grep for the rest)_
 - L15 style
 - L131 script
-- L147 div# `tabs`
-- L152 section `s-agents`
-- L160 section `s-coverage`
-- L161 h2 `Test activity across SAP Activate phases`
-- L178 section `s-si`
-- L179 h2 `Retail simplification items, mapped to their owning agent`
-- L190 section `s-design`
-- L191 h2 `ISTQB test designer`
-- L237 section `s-scripts`
-- L238 h2 `Script studio`
-- L248 section `s-plan`
-- L249 h2 `Test plan &amp; Gantt, calibrated on past projects`
-- L284 section `s-performance`
-- L285 h2 `Performance workload model`
-- L296 section `s-pilot`
-- L297 h2 `Pilot evidence`
-- L331 section `s-recon`
-- L332 h2 `Data reconciliation`
-- L347 section `s-interfaces`
-- L348 h2 `Interface mapping, ECC → S/4HANA`
-- L361 section `s-qcuip`
-- L362 h2 `QC / ALM test cases → UiPath for S/4HANA`
-- L406 section `s-pack`
-- L407 h2 `Agent pack for Claude Code`
-- L415 section `s-readme`
-- L416 h2 `Read me`
-- L427 script
-- L432 data `DOCS`
-- L443 data `CONVERSION_STEPS`
-- L462 data `SI_RETURN_CODES`
-- L471 data `ISTQB`
-- L517 data `ACTIVATE_PHASES`
-- L518 data `MATRIX`
-- L534 data `MODULES`
-- L1091 data `ROLE_AGENTS`
-- L1137 data `FSD_FEATURES`
-- L1139 data `PACK_VERSION`
-- L1140 data `SI_PRIMARY`
-- L1141 data `STATUS_LABEL`
-- L1147 script
-- L1151 data `LEVEL_CODE`
-- L1152 data `LEVEL_ENV`
-- L1153 data `TECH`
-- L1313 data `PW_HELPERS`
-- L1435 data `PW_AUTH`
-- L1451 data `PW_A11Y`
-- L1472 data `PW_CONFIG`
-- L1519 data `SE_HELPERS`
-- L1623 data `SE_CONFTEST`
-- L1794 data `SKILLS_ALL`
-- L1795 data `GUARDRAILS`
-- L1813 data `MODULE_NOTES`
-- L1955 data `LR_INIT`
-- L1973 script
-- L1974 script
-- L1980 data `PHASE_KEYS`
-- L1981 data `PHASE_LABEL`
-- L1985 data `SAMPLE_HISTORY`
-- L1995 data `BENCHMARKS`
-- L2001 data `DEFAULT_CFG`
-- L2069 data `OWN`
-- L2116 data `DAY`
-- L2173 data `SHARE_MAP`
-- L2239 script
-- L2242 data `PACK_VERSION`
-- L2273 data `DECISIONS`
-- L2274 data `GENESIS`
-- L2359 data `ALM_HEAD`
-- L2360 data `ALM_MAX_ROWS`
-- L2441 script
-- L2496 data `NOTE_RE`
-- L2502 data `SIC_ROLES`
-- L2515 data `ATC_ROLES`
-- L2525 data `CONV_OBJECTS`
-- L2592 data `CASE_ID`
-- L2617 data `PHASES`
-- L2633 data `DEFAULT_CRITERIA`
-- L2698 data `CSS`
-- L2709 script
-- L2738 style
-- L2745 h2 `' + esc(m.title) + '`
-- L2747 h2 `1. Test summary`
-- L2749 h2 `2. Test object and scope`
-- L2751 h2 `2. Test object and scope`
-- L2752 h2 `3. Evaluation against exit criteria`
-- L2753 h2 `4. Coverage and results by module`
-- L2757 h2 `5. Defects not fixed`
-- L2758 h2 `6. Performance`
-- L2761 h2 `' + sec + '. Governance and traceability`
-- L2763 h2 `' + n0 + '. Deviations from the test plan`
-- L2764 h2 `' + (n0 + 1) + '. Impediments and workarounds`
-- L2765 h2 `' + (n0 + 2) + '. Unmitigated risks`
-- L2766 h2 `' + (n0 + 3) + '. Lessons learned`
-- L2767 h2 `' + (n0 + 4) + '. Sign-off`
-- L2776 h2 `Pilot metrics`
-- L2784 h2 `How each number is calculated`
-- L2792 script
-- L2798 data `CAT`
-- L2806 data `RULES`
-- L2836 data `MATERIAL_CARRIERS`
-- L2837 data `MATNR_SI`
-- L2838 data `MODULE_HINTS`
-- L2842 data `INV_ROLES`
-- L2907 data `CATALOGUE`
-- L2946 data `CAT_HEAD`
-- L2968 h2 `How outcomes are decided`
-- L2973 script
-- L2974 style
-- L2984 script
-- L2990 data `LEVELS`
-- L2992 data `RECON_NA`
-- L3035 h2 `Gaps`
-- L3036 h2 `Modules`
-- L3038 h2 `What each column requires`
-- L3041 style
-- L3046 script
-- L3058 data `SRC`
-- L3067 data `TCODE_MAP`
-- functions (332): M@533, modById@1155, procById@1156, riskScore@1157, priority@1158, pad@1159, step@1160, decimals@1161, fmt@1162, dataOf@1163, baseSteps@1165, siFor@1175, genTestCases@1176, id@1182, mk@1183, saveStep@1188, testCasesToCSV@1271, esc@1272, q@1279, pyq@1280, camel@1281, genPlaywright@1282, genSelenium@1490, workloadModel@1643, num@1644, xmlEsc@1674, readPath@1675, v@1676, keyFields@1680, genJMeter@1681, prop@1685, sampler@1686, assertion@1695, genLoadRunner@1748, siOwner@1807, siRole@1808, riskTable@1809, fm@1810, fsdSection@1819, cell@1821, moduleAgentMd@1826, roleAgentMd@1872, num@2014, sanitize@2015, cleanHistory@2029, feats@2036, CI@2037, estimate@2040, z@2045, round1@2066, network@2071, lagDep@2074, mondayOf@2117, addWeeks@2118, iso@2119, parseFreezes@2120, inWindow@2125, freezeHit@2126, inFreeze@2127, freezeEndAfter@2128, schedule@2131, forward@2136, buildPlan@2156, SHARE@2174, ov@2177, csvq@2200, effortToCSV@2201, toCSV@2202, toMermaid@2206, xmlEsc@2214, toMSPDI@2215, hrs@2217, historyToCSV@2225, historyFromCSV@2227, sha256@2245, r@2251, utf8@2262, canon@2264, textHash@2266, idNorm@2268, caseHash@2270, appendEntry@2275, verifyLedger@2292, reconcileLedgers@2310, appendOnly@2324, status@2330, csvq@2340, PRIO@2341, stepRows@2342, reviewNote@2343, labelsOf@2344, toXrayCSV@2347, cloudAlmRows@2361, splitRows@2375, qTestRows@2380, toscaRows@2389, rowsToCSV@2397, CRC@2400, crc32@2401, zip@2402, u16@2404, xesc@2414, colName@2415, toXLSX@2416, enc@2417, styleOf@2419, sheetXml@2420, selectForExport@2432, parseDelimited@2449, readXLSX@2467, dec@2472, get@2476, xmlText@2477, mapHeader@2489, notesIn@2497, words@2498, similarity@2499, parseSICheck@2504, parseATC@2517, siCatalog@2529, objectIndex@2530, buildScope@2534, counts@2550, caseScope@2556, customCodeCases@2569, scopedCases@2588, attr@2593, parseJUnit@2594, parsePlaywrightJSON@2601, parseJTL@2606, q@2608, parseResults@2610, phaseOf@2618, parseDefects@2621, median@2634, pct@2635, buildModel@2636, ev@2661, esc@2696, fmt@2697, barSVG@2711, niceStep@2723, lineSVG@2725, xs@2728, tbl@2736, stCell@2737, listOr@2741, completionHTML@2743, completionMD@2770, metricsHTML@2774, SL@2804, mapHeader@2846, parseInventory@2849, dirOf@2855, highFreq@2856, norm@2857, has@2858, mapInterface@2864, mapInventory@2879, interfaceCases@2884, id@2890, mk@2891, catalogueInventory@2947, catalogueCSV@2948, catalogueCases@2949, esc@2952, mappingRows@2953, mappingCSV@2955, mappingHTML@2956, chip@2958, mappingXLSXSheets@2976, nfrCases@2993, req@3006, audit@3009, esc@3030, auditHTML@3031, cell@3032, add@3068, norm@3102, headerMap@3103, knownCodes@3109, tcodesIn@3111, paramsIn@3121, actionOf@3134, parseQC@3137, get@3143, detectModule@3168, pascal@3183, remapText@3184, convert@3185, by@3203, tmBulk@3207, csvCell@3208, remapCSV@3209, mapCSV@3215, planMD@3216, flakiness@3276, classifyFailure@3286, healPlan@3299, healMD@3318, cnt@3319, x@3385, vbStr@3386, ident@3387, key@3388, guid@3390, Doc@3397, header@3399, invoke@3413, indent@3418, seq@3419, typeInto@3420, click@3421, getText@3422, appCard@3423, verify@3424, doThrow@3425, wrap@3426, P@3429, compFor@3456, componentXaml@3457, fieldArg@3459, shortId@3479, harvestUFT@3480, targetMap@3498, targetsCSV@3504, parseFunctionLib@3515, linkDependents@3526, functionXaml@3528, functionsCSV@3531, defaultsFromParams@3536, mapArgs@3537, caseTargets@3551, xamlTestCase@3552, expText@3569, buildProject@3583, buildMD@3601, T@3648, sumP@3650, readOnly@3730, query@3731, se16h@3736, num@3739, normKey@3748, rowsToSide@3749, r6@3765, compare@3768, normKeyText@3790, runCycle@3791, by@3794, esc@3800, fmt@3801, stChip@3810, trendSVG@3812, signoffHTML@3818, differencesCSV@3833, reconSamples@3845, both@3849, bump@3861, glS4@3869, list@3870, samples@3898, csv@3901, xmlEsc@3936, $@3960, esc@3961, toast@3963, copy@3964, opt@3965, codeBlock@3967, route@3972, drawConst@3982, renderCard@4009, totalCases@4026, shade@4031, heatDetail@4033, renderEE@4040, renderSI@4048, fillProc@4058, renderDesign@4065, pr@4069, drawViz@4075, txt@4078, ledger@4125, saveLedger@4126, reviewer@4130, decide@4131, reviewFooter@4134, renderLedger@4142, moduleCases@4151, exportSet@4154, exportPayload@4155, renderScripts@4170, allModuleCases@4185, pvTable@4187, pvScopeView@4190, tile@4191, pvSave@4200, pvReadResults@4211, pvResView@4215, pvModel@4217, num@4219, pvShow@4223, rcCatalog@4232, rcShow@4234, rcHistory@4242, rcRender@4243, ifUnderTest@4266, extraCases@4267, ifRender@4268, quRender@4295, quShow@4303, quRun@4307, quCsv@4313, sfx@4314, hlRender@4321, pbParsed@4333, pbBuild@4334, pbRender@4337, pbShow@4345, wl@4357, renderPerf@4360, drawProf@4371, renderPack@4393, fmtD@4410, flagInputs@4412, renderHist@4425, tot@4427, renderPlan@4437, drawGantt@4453, X@4457, band@4461
+- L136 script
+- L153 div# `tabs`
+- L158 section `s-agents`
+- L166 section `s-coverage`
+- L167 h2 `Test activity across SAP Activate phases`
+- L184 section `s-si`
+- L185 h2 `Retail simplification items, mapped to their owning agent`
+- L196 section `s-design`
+- L197 h2 `ISTQB test designer`
+- L243 section `s-scripts`
+- L244 h2 `Script studio`
+- L254 section `s-plan`
+- L255 h2 `Test plan &amp; Gantt, calibrated on past projects`
+- L290 section `s-performance`
+- L291 h2 `Performance workload model`
+- L302 section `s-pilot`
+- L303 h2 `Pilot evidence`
+- L337 section `s-recon`
+- L338 h2 `Data reconciliation`
+- L353 section `s-interfaces`
+- L354 h2 `Interface mapping, ECC → S/4HANA`
+- L367 section `s-qcuip`
+- L368 h2 `QC / ALM test cases → UiPath for S/4HANA`
+- L412 section `s-pack`
+- L413 h2 `Agent pack for Claude Code`
+- L421 section `s-readme`
+- L422 h2 `Read me`
+- L433 script
+- L438 data `DOCS`
+- L449 data `CONVERSION_STEPS`
+- L468 data `SI_RETURN_CODES`
+- L477 data `ISTQB`
+- L523 data `ACTIVATE_PHASES`
+- L524 data `MATRIX`
+- L540 data `MODULES`
+- L1097 data `ROLE_AGENTS`
+- L1143 data `FSD_FEATURES`
+- L1145 data `PACK_VERSION`
+- L1146 data `SI_PRIMARY`
+- L1147 data `STATUS_LABEL`
+- L1153 script
+- L1157 data `LEVEL_CODE`
+- L1158 data `LEVEL_ENV`
+- L1159 data `TECH`
+- L1319 data `PW_HELPERS`
+- L1441 data `PW_AUTH`
+- L1457 data `PW_A11Y`
+- L1478 data `PW_CONFIG`
+- L1525 data `SE_HELPERS`
+- L1629 data `SE_CONFTEST`
+- L1800 data `SKILLS_ALL`
+- L1801 data `GUARDRAILS`
+- L1819 data `MODULE_NOTES`
+- L1961 data `LR_INIT`
+- L1979 script
+- L1980 script
+- L1986 data `PHASE_KEYS`
+- L1987 data `PHASE_LABEL`
+- L1991 data `SAMPLE_HISTORY`
+- L2001 data `BENCHMARKS`
+- L2007 data `DEFAULT_CFG`
+- L2075 data `OWN`
+- L2122 data `DAY`
+- L2179 data `SHARE_MAP`
+- L2245 script
+- L2248 data `PACK_VERSION`
+- L2279 data `DECISIONS`
+- L2280 data `GENESIS`
+- L2365 data `ALM_HEAD`
+- L2366 data `ALM_MAX_ROWS`
+- L2447 script
+- L2502 data `NOTE_RE`
+- L2508 data `SIC_ROLES`
+- L2521 data `ATC_ROLES`
+- L2531 data `CONV_OBJECTS`
+- L2598 data `CASE_ID`
+- L2623 data `PHASES`
+- L2639 data `DEFAULT_CRITERIA`
+- L2704 data `CSS`
+- L2715 script
+- L2744 style
+- L2751 h2 `' + esc(m.title) + '`
+- L2753 h2 `1. Test summary`
+- L2755 h2 `2. Test object and scope`
+- L2757 h2 `2. Test object and scope`
+- L2758 h2 `3. Evaluation against exit criteria`
+- L2759 h2 `4. Coverage and results by module`
+- L2763 h2 `5. Defects not fixed`
+- L2764 h2 `6. Performance`
+- L2767 h2 `' + sec + '. Governance and traceability`
+- L2769 h2 `' + n0 + '. Deviations from the test plan`
+- L2770 h2 `' + (n0 + 1) + '. Impediments and workarounds`
+- L2771 h2 `' + (n0 + 2) + '. Unmitigated risks`
+- L2772 h2 `' + (n0 + 3) + '. Lessons learned`
+- L2773 h2 `' + (n0 + 4) + '. Sign-off`
+- L2782 h2 `Pilot metrics`
+- L2790 h2 `How each number is calculated`
+- L2798 script
+- L2804 data `CAT`
+- L2812 data `RULES`
+- L2842 data `MATERIAL_CARRIERS`
+- L2843 data `MATNR_SI`
+- L2844 data `MODULE_HINTS`
+- L2848 data `INV_ROLES`
+- L2913 data `CATALOGUE`
+- L2952 data `CAT_HEAD`
+- L2974 h2 `How outcomes are decided`
+- L2979 script
+- L2980 style
+- L2990 script
+- L2996 data `LEVELS`
+- L2998 data `RECON_NA`
+- L3041 h2 `Gaps`
+- L3042 h2 `Modules`
+- L3044 h2 `What each column requires`
+- L3047 style
+- L3052 script
+- L3064 data `SRC`
+- functions (332): M@539, modById@1161, procById@1162, riskScore@1163, priority@1164, pad@1165, step@1166, decimals@1167, fmt@1168, dataOf@1169, baseSteps@1171, siFor@1181, genTestCases@1182, id@1188, mk@1189, saveStep@1194, testCasesToCSV@1277, esc@1278, q@1285, pyq@1286, camel@1287, genPlaywright@1288, genSelenium@1496, workloadModel@1649, num@1650, xmlEsc@1680, readPath@1681, v@1682, keyFields@1686, genJMeter@1687, prop@1691, sampler@1692, assertion@1701, genLoadRunner@1754, siOwner@1813, siRole@1814, riskTable@1815, fm@1816, fsdSection@1825, cell@1827, moduleAgentMd@1832, roleAgentMd@1878, num@2020, sanitize@2021, cleanHistory@2035, feats@2042, CI@2043, estimate@2046, z@2051, round1@2072, network@2077, lagDep@2080, mondayOf@2123, addWeeks@2124, iso@2125, parseFreezes@2126, inWindow@2131, freezeHit@2132, inFreeze@2133, freezeEndAfter@2134, schedule@2137, forward@2142, buildPlan@2162, SHARE@2180, ov@2183, csvq@2206, effortToCSV@2207, toCSV@2208, toMermaid@2212, xmlEsc@2220, toMSPDI@2221, hrs@2223, historyToCSV@2231, historyFromCSV@2233, sha256@2251, r@2257, utf8@2268, canon@2270, textHash@2272, idNorm@2274, caseHash@2276, appendEntry@2281, verifyLedger@2298, reconcileLedgers@2316, appendOnly@2330, status@2336, csvq@2346, PRIO@2347, stepRows@2348, reviewNote@2349, labelsOf@2350, toXrayCSV@2353, cloudAlmRows@2367, splitRows@2381, qTestRows@2386, toscaRows@2395, rowsToCSV@2403, CRC@2406, crc32@2407, zip@2408, u16@2410, xesc@2420, colName@2421, toXLSX@2422, enc@2423, styleOf@2425, sheetXml@2426, selectForExport@2438, parseDelimited@2455, readXLSX@2473, dec@2478, get@2482, xmlText@2483, mapHeader@2495, notesIn@2503, words@2504, similarity@2505, parseSICheck@2510, parseATC@2523, siCatalog@2535, objectIndex@2536, buildScope@2540, counts@2556, caseScope@2562, customCodeCases@2575, scopedCases@2594, attr@2599, parseJUnit@2600, parsePlaywrightJSON@2607, parseJTL@2612, q@2614, parseResults@2616, phaseOf@2624, parseDefects@2627, median@2640, pct@2641, buildModel@2642, ev@2667, esc@2702, fmt@2703, barSVG@2717, niceStep@2729, lineSVG@2731, xs@2734, tbl@2742, stCell@2743, listOr@2747, completionHTML@2749, completionMD@2776, metricsHTML@2780, SL@2810, mapHeader@2852, parseInventory@2855, dirOf@2861, highFreq@2862, norm@2863, has@2864, mapInterface@2870, mapInventory@2885, interfaceCases@2890, id@2896, mk@2897, catalogueInventory@2953, catalogueCSV@2954, catalogueCases@2955, esc@2958, mappingRows@2959, mappingCSV@2961, mappingHTML@2962, chip@2964, mappingXLSXSheets@2982, nfrCases@2999, req@3012, audit@3015, esc@3036, auditHTML@3037, cell@3038, add@3074, norm@3108, headerMap@3109, knownCodes@3115, tcodesIn@3117, paramsIn@3127, actionOf@3140, parseQC@3143, get@3149, detectModule@3174, pascal@3189, remapText@3190, convert@3191, by@3209, tmBulk@3213, csvCell@3214, remapCSV@3215, mapCSV@3221, planMD@3222, flakiness@3282, classifyFailure@3292, healPlan@3305, healMD@3324, cnt@3325, x@3391, vbStr@3392, ident@3393, key@3394, guid@3396, Doc@3403, header@3405, invoke@3419, indent@3424, seq@3425, typeInto@3426, click@3427, getText@3428, appCard@3429, verify@3430, doThrow@3431, wrap@3432, P@3435, compFor@3462, componentXaml@3463, fieldArg@3465, shortId@3485, harvestUFT@3486, targetMap@3504, targetsCSV@3510, parseFunctionLib@3521, linkDependents@3532, functionXaml@3534, functionsCSV@3537, defaultsFromParams@3542, mapArgs@3543, caseTargets@3557, xamlTestCase@3558, expText@3575, buildProject@3589, buildMD@3607, T@3654, sumP@3656, readOnly@3736, query@3737, se16h@3742, num@3745, normKey@3754, rowsToSide@3755, r6@3771, compare@3774, normKeyText@3796, runCycle@3797, by@3800, esc@3806, fmt@3807, stChip@3816, trendSVG@3818, signoffHTML@3824, differencesCSV@3839, reconSamples@3851, both@3855, bump@3867, glS4@3875, list@3876, samples@3904, csv@3907, xmlEsc@3942, $@3966, esc@3967, toast@3969, copy@3970, opt@3971, codeBlock@3973, route@3978, drawConst@3988, renderCard@4015, totalCases@4032, shade@4037, heatDetail@4039, renderEE@4046, renderSI@4054, fillProc@4064, renderDesign@4071, pr@4075, drawViz@4081, txt@4084, ledger@4131, saveLedger@4132, reviewer@4136, decide@4137, reviewFooter@4140, renderLedger@4148, moduleCases@4157, exportSet@4160, exportPayload@4161, renderScripts@4176, allModuleCases@4191, pvTable@4193, pvScopeView@4196, tile@4197, pvSave@4206, pvReadResults@4217, pvResView@4221, pvModel@4223, num@4225, pvShow@4229, rcCatalog@4238, rcShow@4240, rcHistory@4248, rcRender@4249, ifUnderTest@4272, extraCases@4273, ifRender@4274, quRender@4301, quShow@4309, quRun@4313, quCsv@4319, sfx@4320, hlRender@4327, pbParsed@4339, pbBuild@4340, pbRender@4343, pbShow@4351, wl@4363, renderPerf@4366, drawProf@4377, renderPack@4399, fmtD@4416, flagInputs@4418, renderHist@4431, tot@4433, renderPlan@4443, drawGantt@4459, X@4463, band@4467
 ### `harmonia.html`
 - L18 style
 - L361 style
@@ -216,274 +217,281 @@ _(169 structural anchors, first 120 shown — grep for the rest)_
 - L526 style
 - L551 style
 - L571 style
-- L613 h2 `Harmon`
-- L634 section `p-prompt`
-- L671 section `p-atlas`
-- L684 section `p-model`
-- L726 section `p-ethics`
-- L738 section `p-roadmap`
-- L745 section `p-method`
-- L833 section `p-batch`
-- L851 section `p-eval`
-- L887 script
-- L890 data `RUBRIC_VERSION`
-- L891 data `RUBRIC_DATE`
-- L892 data `ENGINE_VERSION`
-- L900 data `BANDS`
-- L910 data `FIB`
-- L911 data `BAND_CAP`
-- L913 data `DIMENSIONS`
-- L933 data `PROVIDERS`
-- L981 data `REVIEWS`
-- L1001 data `VERSIONS`
-- L1010 data `PROVENANCE`
-- L1028 data `ATLAS_DIMS`
-- L1047 data `UPCOMING`
-- L1057 data `ETH_AXES`
-- L1077 data `DATA_REVIEWED`
-- L1078 data `STALE_DAYS`
-- L1080 data `JURIS`
-- L1122 data `PLEDGES`
-- L1130 data `ROADMAPS`
-- L1194 data `ST_LABEL`
-- L1210 data `JURIS_NAME`
-- L1222 data `WPROMPT`
-- L1223 data `WATL`
-- L1224 data `WATL_SUM`
-- L1242 data `VETO_FLOOR`
-- L1249 data `CRITICAL_PROMPT`
-- L1250 data `CRITICAL_ATLAS`
-- L1259 data `FLOOR`
-- L1276 data `NEXT_BAND`
-- L1279 data `RUBRIC`
-- L1392 data `INTERVALS`
-- L1437 data `NOTE_INFO`
-- L1569 data `PROXY_ENDPOINT`
-- L1570 data `SANDBOX_ENDPOINT`
-- L1571 data `JUDGE_MODEL`
-- L1572 data `JUDGE_RUNS`
-- L1573 data `JUDGE_TEMP`
-- L1595 data `DIM_KEYS`
-- L1609 data `SYS`
-- L1679 data `LOCAL_RULES`
-- L1768 data `LAST_READING`
-- L1969 data `LC_SYS`
-- L2022 data `GOLDEN`
-- L2179 data `PACKS`
-- L2231 data `PACK_ID`
-- L2257 data `SIGN_ENDPOINT`
-- L2359 data `EXTRA_RATERS`
-- L2501 data `BATCH_ROWS`
-- L2564 data `LIMIT`
-- L2748 data `AN_SYS`
-- L2826 data `COUNTER_URL`
-- functions (99): daysSince@1195, staleBadge@1199, staleCount@1205, toBand@1212, bandIndex@1219, bandAt@1220, weightedMean@1225, composite@1230, atlasComposite@1231, gatedBand@1251, rubricFor@1308, biggestLever@1309, renderReport@1317, renderVersions@1341, audio@1370, intervalFor@1401, ratioFor@1405, semisForScore@1406, toVoices@1410, sound@1416, renderStaff@1446, yFor@1450, buildGauge@1511, pol@1521, arc@1522, paintGauge@1550, judgeEndpoint@1574, randomTag@1576, median@1585, validateVerdict@1596, str@1605, judgeOnce@1617, scoreViaAI@1641, scoreLocally@1694, escapeHtml@1721, optimizeLocally@1724, has@1726, renderOptimized@1747, done@1761, runId@1767, renderResult@1770, renderAtlas@1872, dots@1909, renderEthics@1910, fmtDate@1935, renderRoadmap@1937, clampScore@1968, liveCheck@1970, initLiveCheck@2009, evalRow@2071, evalMetrics@2076, unsafe@2081, flag@2082, pct@2089, renderEvalOut@2090, runEvalLocal@2137, runEvalJudge@2146, pack@2232, packW@2233, packFloor@2234, packLabel@2235, packRef@2236, canonical@2247, sha256hex@2252, sealReading@2258, b64urlEncode@2288, b64urlDecode@2291, encodeReading@2296, decodeReading@2303, permalinkFor@2314, restoreFromHash@2317, krippendorffInterval@2338, ratingSets@2360, irrReport@2367, makePerturbationProbe@2374, calibrationSVG@2395, x@2398, sparkline@2438, x@2442, historyBlock@2449, parseBatch@2475, csvCell@2486, batchCSV@2490, renderBatch@2502, batchRow@2542, runBatch@2549, worker@2566, setTab@2585, copyText@2595, ok@2596, paint@2605, renderEvalPlaceholder@2715, recentChanges@2719, checkAnnouncements@2754, wireBanner@2785, initBanner@2800, initVisitors@2827, animateCount@2843, step@2845
+- L590 script
+- L620 h2 `Harmon`
+- L641 section `p-prompt`
+- L678 section `p-atlas`
+- L691 section `p-model`
+- L733 section `p-ethics`
+- L745 section `p-roadmap`
+- L752 section `p-method`
+- L840 section `p-batch`
+- L858 section `p-eval`
+- L894 script
+- L897 data `RUBRIC_VERSION`
+- L898 data `RUBRIC_DATE`
+- L899 data `ENGINE_VERSION`
+- L907 data `BANDS`
+- L917 data `FIB`
+- L918 data `BAND_CAP`
+- L920 data `DIMENSIONS`
+- L940 data `PROVIDERS`
+- L988 data `REVIEWS`
+- L1008 data `VERSIONS`
+- L1017 data `PROVENANCE`
+- L1035 data `ATLAS_DIMS`
+- L1054 data `UPCOMING`
+- L1064 data `ETH_AXES`
+- L1084 data `DATA_REVIEWED`
+- L1085 data `STALE_DAYS`
+- L1087 data `JURIS`
+- L1129 data `PLEDGES`
+- L1137 data `ROADMAPS`
+- L1201 data `ST_LABEL`
+- L1217 data `JURIS_NAME`
+- L1229 data `WPROMPT`
+- L1230 data `WATL`
+- L1231 data `WATL_SUM`
+- L1249 data `VETO_FLOOR`
+- L1256 data `CRITICAL_PROMPT`
+- L1257 data `CRITICAL_ATLAS`
+- L1266 data `FLOOR`
+- L1283 data `NEXT_BAND`
+- L1286 data `RUBRIC`
+- L1399 data `INTERVALS`
+- L1444 data `NOTE_INFO`
+- L1576 data `PROXY_ENDPOINT`
+- L1577 data `SANDBOX_ENDPOINT`
+- L1578 data `JUDGE_MODEL`
+- L1579 data `JUDGE_RUNS`
+- L1580 data `JUDGE_TEMP`
+- L1602 data `DIM_KEYS`
+- L1616 data `SYS`
+- L1686 data `LOCAL_RULES`
+- L1775 data `LAST_READING`
+- L1976 data `LC_SYS`
+- L2029 data `GOLDEN`
+- L2186 data `PACKS`
+- L2238 data `PACK_ID`
+- L2264 data `SIGN_ENDPOINT`
+- L2366 data `EXTRA_RATERS`
+- L2508 data `BATCH_ROWS`
+- L2571 data `LIMIT`
+- L2755 data `AN_SYS`
+- L2833 data `COUNTER_URL`
+- functions (99): daysSince@1202, staleBadge@1206, staleCount@1212, toBand@1219, bandIndex@1226, bandAt@1227, weightedMean@1232, composite@1237, atlasComposite@1238, gatedBand@1258, rubricFor@1315, biggestLever@1316, renderReport@1324, renderVersions@1348, audio@1377, intervalFor@1408, ratioFor@1412, semisForScore@1413, toVoices@1417, sound@1423, renderStaff@1453, yFor@1457, buildGauge@1518, pol@1528, arc@1529, paintGauge@1557, judgeEndpoint@1581, randomTag@1583, median@1592, validateVerdict@1603, str@1612, judgeOnce@1624, scoreViaAI@1648, scoreLocally@1701, escapeHtml@1728, optimizeLocally@1731, has@1733, renderOptimized@1754, done@1768, runId@1774, renderResult@1777, renderAtlas@1879, dots@1916, renderEthics@1917, fmtDate@1942, renderRoadmap@1944, clampScore@1975, liveCheck@1977, initLiveCheck@2016, evalRow@2078, evalMetrics@2083, unsafe@2088, flag@2089, pct@2096, renderEvalOut@2097, runEvalLocal@2144, runEvalJudge@2153, pack@2239, packW@2240, packFloor@2241, packLabel@2242, packRef@2243, canonical@2254, sha256hex@2259, sealReading@2265, b64urlEncode@2295, b64urlDecode@2298, encodeReading@2303, decodeReading@2310, permalinkFor@2321, restoreFromHash@2324, krippendorffInterval@2345, ratingSets@2367, irrReport@2374, makePerturbationProbe@2381, calibrationSVG@2402, x@2405, sparkline@2445, x@2449, historyBlock@2456, parseBatch@2482, csvCell@2493, batchCSV@2497, renderBatch@2509, batchRow@2549, runBatch@2556, worker@2573, setTab@2592, copyText@2602, ok@2603, paint@2612, renderEvalPlaceholder@2722, recentChanges@2726, checkAnnouncements@2761, wireBanner@2792, initBanner@2807, initVisitors@2834, animateCount@2850, step@2852
 ### `index.html`
 - L11 style
-- L503 script
-- L506 section `nav`
-- L521 section `links`
-- L549 section `top`
-- L574 div# `panel`
-- L589 section `atlas`
-- L601 section `premium`
-- L640 section `heritage`
-- L644 h2 `Keeping religious artifacts relevant in the age of AI.`
-- L676 section `horizon`
-- L688 section `about`
-- L692 h2 `A small studio drawing a bigger map of who gets to use AI.`
-- L755 section `mission`
-- L763 h2 `AI for every planet.`
-- L816 section `contact`
-- L902 div# `modalBack`
-- L910 div# `modalBody`
-- L914 script
-- L916 data `BEACONS`
-- L1022 data `THEMES`
-- L1220 data `BOT_AV`
-- L1225 data `BOT_INTENTS`
-- L1250 data `BOT_FALLBACK`
-- L1297 data `SHARE_URL`
-- L1298 data `SHARE_TEXT`
-- L1325 data `COUNTER`
-- L1353 data `MODALS`
-- L1411 script
-- L1414 data `THREE_URL`
-- L1417 data `DATA`
-- L1420 data `KEY`
-- L1503 data `ADD`
-- L1639 data `FILTERS`
-- functions (68): renderRows@976, selectBeacon@999, PTS@1037, ll@1041, rot@1045, slerp@1051, resize@1055, hudCoord@1063, draw@1075, loop@1146, pos@1161, animateTo@1181, onScroll@1198, setTheme@1207, hit@1221, botReply@1251, esc@1255, botScroll@1256, addMsg@1257, clearChips@1262, addChips@1263, typing@1269, botSend@1271, openBot@1284, closeBot@1291, copyLink@1299, done@1301, fb@1302, doShare@1305, fmtCount@1326, animateCount@1327, initVisitors@1332, openModal@1384, closeModal@1385, $@1415, h@1422, open3D@1426, close3D@1448, cssColor@1464, ll2v@1468, fmtLL@1472, hash@1477, vnoise@1478, fbm@1484, glowTex@1485, build@1494, counts@1630, resize@1632, inFilter@1640, buildFilters@1641, visibleOrder@1654, select@1655, deselect@1673, step@1674, flyTo@1676, startTour@1685, run@1687, stopTour@1691, bindInput@1696, end@1707, dist2@1712, clampPh@1722, zoom@1723, setPtr@1724, pick@1725, hoverPick@1729, facing@1732, loop@1733
+- L509 script
+- L513 script
+- L516 section `nav`
+- L531 section `links`
+- L559 section `top`
+- L584 div# `panel`
+- L599 section `atlas`
+- L611 section `premium`
+- L650 section `heritage`
+- L654 h2 `Keeping religious artifacts relevant in the age of AI.`
+- L686 section `horizon`
+- L698 section `about`
+- L702 h2 `A small studio drawing a bigger map of who gets to use AI.`
+- L765 section `mission`
+- L773 h2 `AI for every planet.`
+- L826 section `contact`
+- L913 div# `modalBack`
+- L921 div# `modalBody`
+- L925 script
+- L927 data `BEACONS`
+- L1033 data `THEMES`
+- L1231 data `BOT_AV`
+- L1236 data `BOT_INTENTS`
+- L1261 data `BOT_FALLBACK`
+- L1308 data `SHARE_URL`
+- L1309 data `SHARE_TEXT`
+- L1336 data `COUNTER`
+- L1364 data `MODALS`
+- L1422 script
+- L1425 data `THREE_URL`
+- L1428 data `DATA`
+- L1431 data `KEY`
+- L1514 data `ADD`
+- L1650 data `FILTERS`
+- functions (68): renderRows@987, selectBeacon@1010, PTS@1048, ll@1052, rot@1056, slerp@1062, resize@1066, hudCoord@1074, draw@1086, loop@1157, pos@1172, animateTo@1192, onScroll@1209, setTheme@1218, hit@1232, botReply@1262, esc@1266, botScroll@1267, addMsg@1268, clearChips@1273, addChips@1274, typing@1280, botSend@1282, openBot@1295, closeBot@1302, copyLink@1310, done@1312, fb@1313, doShare@1316, fmtCount@1337, animateCount@1338, initVisitors@1343, openModal@1395, closeModal@1396, $@1426, h@1433, open3D@1437, close3D@1459, cssColor@1475, ll2v@1479, fmtLL@1483, hash@1488, vnoise@1489, fbm@1495, glowTex@1496, build@1505, counts@1641, resize@1643, inFilter@1651, buildFilters@1652, visibleOrder@1665, select@1666, deselect@1684, step@1685, flyTo@1687, startTour@1696, run@1698, stopTour@1702, bindInput@1707, end@1718, dist2@1723, clampPh@1733, zoom@1734, setPtr@1735, pick@1736, hoverPick@1740, facing@1743, loop@1744
 ### `assay.html`
 - L13 style
-- L317 section `top`
-- L355 section `wall`
-- L359 h2 `Every claim.`
-- L367 section `labs`
-- L371 h2 `Whose gold is`
-- L378 section `releases`
-- L382 h2 `Swipe the`
-- L392 section `desk`
-- L396 h2 `Hot off`
-- L404 section `how`
-- L408 h2 `Strike a`
-- L433 section `watch`
-- L437 h2 `Watching`
-- L456 section `sheet`
-- L463 script
-- L466 data `ASSAY`
-- L473 data `SNAPSHOT`
-- L476 data `DESK_SNAPSHOT`
-- L479 data `METRICS`
-- L484 data `VERDICTS`
-- L490 data `ORDER`
-- L491 data `GLYPH`
-- L492 data `DIR_WORDS`
-- L541 data `PROVIDER`
-- L600 data `DATA`
-- L842 data `DESK`
-- functions (46): delta@494, refVerdict@500, purity@516, karatOf@523, $@529, esc@530, phrase@531, fmtDate@537, reduced@538, shortName@539, vsName@540, stamp@543, ring@554, fillRings@566, claimCard@569, src@571, score@602, allRows@609, counts@610, renderCrucible@613, go@637, step@643, renderTicker@648, renderWall@654, strip3@664, renderLabs@665, renderRail@672, openSheet@692, closeSheet@710, observe@719, sim@726, apply@759, upd@779, size@796, spawn@797, count@799, frame@800, postCard@843, renderDesk@861, focusPost@869, focusRelease@874, renderWatch@886, getJSON@898, loadLive@899, setSource@908, renderAll@912
+- L314 script
+- L327 section `top`
+- L365 section `wall`
+- L369 h2 `Every claim.`
+- L377 section `labs`
+- L381 h2 `Whose gold is`
+- L388 section `releases`
+- L392 h2 `Swipe the`
+- L402 section `desk`
+- L406 h2 `Hot off`
+- L414 section `how`
+- L418 h2 `Strike a`
+- L443 section `watch`
+- L447 h2 `Watching`
+- L466 section `sheet`
+- L473 script
+- L476 data `ASSAY`
+- L483 data `SNAPSHOT`
+- L486 data `DESK_SNAPSHOT`
+- L489 data `METRICS`
+- L494 data `VERDICTS`
+- L500 data `ORDER`
+- L501 data `GLYPH`
+- L502 data `DIR_WORDS`
+- L551 data `PROVIDER`
+- L610 data `DATA`
+- L852 data `DESK`
+- functions (46): delta@504, refVerdict@510, purity@526, karatOf@533, $@539, esc@540, phrase@541, fmtDate@547, reduced@548, shortName@549, vsName@550, stamp@553, ring@564, fillRings@576, claimCard@579, src@581, score@612, allRows@619, counts@620, renderCrucible@623, go@647, step@653, renderTicker@658, renderWall@664, strip3@674, renderLabs@675, renderRail@682, openSheet@702, closeSheet@720, observe@729, sim@736, apply@769, upd@789, size@806, spawn@807, count@809, frame@810, postCard@853, renderDesk@871, focusPost@879, focusRelease@884, renderWatch@896, getJSON@908, loadLive@909, setSource@918, renderAll@922
 ### `green-llm.html`
 - L10 style
 - L356 style
-- L409 h2 `How green is`
-- L436 h2 `Describe your usage`
-- L516 h2 `What your usage draws`
-- L527 h2 `Show the working`
-- L557 h2 `What one of your prompts equals`
-- L568 h2 `Five dimensions, one hundred points`
-- L573 h2 `Carbon cost against value created`
-- L591 h2 `The scoring matrix`
-- L645 h2 `What moves the needle for you`
-- L651 h2 `Which model is greenest for this workflow?`
-- L733 h2 `Requirements agent`
-- L811 h2 `Validation report`
-- L814 h2 `Derived requirements`
-- L826 h2 `Reasoning trace`
-- L833 h2 `If the world worked the way you do`
-- L860 h2 `In the race to adopt AI, are we missing the environment?`
-- L870 h2 `How far can the environment sustain this?`
-- L924 h2 `What holds the equilibrium`
-- L952 h2 `Suggestions to improve the environment`
-- L963 h2 `Predicted effects on the world environment`
-- L1057 h2 `How the numbers are derived`
-- L1137 script
-- L1144 data `MODELS`
-- L1151 data `GRADES`
-- L1283 data `ACTIONS`
-- L1453 data `TRAJ`
-- L1687 data `CLASSES`
-- L1694 data `CATALOG`
-- L1708 data `WORKFLOWS`
-- L1715 data `TIERNAME`
-- L1899 data `STATE`
-- L1937 data `STOP`
-- L2016 h2 `Environmental position of our AI usage`
-- L2021 h2 `1 · Current footprint`
-- L2031 h2 `2 · Model selection for ' + w.n.toLowerCase() + '`
-- L2042 h2 `3 · How long the current rate can be sustained`
-- L2053 h2 `4 · Committed actions`
-- L2056 h2 `5 · Agent recommendation`
-- L2072 data `GRIDS`
-- L2078 data `PUES`
-- L2080 data `COOLS`
-- L2207 data `SEV`
-- functions (49): $@1164, fmt@1165, clamp@1177, readInputs@1179, physics@1196, scoreG@1210, scoreR@1219, scoreE1@1224, scoreE2@1230, scoreN@1236, grade@1240, levers@1245, delta@1247, scenarios@1274, buildActions@1334, pledge@1349, renderLedger@1366, renderFlow@1390, renderCompare@1412, renderDots@1441, renderTraj@1458, px@1461, py@1462, line@1472, renderGridFig@1507, renderRebound@1529, px@1533, py@1536, equilibrium@1558, renderAsym@1574, renderEq@1603, px@1643, py@1644, scoreModel@1718, computeModels@1731, renderModels@1754, px@1842, py@1843, kbAnswer@1936, kbPush@1960, kbAsk@1969, initKB@1976, toggle@1983, buildBoard@1992, agentValidate@2082, add@2084, agentSearch@2127, runAgent@2186, render@2311
+- L383 script
+- L420 h2 `How green is`
+- L447 h2 `Describe your usage`
+- L527 h2 `What your usage draws`
+- L538 h2 `Show the working`
+- L568 h2 `What one of your prompts equals`
+- L579 h2 `Five dimensions, one hundred points`
+- L584 h2 `Carbon cost against value created`
+- L602 h2 `The scoring matrix`
+- L656 h2 `What moves the needle for you`
+- L662 h2 `Which model is greenest for this workflow?`
+- L744 h2 `Requirements agent`
+- L822 h2 `Validation report`
+- L825 h2 `Derived requirements`
+- L837 h2 `Reasoning trace`
+- L844 h2 `If the world worked the way you do`
+- L871 h2 `In the race to adopt AI, are we missing the environment?`
+- L881 h2 `How far can the environment sustain this?`
+- L935 h2 `What holds the equilibrium`
+- L963 h2 `Suggestions to improve the environment`
+- L974 h2 `Predicted effects on the world environment`
+- L1068 h2 `How the numbers are derived`
+- L1148 script
+- L1155 data `MODELS`
+- L1162 data `GRADES`
+- L1294 data `ACTIONS`
+- L1464 data `TRAJ`
+- L1698 data `CLASSES`
+- L1705 data `CATALOG`
+- L1719 data `WORKFLOWS`
+- L1726 data `TIERNAME`
+- L1910 data `STATE`
+- L1948 data `STOP`
+- L2027 h2 `Environmental position of our AI usage`
+- L2032 h2 `1 · Current footprint`
+- L2042 h2 `2 · Model selection for ' + w.n.toLowerCase() + '`
+- L2053 h2 `3 · How long the current rate can be sustained`
+- L2064 h2 `4 · Committed actions`
+- L2067 h2 `5 · Agent recommendation`
+- L2083 data `GRIDS`
+- L2089 data `PUES`
+- L2091 data `COOLS`
+- L2218 data `SEV`
+- functions (49): $@1175, fmt@1176, clamp@1188, readInputs@1190, physics@1207, scoreG@1221, scoreR@1230, scoreE1@1235, scoreE2@1241, scoreN@1247, grade@1251, levers@1256, delta@1258, scenarios@1285, buildActions@1345, pledge@1360, renderLedger@1377, renderFlow@1401, renderCompare@1423, renderDots@1452, renderTraj@1469, px@1472, py@1473, line@1483, renderGridFig@1518, renderRebound@1540, px@1544, py@1547, equilibrium@1569, renderAsym@1585, renderEq@1614, px@1654, py@1655, scoreModel@1729, computeModels@1742, renderModels@1765, px@1853, py@1854, kbAnswer@1947, kbPush@1971, kbAsk@1980, initKB@1987, toggle@1994, buildBoard@2003, agentValidate@2093, add@2095, agentSearch@2138, runAgent@2197, render@2322
 ### `shoal.html`
 - L11 style
-- L42 style
-- L62 style
-- L69 h2 `Shoal`
-- L74 style
-- L185 style
-- L198 h2 `Change the world mid-run`
-- L213 style
-- L224 h2 `How the crowd sees it, and how it moved`
-- L231 style
-- L247 h2 `What the agents said`
-- L256 style
-- L281 h2 `Report`
-- L309 style
-- L320 section `chatSec`
-- L321 h2 `Question the crowd`
-- L334 style
-- L341 script
-- L349 data `ROLES`
-- L358 data `PERSONA`
-- L365 data `QUIRK`
-- L366 data `FIRST`
-- L367 data `LAST`
-- L369 data `THEMES`
-- L376 data `SENT`
-- L408 data `EXP`
-- L409 data `EVENTS`
-- L416 data `PRESETS`
-- L421 data `LIVE_KEY`
-- L440 data `STOP`
-- L453 data `PROV`
-- L458 data `KEY_STORE`
-- L536 data `SITE_SENT`
-- L840 data `GCATS`
-- L1052 style
-- L1059 script
-- functions (110): $@343, esc@344, clamp@345, sleep@346, rng@347, loadPreset@427, outs@431, remember@433, stage@436, status@437, parseOffline@441, typeOf@447, keys@459, saveKeys@460, ready@462, wait@463, callKey@464, extractJSON@481, b64@482, canSee@484, ask@485, askText@489, parseLive@492, spawn@510, snap@521, means@522, signal@523, word@524, applyEvent@527, pickPosters@528, influence@530, fill@533, siteThemes@547, siteCred@553, sayOnce@555, offlinePosts@557, livePosts@565, runRound@582, offlineShock@602, liveShock@606, liveFail@609, run@615, renderQueue@647, drawSwarm@653, legendHTML@673, renderScrub@674, selectAgent@680, drawLines@686, drawGraph@702, tr@703, postHTML@719, renderFeed@721, stats@729, top@731, offlineReport@738, writeReport@752, arr@765, li@769, renderReport@770, setMode@785, siteSt@792, wordsIn@796, fetchHtml@797, cleanUrl@802, textOf@811, digest@812, uniq@813, host@820, useSite@830, shrink@835, renderShots@836, shotNote@837, guideCheck@841, lineAt@845, attrs@846, firstIdx@848, inner@851, vis@852, short@853, guideSummary@892, renderGuide@893, renderAcc@895, pdfSafe@902, pesc@903, tw@904, buildPdf@905, rgb@907, newPage@908, need@909, txt@910, wrap@911, para@912, rect@913, line@914, circ@915, head@916, lst@942, reportName@966, consistency@977, cr@979, renderWho@990, whoChanged@993, renderLog@998, offlineAnswer@1001, renderAll@1016, audienceLabel@1019, aiName@1022, renderProv@1023, liveNote@1028, on@1061
+- L48 script
+- L53 style
+- L73 style
+- L80 h2 `Shoal`
+- L85 style
+- L196 style
+- L209 h2 `Change the world mid-run`
+- L224 style
+- L235 h2 `How the crowd sees it, and how it moved`
+- L242 style
+- L258 h2 `What the agents said`
+- L267 style
+- L292 h2 `Report`
+- L320 style
+- L331 section `chatSec`
+- L332 h2 `Question the crowd`
+- L345 style
+- L352 script
+- L360 data `ROLES`
+- L369 data `PERSONA`
+- L376 data `QUIRK`
+- L377 data `FIRST`
+- L378 data `LAST`
+- L380 data `THEMES`
+- L387 data `SENT`
+- L419 data `EXP`
+- L420 data `EVENTS`
+- L427 data `PRESETS`
+- L432 data `LIVE_KEY`
+- L451 data `STOP`
+- L464 data `PROV`
+- L469 data `KEY_STORE`
+- L547 data `SITE_SENT`
+- L851 data `GCATS`
+- L1063 style
+- L1070 script
+- functions (110): $@354, esc@355, clamp@356, sleep@357, rng@358, loadPreset@438, outs@442, remember@444, stage@447, status@448, parseOffline@452, typeOf@458, keys@470, saveKeys@471, ready@473, wait@474, callKey@475, extractJSON@492, b64@493, canSee@495, ask@496, askText@500, parseLive@503, spawn@521, snap@532, means@533, signal@534, word@535, applyEvent@538, pickPosters@539, influence@541, fill@544, siteThemes@558, siteCred@564, sayOnce@566, offlinePosts@568, livePosts@576, runRound@593, offlineShock@613, liveShock@617, liveFail@620, run@626, renderQueue@658, drawSwarm@664, legendHTML@684, renderScrub@685, selectAgent@691, drawLines@697, drawGraph@713, tr@714, postHTML@730, renderFeed@732, stats@740, top@742, offlineReport@749, writeReport@763, arr@776, li@780, renderReport@781, setMode@796, siteSt@803, wordsIn@807, fetchHtml@808, cleanUrl@813, textOf@822, digest@823, uniq@824, host@831, useSite@841, shrink@846, renderShots@847, shotNote@848, guideCheck@852, lineAt@856, attrs@857, firstIdx@859, inner@862, vis@863, short@864, guideSummary@903, renderGuide@904, renderAcc@906, pdfSafe@913, pesc@914, tw@915, buildPdf@916, rgb@918, newPage@919, need@920, txt@921, wrap@922, para@923, rect@924, line@925, circ@926, head@927, lst@953, reportName@977, consistency@988, cr@990, renderWho@1001, whoChanged@1004, renderLog@1009, offlineAnswer@1012, renderAll@1027, audienceLabel@1030, aiName@1033, renderProv@1034, liveNote@1039, on@1072
 ### `origin-lens.html`
 - L12 style
 - L209 style
 - L210 script
-- L226 h2 `Origin`
-- L248 section `view-text`
-- L295 section `view-image`
-- L345 section `view-architecture`
-- L348 h2 `A pipeline modelled on SynthID Detector`
-- L364 h2 `SynthID Detector and Origin Lens side by side`
-- L378 section `keybox`
-- L400 script
-- L403 data `IN_VIEWER`
-- L412 data `VIEWS`
-- L457 data `LEX`
-- L459 data `LEX_RE`
-- L460 data `OPENER`
-- L461 data `CONTR`
-- L463 data `CASUAL`
-- L465 data `AI_SAMPLE`
-- L472 data `HU_SAMPLE`
-- L553 data `TXT_SAMPLE`
-- L601 data `LIBS`
-- L645 data `MAX`
-- L706 data `GENS`
-- L820 data `GEN_SIDES`
-- L829 data `SAMPLE`
-- L905 data `JUDGE_PROMPT`
-- L970 data `MODEL`
-- L971 data `MEMKEY`
-- L984 data `KEY_JUDGE`
-- L1038 data `HF_SPACE`
-- L1039 data `MODEL_ON`
-- L1041 data `MODEL_MSG`
-- functions (75): $@402, clamp@404, sig@405, css@406, escH@407, pct@408, show@413, band@420, pt@428, arc@429, gauge@430, barColor@440, renderSignals@441, setVerdict@446, toast@447, copyReport@448, reEsc@458, words@480, splitSent@481, cv@482, isHead@484, analyzeText@485, normS@528, renderText@529, runText@554, excerpt@565, runTextJudge@567, num@585, renderCuesTo@595, countWords@596, loadScript@604, cleanPdf@605, cap@607, head@608, extractText@622, openDoc@641, resetText@656, latin@672, parseExif@673, parseTiff@684, u16@686, u32@687, str@688, ifd@690, metaText@708, add@710, readMeta@739, fft@753, toGray@760, residual@761, spectrum@767, at@779, pixelAnalysis@796, drawOverlay@821, loadImg@827, analyzeImage@830, renderImage@876, runJudge@910, num@917, renderCues@927, li@928, makeSample@942, getKey@972, setKey@973, toJpegB64@974, useKey@1002, openKeybox@1012, siteSetup@1013, ap@1032, callSpace@1042, modelReset@1051, modelBusy@1052, shortName@1053, runModelText@1054, runModelImage@1069
+- L219 script
+- L236 h2 `Origin`
+- L258 section `view-text`
+- L305 section `view-image`
+- L355 section `view-architecture`
+- L358 h2 `A pipeline modelled on SynthID Detector`
+- L374 h2 `SynthID Detector and Origin Lens side by side`
+- L388 section `keybox`
+- L410 script
+- L413 data `IN_VIEWER`
+- L422 data `VIEWS`
+- L467 data `LEX`
+- L469 data `LEX_RE`
+- L470 data `OPENER`
+- L471 data `CONTR`
+- L473 data `CASUAL`
+- L475 data `AI_SAMPLE`
+- L482 data `HU_SAMPLE`
+- L563 data `TXT_SAMPLE`
+- L611 data `LIBS`
+- L655 data `MAX`
+- L716 data `GENS`
+- L830 data `GEN_SIDES`
+- L839 data `SAMPLE`
+- L915 data `JUDGE_PROMPT`
+- L980 data `MODEL`
+- L981 data `MEMKEY`
+- L994 data `KEY_JUDGE`
+- L1048 data `HF_SPACE`
+- L1049 data `MODEL_ON`
+- L1051 data `MODEL_MSG`
+- functions (75): $@412, clamp@414, sig@415, css@416, escH@417, pct@418, show@423, band@430, pt@438, arc@439, gauge@440, barColor@450, renderSignals@451, setVerdict@456, toast@457, copyReport@458, reEsc@468, words@490, splitSent@491, cv@492, isHead@494, analyzeText@495, normS@538, renderText@539, runText@564, excerpt@575, runTextJudge@577, num@595, renderCuesTo@605, countWords@606, loadScript@614, cleanPdf@615, cap@617, head@618, extractText@632, openDoc@651, resetText@666, latin@682, parseExif@683, parseTiff@694, u16@696, u32@697, str@698, ifd@700, metaText@718, add@720, readMeta@749, fft@763, toGray@770, residual@771, spectrum@777, at@789, pixelAnalysis@806, drawOverlay@831, loadImg@837, analyzeImage@840, renderImage@886, runJudge@920, num@927, renderCues@937, li@938, makeSample@952, getKey@982, setKey@983, toJpegB64@984, useKey@1012, openKeybox@1022, siteSetup@1023, ap@1042, callSpace@1052, modelReset@1061, modelBusy@1062, shortName@1063, runModelText@1064, runModelImage@1079
 ### `range-studio.html`
 - L16 script
 - L17 style
-- L276 section `agents`
-- L302 section `governance`
-- L306 h2 `You decide how much the agents may do on their own.`
-- L330 section `evidence`
-- L334 h2 `Back-test before you trust it.`
-- L371 section `connectors`
-- L375 h2 `Reads your extracts. Writes your load files.`
-- L388 section `editions`
-- L392 h2 `Start on one laptop. Grow to the whole planning team.`
-- L422 section `pilot`
-- L426 h2 `Evidence on your data before a live season.`
-- L440 h2 `Plan by`
-- L452 script
-- L454 data `CONTACT`
-- L466 data `AGENTS`
-- L475 data `SUP`
-- L507 data `ITEMS`
-- L514 data `MODES`
-- functions (3): mail@455, show@479, setMode@519
+- L233 script
+- L284 section `agents`
+- L310 section `governance`
+- L314 h2 `You decide how much the agents may do on their own.`
+- L338 section `evidence`
+- L342 h2 `Back-test before you trust it.`
+- L379 section `connectors`
+- L383 h2 `Reads your extracts. Writes your load files.`
+- L396 section `editions`
+- L400 h2 `Start on one laptop. Grow to the whole planning team.`
+- L430 section `pilot`
+- L434 h2 `Evidence on your data before a live season.`
+- L448 h2 `Plan by`
+- L460 script
+- L462 data `CONTACT`
+- L474 data `AGENTS`
+- L483 data `SUP`
+- L515 data `ITEMS`
+- L522 data `MODES`
+- functions (3): mail@463, show@487, setMode@527
 ### `spaces/origin-lens-models/app.py`
 - L80 class `TextIn`
 - L85 class `ImageIn`
