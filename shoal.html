@@ -184,7 +184,7 @@ body{display:flex;flex-direction:column}.top{order:-2}.rep{order:-1}.two{grid-te
     <div class="btns"><button class="go" id="run" type="submit">Run simulation</button><button type="button" id="stop" disabled>Stop</button></div>
   </form>
   <div class="panel stage">
-    <div class="pipe" id="pipe"><span data-s="graph">Build graph</span><span data-s="spawn">Spawn agents</span><span data-s="rounds">Run rounds</span><span data-s="report">Write report</span></div>
+    <div class="pipe" id="pipe"><span data-s="graph">Build graph</span><span data-s="research">Research and plan</span><span data-s="spawn">Spawn agents</span><span data-s="rounds">Run rounds</span><span data-s="report">Write report</span></div>
     <div id="status" role="status" aria-live="polite"></div>
     <div class="fig" id="swfig"><svg id="swarm" role="img" aria-label="Agents by role, placed from opposed to backing"><g id="swbg"></g><g id="swmean"></g><g id="swdots"></g></svg></div>
     <div class="scrub"><button type="button" id="play" aria-label="Replay rounds">Replay</button><input type="range" id="rd" name="round" min="0" max="5" value="5" aria-label="Round shown"><output id="rdO"></output></div>
@@ -286,7 +286,13 @@ body{display:flex;flex-direction:column}.top{order:-2}.rep{order:-1}.two{grid-te
 .strip i{position:absolute;top:9px;width:16px;height:16px;border-radius:50%;background:var(--ink);opacity:.45;transform:translateX(-50%)}
 .strip i.me{background:var(--mag);opacity:1}
 .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
-@media(max-width:860px){.rtop,.lists{grid-template-columns:minmax(0,1fr)}}
+.lists.l21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.dd{margin-top:20px}.dd h4{margin:14px 0 4px;font-size:15px}.ddg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}
+.ddl{padding-left:1.1em;margin:.3em 0;font-size:15px}.ddl li{margin:.3em 0}
+.evd{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;border:1px solid var(--mute);color:var(--mute);white-space:nowrap}.evd.ok{border-color:#1f8a70;color:#1f8a70}.evd.no{border-color:#c0392b;color:#c0392b}
+.ddt{overflow-x:auto;-webkit-overflow-scrolling:touch}.ddt table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}.ddt th,.ddt td{text-align:left;vertical-align:top;padding:7px 6px;border-bottom:1px solid var(--rule)}
+.tb{display:block;height:8px;width:90px;background:#c0392b33;border-radius:4px;overflow:hidden;margin:4px 0}.tb i{display:block;height:100%;background:#1f8a70}
+@media(max-width:860px){.rtop,.lists,.lists.l21,.ddg{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band rep"><div class="wrap">
   <div class="rowv" style="flex-wrap:wrap;gap:10px"><h2>Report</h2><div class="rbtns"><button class="go" type="button" id="dlPdf">Download PDF</button><button type="button" id="printBtn">Print</button><button type="button" id="copy">Copy report</button></div></div>
@@ -305,11 +311,12 @@ body{display:flex;flex-direction:column}.top{order:-2}.rep{order:-1}.two{grid-te
     <div class="panel"><h3>Objections to answer</h3><ul id="lObj"></ul></div>
     <div class="panel"><h3>Second-order effects</h3><ul id="lSec"></ul></div>
   </div>
-  <div class="lists" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+  <div class="lists l21">
     <div class="panel"><h3>Experiments to run next</h3><ul id="lExp"></ul></div>
     <div class="panel"><h3>Riskiest assumptions</h3><ul id="lAss"></ul></div>
   </div>
   <div class="panel guide" id="guideP" hidden></div>
+  <div class="panel dd" id="ddP" hidden></div>
   <div class="panel cons">
     <div class="rowv" style="flex-wrap:wrap;gap:10px"><h3>Is the signal stable?</h3><button type="button" id="recheck">Rerun 8 times</button></div>
     <div class="strip" id="strip"></div><div class="scale"><span>0 pushes back</span><span>50</span><span>100 leans in</span></div>
@@ -663,6 +670,83 @@ Return exactly: {"name":"short product name","summary":"one sentence","keywords"
   relations:(Array.isArray(v.relations)?v.relations:[]).slice(0,10).map(r=>({from:String(r.from||''),to:String(r.to||''),label:String(r.label||'')})),
   segments:v.segments&&typeof v.segments==='object'?v.segments:{},pageNotes:(Array.isArray(v.page_notes)?v.page_notes:[]).map(String).slice(0,6),assumptions:(Array.isArray(v.assumptions)?v.assumptions:off.assumptions).map(String).slice(0,5)}}
 
+/* ---------- Research step: read the site, build a product dossier, design a test plan ----------
+   Shaped by two agent skills: competitor-analysis (phuryn/pm-skills: market scope, 5 direct peers, strengths,
+   weaknesses, where to stand apart) and usability-test-plan (owl-listener/designer-skills: research questions,
+   participant screening, task scenarios with success criteria). Each agent then works one task from the plan. */
+const DD_LINK=/product|shop|collection|ingredient|formula|science|about|our-story|story|pricing|plans|features|how-it-works|faq|reviews/i;
+const DD_CLAIM=/\b(natural|organic|clean|clinically|dermatolog\w*|proven|tested|vegan|cruelty[- ]free|sustainab\w*|handmade|certified|award\w*|patented|guarantee\w*|free from|no added|non[- ]toxic|\d{1,3}\s?%|#1|trusted by|accurate|ai[- ]powered|personali[sz]ed|lab[- ]tested|pure|chemical[- ]free|ayurved\w*)\b/i;
+function ddLinks(html,base){try{const d=new DOMParser().parseFromString(html,'text/html'),b=new URL(base),seen=new Set([b.href.split('#')[0]]),out=[];
+ d.querySelectorAll('a[href]').forEach(a=>{let u;try{u=new URL(a.getAttribute('href'),b)}catch(e){return}
+  if(u.hostname!==b.hostname||!/^https?:$/.test(u.protocol)||/\.(pdf|jpe?g|png|webp|gif|zip|mp4)$/i.test(u.pathname))return;u.hash='';
+  const lab=textOf(a).slice(0,40);if(!DD_LINK.test(lab+' '+u.pathname)||seen.has(u.href))return;seen.add(u.href);out.push({url:u.href,lab})});
+ const kind=l=>{const t=l.url+' '+l.lab;return/ingredient|formula|science/i.test(t)?0:/product|shop|collection/i.test(t)?1:/about|story/i.test(t)?2:3};
+ const pick=[];[0,1,2,3].forEach(k=>{const l=out.find(x=>kind(x)===k);if(l&&pick.length<3)pick.push(l)});
+ out.forEach(l=>{if(pick.length<3&&!pick.includes(l))pick.push(l)});return pick}catch(e){return[]}}
+function pageFacts(html,url){const d=new DOMParser().parseFromString(html,'text/html');d.querySelectorAll('script,style,noscript,template,svg,nav,footer').forEach(n=>n.remove());
+ const raw=(d.body?d.body.innerHTML:'').replace(/<\/(h[1-6]|p|li|div|section|td|dd|dt|blockquote)>|<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&[a-z#0-9]+;/gi,' ');
+ const body=raw.replace(/\s+/g,' ').trim(),sents=raw.split(/(?<=[.!?])\s+|\n+/).map(x=>x.replace(/\s+/g,' ')).map(s=>s.trim()).filter(s=>s.length>25&&s.length<220);
+ const ingr=((body.match(/\b(?:ingredients?|key actives?|made with|materials?|composition)\b\s*[:\-–]?\s*([^.]{15,260})/i)||[])[1]||'').trim();
+ return{url,heads:[...new Set([...d.querySelectorAll('h1,h2,h3')].map(textOf).filter(t=>t&&t.length<80))].slice(0,10),
+  claims:[...new Set(sents.filter(s=>DD_CLAIM.test(s)))].slice(0,6),ingr,prices:[...new Set(body.match(/(?:₹|\$|£|€|R|AED|USD|INR|ZAR)\s?\d[\d,.]*/g)||[])].slice(0,6),
+  text:body.slice(0,1400),words:body.split(' ').filter(Boolean).length}}
+async function ddGather(){if(mode!=='site'||!site.html)return[];const pages=[pageFacts(site.html,site.url||'')];
+ if(!/^https?:/.test(site.url||''))return pages;const links=ddLinks(site.html,site.url);if(!links.length)return pages;
+ status(`Reading ${links.length} more page${links.length>1?'s':''} of the site: ${links.map(l=>l.lab||new URL(l.url).pathname).join(', ')}…`);
+ const got=await Promise.all(links.map(async l=>{try{return pageFacts(await fetchHtml(l.url),l.url)}catch(e){return null}}));
+ got.forEach(g=>{if(g&&g.words>40)pages.push(g)});return pages}
+async function ddLive(pages){const I=state.idea;
+ const pg=pages.map((p,i)=>`PAGE ${i+1} ${p.url}\nHeadlines: ${p.heads.join(' / ')}\nPrices: ${p.prices.join(', ')||'none'}\nClaims: ${p.claims.join(' | ')||'none'}\n${p.ingr?'Ingredients or materials: '+p.ingr+'\n':''}Text: ${p.text.slice(0,i?700:1100)}`).join('\n\n');
+ const v=await ask(`You are Shoal's ResearchAgent. Before any audience reacts, do due diligence on this ${mode==='site'?'website':'startup idea'} the way a product analyst and a UX researcher would.
+${mode==='site'?'Pages read from the site:\n'+pg:'Brief:\n"""'+$('#seed').value.trim().slice(0,2500)+'"""'}
+Market: ${I.market||'unspecified'}. Product: ${I.name}: ${I.summary}
+Step 1, intent: what is offered, to whom, the job it does for them, and how it makes money.
+Step 2, competitor analysis: the category, up to 5 direct peers a buyer would compare it with (well-known names only, from your own knowledge, so treat them as unverified), each with positioning, typical price level, one strength and one weakness compared with this product; then where this product could stand apart.
+Step 3, product due diligence: the brand's key qualities and claims, each marked "shown" if the pages give evidence for it or "not shown"; the concrete product facts as stated (ingredients, materials, specs, features, guarantees); what a careful buyer would still need to check.
+Step 4, usability test plan: 3-5 research questions specific to THIS product, and 6-9 test tasks. Each task belongs to one audience group (cust early adopters, main mainstream buyers, inv investors, part partners or channels, media analysts and press, reg regulators, comp competitors), is a realistic scenario for this product written as an instruction (for example compare the ingredient list with a named peer, check a named claim, find the price of a named product, judge the sign-up flow), and has a success criterion. Cover at least four groups. Also a one-line screening profile per group that fits this product.
+Do not invent facts about the product: if the pages or brief do not say it, call it unknown. Return JSON only:
+{"intent":{"offer":"","audience":"","job":"","model":""},"category":"","peers":[{"name":"","positioning":"","price":"","strength":"","weakness":""}],"stand_apart":[""],"qualities":[{"claim":"","evidence":"shown|not shown","where":"page number or empty"}],"facts":[""],"to_check":[""],"questions":[""],"tasks":[{"group":"cust","scenario":"","success":""}],"profiles":{"cust":"","main":"","inv":"","part":"","media":"","reg":"","comp":""}}`,'default',mode==='site'?site.shots:null);
+ const arr=(x,n)=>(Array.isArray(x)?x:[]).slice(0,n),S=x=>String(x??'').trim().slice(0,240);
+ const tasks=arr(v.tasks,10).map(t=>({group:RI[t&&t.group]!=null?t.group:'main',scenario:S(t&&t.scenario),success:S(t&&t.success)})).filter(t=>t.scenario).map((t,i)=>({id:'T'+(i+1),...t}));
+ if(tasks.length<3)throw{code:'invalid_json'};
+ const prof={};const P=v.profiles&&typeof v.profiles==='object'?v.profiles:{};ROLES.forEach(r=>{if(P[r.id])prof[r.id]=S(P[r.id]).slice(0,140)});
+ return{src:'live',pages:pages.map(p=>p.url).filter(Boolean),intent:{offer:S(v.intent?.offer),audience:S(v.intent?.audience),job:S(v.intent?.job),model:S(v.intent?.model)},category:S(v.category).slice(0,80),
+  peers:arr(v.peers,5).map(p=>({name:S(p&&p.name).slice(0,60),positioning:S(p&&p.positioning),price:S(p&&p.price).slice(0,60),strength:S(p&&p.strength),weakness:S(p&&p.weakness)})).filter(p=>p.name),
+  stand:arr(v.stand_apart,4).map(S).filter(Boolean),qualities:arr(v.qualities,6).map(q=>({claim:S(q&&q.claim),shown:/^shown/i.test(String(q&&q.evidence||'').trim()),where:S(q&&q.where).slice(0,30)})).filter(q=>q.claim),
+  facts:arr(v.facts,8).map(S).filter(Boolean),check:arr(v.to_check,5).map(S).filter(Boolean),questions:arr(v.questions,5).map(S).filter(Boolean),tasks,profiles:prof}}
+function ddOffline(pages){const I=state.idea,claims=[...new Set(pages.flatMap(p=>p.claims))].slice(0,4),prices=[...new Set(pages.flatMap(p=>p.prices))].slice(0,4);
+ const ingr=(pages.find(p=>p.ingr)||{}).ingr||'',tasks=[];
+ const add=(group,theme,scenario,success,ok,miss)=>tasks.push({id:'T'+(tasks.length+1),group,theme,scenario,success,ok,miss});
+ const cut=(s,n)=>s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'…':s;
+ if(mode==='site'){
+  add('cust','clear offer',`Say what ${I.name} offers, and to whom, after the first screen`,'The offer fits in one sentence',`the first screen told me what ${I.name} offers and who it's for`,`after the first screen I still couldn't say what ${I.name} gives me`);
+  if(prices.length)add('main','price clarity',`Work out what you'd pay (${prices[0]}) and what that includes`,'Total cost and contents are clear before checkout',`${prices[0]} is shown and I could see what it includes`,`I found ${prices[0]} but not what it includes or the final total`);
+  else add('main','price hidden','Find the price before committing','A price, or "free", is stated before sign-up','the cost was clear before I committed','I couldn\'t find a price anywhere before signing up');
+  claims.slice(0,2).forEach((c,i)=>add(i?'media':'cust','claim proof',`Check the claim “${cut(c,90)}”`,'The site shows evidence for it',`the site backs “${cut(c,60)}” with something I can check`,`nothing on the site backs “${cut(c,60)}”`));
+  if(ingr)add('main','ingredients',`Read the ingredients or materials (${cut(ingr,80)})`,'It is clear what is in it and why it matters',`the list (${cut(ingr,50)}) is clear and explains why each matters`,`the list (${cut(ingr,50)}) names things but never says why they matter to me`);
+  add('inv','reason to switch','Judge why buyers would switch to this from what they use today','A clear reason to switch is stated','there is a clear reason to switch from what people use today','I couldn\'t find a reason to switch from what people already use');
+  add('reg','data and safety','Check what data or safety promises the site makes','Privacy or safety terms are stated plainly','privacy and safety terms are stated plainly','the site asks for trust but states no privacy or safety terms');
+  add('part','partner terms','See whether this could be sold through a partner or reseller','Partner, wholesale or bulk terms are offered or easy to ask about','partners or bulk buyers have a clear way in','there is no route for partners, resellers or bulk buyers');
+ }else(I.assumptions||[]).forEach((a,i)=>add(['cust','main','inv','part'][i%4],'assumption',`Test the assumption: ${a}`,'Real evidence supports it',`I'd believe it: ${a.toLowerCase()}`,`I doubt it: ${a.toLowerCase()}`));
+ return{src:'offline',pages:pages.map(p=>p.url).filter(Boolean),intent:{offer:mode==='site'&&pages[0]&&pages[0].heads.length?I.name+': '+pages[0].heads.slice(0,2).join(' · '):I.summary,audience:I.market||'',job:'',model:''},category:'',peers:[],stand:[],
+  qualities:claims.map(c=>({claim:c,shown:null,where:''})),facts:ingr?['Ingredients or materials: '+ingr]:[],check:[],questions:[],tasks,profiles:{}}}
+async function research(){const pages=await ddGather();let dd=null;
+ if(state.live){status(aiName()+' is doing due diligence: intent, peers, claims and a test plan for this '+(mode==='site'?'site':'idea')+'…');try{dd=await ddLive(pages)}catch(e){liveFail(e)}}
+ state.dd=dd||ddOffline(pages);
+ Object.entries(state.dd.profiles||{}).forEach(([k,p])=>{state.idea.segments[k]=Object.assign({},state.idea.segments[k]||{},{persona:p})})}
+function assignTasks(){const T=(state.dd&&state.dd.tasks)||[];if(!T.length)return;const cnt={};
+ state.agents.forEach(a=>{const own=T.filter(t=>t.group===a.role),pool=own.length?own:T;const k=cnt[a.role]=(cnt[a.role]||0)+1;a.task=pool[(k-1+a.i)%pool.length].id})}
+const taskOf=a=>a&&a.task&&state.dd?state.dd.tasks.find(t=>t.id===a.task):null;
+/* echo filter: a post that mostly repeats an earlier post (same words, brand and prices aside) is dropped */
+const ECHO_STOP=new Set('this that with from have would they their there about into your what when just more than some only been were will very much also really page site'.split(' '));
+function echoKey(t){const I=state.idea||{},skip=new Set(String((I.name||'')+' '+(I.price||'')).toLowerCase().split(/\W+/));
+ return new Set(String(t).toLowerCase().replace(/[₹$£€]\s?\d[\d,.]*/g,' ').split(/[^a-z]+/).filter(w=>w.length>3&&!ECHO_STOP.has(w)&&!skip.has(w)))}
+function isEcho(text,keys){const k=echoKey(text);if(k.size<6)return false;for(const o of keys){let n=0;k.forEach(w=>{if(o.has(w))n++});if(n/(k.size+o.size-n)>.6)return true}return false}
+function dropEchoes(made){const keys=state.posts.filter(p=>p.a>=0).map(p=>echoKey(p.text)),out=[];let n=0;
+ made.forEach(m=>{if(m.src==='ai'&&isEcho(m.text,keys)){n++;return}keys.push(echoKey(m.text));out.push(m)});state.echoes=(state.echoes||0)+n;return out}
+function taskResults(){const T=(state.dd&&state.dd.tasks)||[];const r={};T.forEach(t=>r[t.id]={pass:0,fail:0,unclear:0});
+ state.posts.forEach(p=>{if(p.a<0||!p.task||!r[p.task])return;const k=p.result||(p.kind==='support'?'pass':p.kind==='objection'?'fail':'unclear');r[p.task][k]=(r[p.task][k]||0)+1});return r}
+
 /* ---------- agents ---------- */
 function spawn(n,r){
  const ag=[];let k=0;
@@ -711,7 +795,16 @@ function siteCred(theme){const F=site.facts;if(!F)return .6;
  return({'price hidden':F.price?.2:1,'fair price':F.price?1:.2,'weak trust signals':F.contact?.3:1,'looks trustworthy':F.contact?1:.3,'weak proof':F.reviews?.3:1})[theme]??.6}
 function sayOnce(theme,r){const vs=SITE_SENT[theme];state.said=state.said||{};const used=state.said;
  const free=vs.map((v,i)=>i).filter(i=>!used[theme+i]);const i=free.length?free[Math.floor(r()*free.length)]:Math.floor(r()*vs.length);used[theme+i]=1;return fill(vs[i])}
+const TASK_VOICE={pos:['Tried to {s}: {ok}.','{S}? Done, and {ok}.','Went through it ({s}) and {ok}.'],neg:['Tried to {s}, but {miss}.','{S}? I stopped there: {miss}.','Went through it ({s}) and {miss}. That is where I would drop off.']};
+function taskPost(a,band,r){let t=taskOf(a);state.said=state.said||{};const fresh=x=>[0,1,2].some(i=>!state.said[x.id+band+i]);
+ if(!fresh(t)){const alt=state.dd.tasks.filter(fresh);if(alt.length)t=alt[Math.floor(r()*alt.length)]}const lc=x=>x.charAt(0).toLowerCase()+x.slice(1);
+ const ok=t.ok||'that held up ('+lc(t.success).replace(/\.$/,'')+')',miss=t.miss||'I couldn\'t confirm that '+lc(t.success).replace(/\.$/,'');
+ const vs=TASK_VOICE[band];state.said=state.said||{};const key=t.id+band,free=vs.map((v,i)=>i).filter(i=>!state.said[key+i]);const i=free.length?free[Math.floor(r()*free.length)]:Math.floor(r()*vs.length);state.said[key+i]=1;
+ const text=vs[i].replace('{s}',lc(t.scenario)).replace('{S}',t.scenario).replace('{ok}',ok).replace('{miss}',miss);
+ const theme=t.theme||t.scenario.split(' ').slice(0,4).join(' ').toLowerCase(),c=mode==='site'?siteCred(theme):.6;
+ return{a:a.i,text,reply:null,kind:band==='pos'?'support':'objection',theme,task:t.id,result:band==='pos'?'pass':'fail',plat:r()<.7?'pulse':'forum',shift:(band==='pos'?1:-1)*.05*c,wt:a.stance>.2,fr:band==='neg'?theme:'',src:'tpl',cred:c}}
 function offlinePosts(batch,round,r){
+ if(state.dd&&(mode==='site'||state.dd.src==='live')&&batch.every(a=>taskOf(a)))return batch.map(a=>taskPost(a,a.stance>.15?'pos':a.stance<-.15?'neg':(r()<.5?'pos':'neg'),r));
  if(mode==='site'){const TH=siteThemes();return batch.map(a=>{const band=a.stance>.15?'pos':a.stance<-.15?'neg':(r()<.5?'pos':'neg');const th=TH[band],theme=th[Math.floor(r()*th.length)];const c=siteCred(theme);
   return{a:a.i,text:sayOnce(theme,r),reply:null,kind:band==='pos'?'support':'objection',theme,plat:r()<.7?'pulse':'forum',shift:(band==='pos'?1:-1)*.06*c,wt:a.stance>.2,fr:band==='neg'?theme:'',src:'tpl',cred:c}})}
  return batch.map(a=>{const band=a.stance>.15?'pos':a.stance<-.15?'neg':(r()<.5?'pos':'neg');const th=THEMES[a.role][band];const theme=th[Math.floor(r()*th.length)];
@@ -723,18 +816,22 @@ async function livePosts(batch,round,news){
  const I=state.idea;const recent=state.posts.slice(-14).map(p=>`#${p.id} ${p.a<0?'NEWS':state.agents[p.a].name+' ('+ROLES[RI[state.agents[p.a].role]].short+')'}: ${p.text}`).join('\n');
  const siteCtx=mode==='site'?`Everyone below has just visited the website ${site.url||I.name}. What they saw: ${I.summary} ${(I.pageNotes||[]).join(' ')}${site.findings?' Usability issues found: '+guideSummary(5)+'.':''}
 ${site.facts?`Facts read from the page (do not contradict them): prices shown: ${site.facts.price?'yes':'none'}; contact details: ${site.facts.contact?'present':'none found'}; reviews or testimonials: ${site.facts.reviews?'present':'none found'}; team or about section: ${site.facts.team?'present':'none found'}.`:''}
-React as a visitor of your type: first impression, whether the offer is clear, whether you trust it, whether the price is clear, and whether you would sign up, buy or try it after this visit.
+${state.dd?'React as a visitor of your type, through your own test task below.':'React as a visitor of your type: first impression, whether the offer is clear, whether you trust it, whether the price is clear, and whether you would sign up, buy or try it after this visit.'}
 `:'';
+ const D=state.dd,said=[...new Set(state.posts.filter(p=>p.a>=0&&p.theme).slice(-30).map(p=>p.theme))].slice(-15);
+ const ddCtx=D?`Due diligence done before this discussion (use it, do not contradict it):
+What it is: ${D.intent.offer}${D.intent.audience?' For: '+D.intent.audience+'.':''}${D.category?' Category: '+D.category+'.':''}
+${D.peers.length?'Peers buyers compare it with (from model knowledge, unverified): '+D.peers.map(p=>`${p.name} (${p.price||'price unknown'}; stronger at ${p.strength}; weaker at ${p.weakness})`).join('; ')+'.\n':''}${D.qualities.length?'Claims: '+D.qualities.map(q=>`${q.claim} [${q.shown===true?'evidence shown':q.shown===false?'no evidence shown':'not checked'}]`).join('; ')+'.\n':''}${D.facts.length?'Product facts from the pages: '+D.facts.join('; ')+'.\n':''}`:'';
  const p=`Simulate round ${round} of an online discussion about ${mode==='site'?'a website':'a startup idea'} in ${I.market||'its market'}.
-${siteCtx}${mode==='site'?'Website':'Idea'}: ${I.name}: ${I.summary}${I.price?' Price: '+I.price+'.':''}
+${siteCtx}${ddCtx}${mode==='site'?'Website':'Idea'}: ${I.name}: ${I.summary}${I.price?' Price: '+I.price+'.':''}
 ${news.length?'News this round: '+news.join(' | '):''}
 Recent posts:
 ${recent||'(none yet)'}
 Agents posting now (id | group | persona | stance, -1 opposed to 1 backing):
-${batch.map(a=>`${a.i} | ${ROLES[RI[a.role]].name} | ${a.persona} | ${a.stance.toFixed(2)}`).join('\n')}
-Write one post per agent, in character and consistent with their stance, specific to this idea (situations, numbers, trade-offs), under 220 characters, no hashtags or emoji. About a third should reply to a recent post by its number. Return JSON only: {"posts":[{"agent":0,"reply_to":null,"platform":"pulse","text":"","kind":"support|objection|question","theme":"2-3 word topic","shift":0${mode==='site'?',"would_try":false,"friction":"2-4 words or empty"':''}}]} where platform is pulse or forum and shift (-0.3 to 0.3) is how far this round moved the agent's own stance.${mode==='site'?' would_try = would this person sign up, buy or try after this visit; friction = the main thing that put them off.':''}`;
+${batch.map(a=>{const t=taskOf(a);return`${a.i} | ${ROLES[RI[a.role]].name} | ${a.persona} | ${a.stance.toFixed(2)}${t?` | task ${t.id}: ${t.scenario} (passes if: ${t.success})`:''}`}).join('\n')}
+Write one post per agent, in character and consistent with their stance, specific to this ${mode==='site'?'site':'idea'} (situations, numbers, trade-offs), under 240 characters, no hashtags or emoji.${D?' Each agent carries out its own test task and reports what it found, naming at least one concrete detail (a product, ingredient, claim, price or peer). No two agents make the same point.':''}${said.length?' Points already made, do not repeat them: '+said.join('; ')+'.':''} About a third should reply to a recent post by its number. Return JSON only: {"posts":[{"agent":0,"reply_to":null,"platform":"pulse","text":"","kind":"support|objection|question","theme":"2-3 word topic"${D?',"task":"T1","result":"pass|fail|unclear"':''},"shift":0${mode==='site'?',"would_try":false,"friction":"2-4 words or empty"':''}}]} where platform is pulse or forum and shift (-0.3 to 0.3) is how far this round moved the agent's own stance.${mode==='site'?' would_try = would this person sign up, buy or try after this visit; friction = the main thing that put them off.':''}`;
  const v=await ask(p,'quick');const ids=new Set(batch.map(a=>a.i));const known=new Set(state.posts.map(p=>p.id));
- return(Array.isArray(v.posts)?v.posts:[]).filter(q=>ids.has(+q.agent)&&q.text).map(q=>({a:+q.agent,text:String(q.text).slice(0,320),reply:known.has(+q.reply_to)?+q.reply_to:null,kind:['support','objection','question'].includes(q.kind)?q.kind:'question',theme:String(q.theme||'').toLowerCase().slice(0,30),plat:q.platform==='forum'?'forum':'pulse',shift:clamp(+q.shift||0,-.3,.3),src:'ai',cred:1,...(mode==='site'?{wt:q.would_try===true||q.would_try==='true',fr:String(q.friction||'').toLowerCase().slice(0,40)}:{})}))}
+ return(Array.isArray(v.posts)?v.posts:[]).filter(q=>ids.has(+q.agent)&&q.text).map(q=>({a:+q.agent,text:String(q.text).slice(0,320),reply:known.has(+q.reply_to)?+q.reply_to:null,kind:['support','objection','question'].includes(q.kind)?q.kind:'question',theme:String(q.theme||'').toLowerCase().slice(0,30),plat:q.platform==='forum'?'forum':'pulse',shift:clamp(+q.shift||0,-.3,.3),src:'ai',cred:1,...(D&&D.tasks.some(t=>t.id===String(q.task))?{task:String(q.task),result:['pass','fail','unclear'].includes(q.result)?q.result:'unclear'}:{}),...(mode==='site'?{wt:q.would_try===true||q.would_try==='true',fr:String(q.friction||'').toLowerCase().slice(0,40)}:{})}))}
 
 async function runRound(r){
  const round=state.snaps.length;const rand=rng(state.seed*31+round);
@@ -750,6 +847,7 @@ async function runRound(r){
    try{const got=await livePosts(part,round,news);if(!got.length)throw{code:'empty',message:'no posts returned'};made.push(...got);
     const done=new Set(got.map(m=>m.a)),miss=part.filter(a=>!done.has(a.i));if(miss.length)made.push(...offlinePosts(miss,round,rand))}
    catch(e){liveFail(e);made.push(...offlinePosts(part,round,rand));if(e&&e.code==='rate_limited')break}}
+  made=dropEchoes(made);/* a repeated live post is replaced by that agent's own task voice, and counted */
   if(made.length<batch.length){const done=new Set(made.map(m=>m.a));made.push(...offlinePosts(batch.filter(a=>!done.has(a.i)),round,rand))}}
  else made=offlinePosts(batch,round,rand);
  made.forEach(m=>{const a=state.agents[m.a];a.stance=clamp(a.stance+m.shift*.5,-1,1);state.posts.push({id:state.posts.length,round,...m})});
@@ -775,21 +873,21 @@ async function run(fast){
  $('#keyCall').hidden=ready();
  remember();state.running=true;state.stop=false;failNote='';$('#run').disabled=true;$('#stop').disabled=false;$('#more').disabled=true;
  state.live=$('#live').checked&&ready();state.mode=state.live?'live':'offline';
- state.seed=Math.floor(Math.random()*1e9);state.said={};state.posts=[];state.snaps=[];state.events=[];state.report=null;state.sel=-1;state.cons=null;
+ state.seed=Math.floor(Math.random()*1e9);state.said={};state.posts=[];state.snaps=[];state.events=[];state.report=null;state.sel=-1;state.cons=null;state.dd=null;state.echoes=0;
  const keep=state.queue.slice();state.queue=[];
- ROLES.forEach(r=>stage(r.id));['graph','spawn','rounds','report'].forEach(s=>stage(s));
+ ROLES.forEach(r=>stage(r.id));['graph','research','spawn','rounds','report'].forEach(s=>stage(s));
  stage('graph','on');status(state.live?aiName()+' is reading the brief and building the graph…':'Reading the brief…');
  const market=$('#market').value.trim();
  state.idea=null;if(state.live){try{state.idea=await parseLive(seed,market)}catch(e){liveFail(e)}}
  if(!state.idea)state.idea=parseOffline(seed,market);
- stage('graph','done');stage('spawn','on');
- state.agents=spawn(+$('#nAg').value,rng(state.seed));snap();state.view=0;dotsKey=null;renderAll();
+ stage('graph','done');stage('research','on');await research();stage('research','done');stage('spawn','on');
+ state.agents=spawn(+$('#nAg').value,rng(state.seed));assignTasks();snap();state.view=0;dotsKey=null;renderAll();
  if(!fast)await sleep(500);stage('spawn','done');stage('rounds','on');
  state.target=+$('#nRd').value;state.queue=keep;
  for(let i=0;i<state.target&&!state.stop;i++){await runRound();if(!fast&&!state.live)await sleep(650)}
  stage('rounds','done');await writeReport();
  state.running=false;$('#run').disabled=false;$('#stop').disabled=true;$('#more').disabled=false;
- status((state.stop?'Stopped early. ':'')+`Done: ${state.agents.length} agents, ${state.snaps.length-1} rounds, ${state.posts.length} posts, ${audienceLabel()}.${failNote?' '+failNote:''}`);
+ status((state.stop?'Stopped early. ':'')+`Done: ${state.agents.length} agents, ${state.snaps.length-1} rounds, ${state.posts.length} posts, ${audienceLabel()}.${state.dd?' Test plan: '+state.dd.tasks.length+' tasks'+(state.dd.src==='live'?' from '+aiName()+'\'s due diligence':' built offline from the page')+'.':''}${state.echoes?' '+state.echoes+' repeated AI posts were replaced.':''}${failNote?' '+failNote:''}`);
  consistency()}
 $('#ctl').onsubmit=e=>{e.preventDefault();run(false)};
 $('#stop').onclick=()=>{state.stop=true;status('Stopping after this round…')};
@@ -892,6 +990,11 @@ function stats(){const m=means(state.snaps[state.snaps.length-1]),m0=means(state
   const fr={};state.posts.forEach(p=>{if(p.fr){const k=p.fr.trim();if(k)fr[k]=(fr[k]||0)+1}});
   acc={per,overall:tw?Math.round(100*tv/tw):null,spoke:Object.keys(last).length,fr:Object.entries(fr).sort((a,b)=>b[1]-a[1]).slice(0,6)}}
  return{m,m0,sig:signal(m),sig0:signal(m0),pull:top(pull),obj:top(obj),polar:sd,acc}}
+function ddReportCtx(){const D=state.dd;if(!D)return'';const TR=taskResults();
+ return`Due diligence (${D.src==='live'?'by the ResearchAgent':'offline, from the page text'}): ${D.intent.offer}${D.category?' Category: '+D.category+'.':''}${D.peers.length?' Peers (unverified): '+D.peers.map(p=>p.name).join(', ')+'.':''}${D.qualities.length?' Claims: '+D.qualities.map(q=>q.claim+(q.shown===true?' [evidence shown]':q.shown===false?' [no evidence shown]':'')).join('; ')+'.':''}
+Test plan results (pass / fail / unclear by agents who tried each task): ${D.tasks.map(t=>`${t.id} ${t.scenario}: ${TR[t.id].pass}/${TR[t.id].fail}/${TR[t.id].unclear}`).join('; ')}.
+Base the experiments on the tasks that failed most, and name the product details involved.
+`}
 function offlineReport(S){const I=state.idea,sig=S.sig;
  const head=sig>=65?'The swarm leans in':sig>=52?'Interest, with conditions':sig>=40?'A split crowd':'The swarm pushes back';
  const best=ROLES.filter(r=>r.w).sort((a,b)=>S.m[b.id]-S.m[a.id]);
@@ -905,7 +1008,9 @@ function offlineReport(S){const I=state.idea,sig=S.sig;
  return{headline:head,verdict:`${head}. ${best[0].name} are the warmest group, ${best[best.length-1].name.toLowerCase()} the coolest. The signal moved from ${S.sig0} to ${sig} over ${state.snaps.length-1} rounds.`,
   strengths:S.pull.map(p=>({point:p.theme[0].toUpperCase()+p.theme.slice(1),who:p.who+` (${p.n} posts)`})),
   objections:S.obj.map(p=>({point:p.theme[0].toUpperCase()+p.theme.slice(1),who:p.who+` (${p.n} posts)`})),
-  second:sec,experiments:S.obj.slice(0,4).map(o=>EXP[o.theme]).filter(Boolean),assumptions:I.assumptions}}
+  second:sec,experiments:(()=>{const TR=taskResults(),lc=x=>x.charAt(0).toLowerCase()+x.slice(1);
+   const fx=((state.dd&&state.dd.tasks)||[]).filter(t=>TR[t.id].fail>TR[t.id].pass).sort((a,b)=>TR[b.id].fail-TR[a.id].fail).slice(0,3).map(t=>`Fix, then retest with five real people: ${lc(t.scenario)} (passes if ${lc(t.success)}).`);
+   return[...fx,...S.obj.slice(0,4).map(o=>EXP[o.theme]).filter(Boolean)].slice(0,5)})(),assumptions:[...((state.dd&&state.dd.check)||[]),...I.assumptions].slice(0,5)}}
 async function writeReport(){stage('report','on');const S=stats();let R=null;
  if(state.live){status('The ReportAgent ('+aiName()+') is writing the report…');try{
   const sampleP=state.posts.filter(p=>p.a>=0).slice(-30).map(p=>`${ROLES[RI[state.agents[p.a].role]].short}: ${p.text}`).join('\n');
@@ -916,7 +1021,7 @@ Idea: ${state.idea.name}: ${state.idea.summary}. Market: ${state.idea.market}.
 Swarm signal: ${S.sig0} at start, ${S.sig} now (0-100). Group stances now (-1..1): ${ROLES.map(r=>r.short+' '+S.m[r.id].toFixed(2)+' (start '+S.m0[r.id].toFixed(2)+')').join(', ')}.
 Events: ${state.events.map(e=>e.t).join(' | ')||'none'}.
 Top support themes: ${S.pull.map(p=>p.theme+' x'+p.n).join(', ')}. Top objections: ${S.obj.map(p=>p.theme+' x'+p.n).join(', ')}.
-Recent posts:
+${ddReportCtx()}Recent posts:
 ${sampleP}
 Return JSON only: {"headline":"under 8 words","verdict":"two sentences","strengths":[{"point":"","who":"groups"}],"objections":[{"point":"","who":"groups"}],"second":["second-order effects, 3-5"],"experiments":["concrete cheap tests, 3-5"],"assumptions":["riskiest assumptions, 3-5"]}`,'default');
   const arr=(x,f)=>(Array.isArray(x)?x:[]).slice(0,6).map(f);
@@ -931,9 +1036,21 @@ function renderReport(){const R=state.report;if(!R)return;const S=R.S;
  $('#meters').innerHTML='<h3 style="margin-bottom:6px">Scorecard</h3>'+D.map(([k,v,c])=>{const p=Math.round(50+50*v);return`<div class="meter"><span>${k}</span><span class="tr"><i style="width:${p}%;background:${c}"></i></span><b>${p}</b></div>`}).join('')+'<p class="small">50 is neutral. Rival calm is low when competitors feel threatened.</p>';
  $('#lPull').innerHTML=li(R.strengths,o=>`<li>${esc(o.point)}<span class="who">${esc(o.who)}</span></li>`);
  $('#lObj').innerHTML=li(R.objections,o=>`<li>${esc(o.point)}<span class="who">${esc(o.who)}</span></li>`);
- $('#lSec').innerHTML=li(R.second,t=>`<li>${esc(t)}</li>`);$('#lExp').innerHTML=li(R.experiments,t=>`<li>${esc(t)}</li>`);$('#lAss').innerHTML=li(R.assumptions,t=>`<li>${esc(t)}</li>`);renderAcc(S);renderGuide()}
+ $('#lSec').innerHTML=li(R.second,t=>`<li>${esc(t)}</li>`);$('#lExp').innerHTML=li(R.experiments,t=>`<li>${esc(t)}</li>`);$('#lAss').innerHTML=li(R.assumptions,t=>`<li>${esc(t)}</li>`);renderAcc(S);renderGuide();renderDD()}
+function renderDD(){const P=$('#ddP'),D=state.dd;if(!D){P.hidden=true;return}P.hidden=false;const TR=taskResults(),gn=id=>ROLES[RI[id]]?ROLES[RI[id]].short:id;
+ const chip=q=>q.shown===true?'<span class="evd ok">Evidence shown</span>':q.shown===false?'<span class="evd no">No evidence shown</span>':'<span class="evd">Not checked</span>';
+ const host=u=>{try{const x=new URL(u);return x.pathname==='/'?x.hostname:x.pathname}catch(e){return u}};
+ P.innerHTML=`<div class="rowv" style="flex-wrap:wrap;gap:8px"><h3>Due diligence and test plan</h3><span class="small">${D.src==='live'?'By the ResearchAgent ('+esc(aiName())+')':'Offline: built from the page text only'}${D.pages.length?' · read '+D.pages.length+' page'+(D.pages.length>1?'s':'')+': '+D.pages.map(u=>esc(host(u))).join(', '):''}</span></div>
+ <div class="ddg"><div><h4>What it is</h4><p>${esc(D.intent.offer||'Unknown')}</p>${D.intent.audience?`<p class="small"><b>For:</b> ${esc(D.intent.audience)}</p>`:''}${D.intent.job?`<p class="small"><b>Job it does:</b> ${esc(D.intent.job)}</p>`:''}${D.intent.model?`<p class="small"><b>Makes money by:</b> ${esc(D.intent.model)}</p>`:''}${D.category?`<p class="small"><b>Category:</b> ${esc(D.category)}</p>`:''}
+  ${D.qualities.length?`<h4>Key qualities and claims</h4><ul class="ddl">${D.qualities.map(q=>`<li>${esc(q.claim)} ${chip(q)}</li>`).join('')}</ul>`:''}
+  ${D.facts.length?`<h4>Product facts on the pages</h4><ul class="ddl">${D.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
+  ${D.check.length?`<h4>Still to check</h4><ul class="ddl">${D.check.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}</div>
+ <div><h4>Peers buyers compare it with</h4>${D.peers.length?`<p class="small">From the AI model's own knowledge, not checked on the web.</p><div class="ddt"><table><thead><tr><th>Peer</th><th>Price</th><th>Stronger at</th><th>Weaker at</th></tr></thead><tbody>${D.peers.map(p=>`<tr><td><b>${esc(p.name)}</b><span class="small" style="display:block">${esc(p.positioning)}</span></td><td>${esc(p.price||'–')}</td><td>${esc(p.strength)}</td><td>${esc(p.weakness)}</td></tr>`).join('')}</tbody></table></div>${D.stand.length?`<p class="small"><b>Where it could stand apart:</b> ${D.stand.map(esc).join('; ')}</p>`:''}`:'<p class="small">Needs a live AI audience: the offline engine cannot name peers.</p>'}
+  ${D.questions.length?`<h4>Research questions</h4><ol class="ddl">${D.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`:''}</div></div>
+ <h4>Test plan and what the agents found</h4><div class="ddt"><table><thead><tr><th>Task</th><th>Group</th><th>Passes if</th><th>Result</th></tr></thead><tbody>${D.tasks.map(t=>{const r=TR[t.id],n=r.pass+r.fail+r.unclear,w=n?Math.round(100*r.pass/n):0;
+  return`<tr><td><b>${t.id}</b> ${esc(t.scenario)}</td><td>${esc(gn(t.group))}</td><td>${esc(t.success)}</td><td>${n?`<span class="tb" role="img" aria-label="${r.pass} passed, ${r.fail} failed, ${r.unclear} unclear"><i style="width:${w}%"></i></span><span class="small">${r.pass} pass · ${r.fail} fail${r.unclear?' · '+r.unclear+' unclear':''}</span>`:'<span class="small">Not tried yet</span>'}</td></tr>`}).join('')}</tbody></table></div>`}
 $('#copy').onclick=async()=>{const R=state.report;if(!R)return;const S=R.S;
- const md=`# ${state.idea.name}: swarm report\n\nSignal ${S.sig}/100 (start ${S.sig0}). ${R.verdict}\n\nGroup stances: ${ROLES.map(r=>r.name+' '+S.m[r.id].toFixed(2)).join('; ')}\n\n${mode==='site'&&S.acc?`Visitor acceptance: ${S.acc.overall}% would sign up, buy or try. Put off by: ${S.acc.fr.map(([k,n])=>k+' ('+n+')').join(', ')||'nothing noted'}.\n\n`:''}${mode==='site'&&site.findings?'## Web Interface Guidelines check\n'+site.findings.cats.map(c=>c.issues.length?c.name+':\n'+c.issues.map(i=>'- line '+i.line+' - '+i.msg).join('\n'):c.name+': pass').join('\n')+'\n\n':''}Events: ${state.events.map(e=>e.t).join('; ')||'none'}\n\n## Pulls\n${R.strengths.map(o=>'- '+o.point+' ('+o.who+')').join('\n')}\n\n## Objections\n${R.objections.map(o=>'- '+o.point+' ('+o.who+')').join('\n')}\n\n## Second-order effects\n${R.second.map(t=>'- '+t).join('\n')}\n\n## Experiments\n${R.experiments.map(t=>'- '+t).join('\n')}\n\n## Riskiest assumptions\n${R.assumptions.map(t=>'- '+t).join('\n')}\n\n${state.cons?`Stability: reruns ranged ${state.cons.min}–${state.cons.max}.\n\n`:''}Simulated with Shoal (${state.mode}). A rehearsal, not a forecast.`;
+ const md=`# ${state.idea.name}: swarm report\n\nSignal ${S.sig}/100 (start ${S.sig0}). ${R.verdict}\n\nGroup stances: ${ROLES.map(r=>r.name+' '+S.m[r.id].toFixed(2)).join('; ')}\n\n${mode==='site'&&S.acc?`Visitor acceptance: ${S.acc.overall}% would sign up, buy or try. Put off by: ${S.acc.fr.map(([k,n])=>k+' ('+n+')').join(', ')||'nothing noted'}.\n\n`:''}${mode==='site'&&site.findings?'## Web Interface Guidelines check\n'+site.findings.cats.map(c=>c.issues.length?c.name+':\n'+c.issues.map(i=>'- line '+i.line+' - '+i.msg).join('\n'):c.name+': pass').join('\n')+'\n\n':''}Events: ${state.events.map(e=>e.t).join('; ')||'none'}\n\n## Pulls\n${R.strengths.map(o=>'- '+o.point+' ('+o.who+')').join('\n')}\n\n## Objections\n${R.objections.map(o=>'- '+o.point+' ('+o.who+')').join('\n')}\n\n## Second-order effects\n${R.second.map(t=>'- '+t).join('\n')}\n\n## Experiments\n${R.experiments.map(t=>'- '+t).join('\n')}\n\n## Riskiest assumptions\n${R.assumptions.map(t=>'- '+t).join('\n')}\n\n${state.dd?(()=>{const D=state.dd,TR=taskResults();return`## Due diligence\n${D.intent.offer}\n${D.peers.length?'Peers (AI model knowledge, unverified): '+D.peers.map(p=>p.name+(p.price?' ('+p.price+')':'')).join('; ')+'\n':''}${D.qualities.map(q=>'- '+q.claim+(q.shown===true?' (evidence shown)':q.shown===false?' (no evidence shown)':'')).join('\n')}\n\n## Test plan\n${D.tasks.map(t=>`- ${t.id} ${t.scenario} (passes if ${t.success}): ${TR[t.id].pass} pass, ${TR[t.id].fail} fail`).join('\n')}\n\n`})():''}${state.cons?`Stability: reruns ranged ${state.cons.min}–${state.cons.max}.\n\n`:''}Simulated with Shoal (${state.mode}). A rehearsal, not a forecast.`;
  try{await navigator.clipboard.writeText(md);$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Copy blocked here'}setTimeout(()=>$('#copy').textContent='Copy report',1800)};
 
 
@@ -943,7 +1060,7 @@ function setMode(m){mode=m==='site'?'site':'idea';$$('input[name=mode]').forEach
  $('#siteBox').hidden=mode!=='site';$('#presetLbl').hidden=$('#preset').hidden=mode==='site';
  $('#seedLbl').textContent=mode==='site'?'What the AI audience reads (from the site, editable)':'Seed brief';
  $('#marketLbl').textContent=mode==='site'?'Who visits the site':'Market';
- if(mode==='site'&&!$('#market').value.trim())$('#market').value='People who would visit this website';
+ if(mode==='site'&&(!$('#market').value.trim()||PRESETS.some(p=>p.market===$('#market').value.trim())))$('#market').value='People who would visit this website';
  try{localStorage.setItem('shoal-mode',mode)}catch(e){}}
 $$('input[name=mode]').forEach(r=>r.onchange=()=>{setMode(r.value);if(mode==='site'&&!site.html){$('#seed').value='';$('#siteUrl').focus()}if(mode==='idea'&&!$('#seed').value.trim())loadPreset(+$('#preset').value||0)});
 function siteSt(t,bad){const e=$('#siteSt');e.textContent=t;e.style.color=bad?'#c0392b':''}
@@ -1165,7 +1282,7 @@ function offlineAnswer(a,q){const S=state.report?state.report.S:stats();const I=
 $('#askF').onsubmit=async e=>{e.preventDefault();const q=$('#askI').value.trim();if(!q||!state.agents.length)return;const k=$('#who').value;const a=k==='report'?null:state.agents[+k];
  const L=chats[k]=chats[k]||[];L.push({me:1,t:q});$('#askI').value='';const ans={t:'…'};L.push(ans);renderLog();
  if(state.mode==='live'&&ready()){const S=state.report.S;const ctx=a?`You are ${a.name}, a ${ROLES[RI[a.role]].name.toLowerCase().replace(/s$/,'')} in a simulated discussion about the startup ${state.idea.name}: ${state.idea.summary}. Persona: ${a.persona}. Your stance now: ${word(a.stance)} (${a.stance.toFixed(2)} on -1..1). Your posts: ${state.posts.filter(p=>p.a===a.i).map(p=>p.text).join(' / ')||'none'}. Stay in character, be specific and honest, under 120 words.`
-   :`You are the ReportAgent of a startup-idea swarm simulation for ${state.idea.name}: ${state.idea.summary}. Signal ${S.sig}/100 (start ${S.sig0}). Group stances: ${ROLES.map(r=>r.short+' '+S.m[r.id].toFixed(2)).join(', ')}. Events: ${state.events.map(e=>e.t).join('; ')||'none'}. Report: ${state.report.verdict} Objections: ${state.report.objections.map(o=>o.point).join('; ')}. Answer from this evidence only, under 150 words, and say when the simulation cannot tell.`;
+   :`You are the ReportAgent of a startup-idea swarm simulation for ${state.idea.name}: ${state.idea.summary}. Signal ${S.sig}/100 (start ${S.sig0}). Group stances: ${ROLES.map(r=>r.short+' '+S.m[r.id].toFixed(2)).join(', ')}. Events: ${state.events.map(e=>e.t).join('; ')||'none'}. Report: ${state.report.verdict} Objections: ${state.report.objections.map(o=>o.point).join('; ')}. ${ddReportCtx()}Answer from this evidence only, under 150 words, and say when the simulation cannot tell.`;
   const convo=L.slice(0,-1).map(m=>(m.me?'User: ':'You: ')+m.t).join('\n');
   try{ans.t=await askText(`${ctx}\n\nConversation so far:\n${convo}\n\nReply to the user's last message in plain text.`,({text})=>{ans.t=text;renderLog()})}catch(err){liveFail(err);ans.t=offlineAnswer(a,q)+' (offline answer)'}}
  else ans.t=offlineAnswer(a,q);renderLog()};
@@ -1183,7 +1300,7 @@ function renderProv(){const opts=Object.entries(PROV).filter(([k])=>k!=='claude'
  const k=keys()[prov]||{};$('#keyBox').hidden=prov==='claude';$('#saveKey').textContent=prov==='claude'?'Test':'Save and test';$('#forgetKey').hidden=prov==='claude'||!k.key;
  if(prov!=='claude'){$('#apikey').value=k.key||'';$('#model').value=k.model||PROV[prov].model;$('#keyHelp').textContent=PROV[prov].help+' The key is kept only in this browser and sent only to that provider.'}
  liveNote()}
-function liveNote(){const posters=clamp(Math.round(+$('#nAg').value*.18),6,14),n=+$('#nRd').value*Math.ceil(posters/6)+2;
+function liveNote(){const posters=clamp(Math.round(+$('#nAg').value*.18),6,14),n=+$('#nRd').value*Math.ceil(posters/6)+3;
  $('#liveNote').textContent=ready()?`${aiName()} plays the audience: about ${n} AI calls per run.${prov==='claude'?' You may be asked to allow it on the first run.':''}`:'Off until you add an API key below (Groq and Gemini offer free keys). Without one, the offline engine writes template posts.';
  $('#live').disabled=!ready();if(!ready())$('#live').checked=false;$('#keyCall').hidden=ready()}
 $('#prov').onchange=e=>{prov=e.target.value;try{localStorage.setItem('shoal-ai-prov',prov)}catch(_){}renderProv();shotNote()};
@@ -1231,13 +1348,13 @@ function evaluate(){const st=SH.state;if(!st.report||!st.cons||!st.agents.length
  const own=st.posts.filter(p=>p.a>=0),ai=own.filter(p=>p.src==='ai').length,aiPct=own.length?Math.round(100*ai/own.length):0;
  const words=mode==='site'?(SH.site().words||0):SH.seedWords(),need=mode==='site'?250:40;
  const heard=paying.filter(r=>own.some(p=>st.agents[p.a]&&st.agents[p.a].role===r.id));
- const {min,max}=st.cons,range=max-min,rounds=st.snaps.length-1,sig=S.sig;
+ const {min,max}=st.cons,range=max-min,rounds=st.snaps.length-1,sig=S.sig,nt=st.dd&&st.dd.tasks?st.dd.tasks.length:0;
  const gates=[
   {k:'Live evidence',ok:st.mode==='live'&&aiPct>=90,got:st.mode==='live'?aiPct+'% of posts written by a live AI model':'Written by the offline template engine',need:'90% or more of posts by a live AI model'},
   {k:'Readable input',ok:words>=need,got:words+' words '+(mode==='site'?'readable on the page':'in the brief'),need:need+' words or more'},
   {k:'Every group heard',ok:heard.length===paying.length,got:heard.length+' of '+paying.length+' paying groups posted',need:'all '+paying.length+' groups post at least once'},
   {k:'Stable signal',ok:range<=15,got:'8 reruns span '+range+' points ('+min+' to '+max+')',need:'15 points or less'},
-  {k:'Actionable',ok:rounds>=3&&R.objections.length>=2&&R.experiments.length>=2,got:rounds+' rounds, '+R.objections.length+' objections, '+R.experiments.length+' tests',need:'3 rounds, 2 objections and 2 tests or more'}];
+  {k:'Actionable',ok:rounds>=3&&R.objections.length>=2&&R.experiments.length>=2&&nt>=5,got:rounds+' rounds, '+nt+' tasks in the test plan, '+R.objections.length+' objections, '+R.experiments.length+' tests',need:'3 rounds, a test plan of 5 tasks, 2 objections and 2 tests or more'}];
  const di=min>=55?0:sig>=50?1:max>=45?2:3;
  const obj=R.objections[0]?String(R.objections[0].point):'';
  const warm=paying.slice().sort((a,b)=>S.m[b.id]-S.m[a.id])[0];
@@ -1267,7 +1384,7 @@ function renderCard(){const r=cur;const card=$('#rxCard');
  $('#rxPred').innerHTML=r.preds.map(x=>`<li>${esc(x.t)}<span class="how">${esc(x.how)}</span></li>`).join('');renderFlow()}
 
 const FLOW=['Shoal spawns the crowd, runs the rounds, writes the report and reruns the opinion model 8 times to measure noise.',
- 'Shoal checks five things it can verify itself: a live audience, enough readable input, every paying group heard, a stable signal, and named objections with tests. Miss one and the run is a free rehearsal.',
+ 'Shoal checks five things it can verify itself: a live audience, enough readable input, every paying group heard, a stable signal, and a test plan with named objections and tests. Miss one and the run is a free rehearsal.',
  'A run that passes all five gates becomes a Decision Brief: one decision in plain words, three predictions, and a price you pay only if you accept it.',
  'You test the predictions with real people: a few conversations, a landing page, or your analytics before and after a fix.',
  'You mark each prediction Held, Partly or Did not hold. Shoal turns those into a public hit rate, and if it drops below half, your next brief is free.'];
