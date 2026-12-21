@@ -265,3 +265,46 @@ Live Q&A Tue 22 Dec; Mentor Circle closes 29 Dec; submissions close 4 Jan 2027,
 11. AIShorts PR #35, "Shoal round 2: fix front-page gaps from the 7 Dec swarm report",
     merged 7 Dec 2026.
 12. World of AI PR #26 and #27, Shoal fixes, merged 7 Dec 2026.
+
+---
+
+## 10. Update, 21 Dec 2026: due diligence before the crowd speaks
+
+Pawan's feedback on the live page: agents repeated the same points with only the brand
+name and price swapped, did no due diligence on the product (ingredients, peers, the
+brand's key qualities), and ran one fixed plan on every site. Also, on phones the
+"Experiments to run next" and "Riskiest assumptions" cards sat side by side.
+
+Built with two skills Pawan chose: `competitor-analysis` (phuryn/pm-skills) and
+`usability-test-plan` (owl-listener/designer-skills).
+
+- **New pipeline step, Research and plan,** between building the graph and spawning
+  agents. In website mode Shoal reads up to three more pages of the same site (product,
+  ingredients or about, pricing or FAQ) through the same readers it already uses.
+- **ResearchAgent (live model):** intent (offer, audience, job, business model); up to 5
+  peers with price level, one strength and one weakness each (from the model's own
+  knowledge, labelled unverified); claims marked "evidence shown" or "not shown"; product
+  facts as stated on the pages; what a buyer still needs to check; 3–5 research questions;
+  6–9 test tasks, each tied to one audience group with a success criterion; and a
+  screening profile per group that becomes the agents' persona.
+- **Each agent works one task** and must name a concrete detail (product, ingredient,
+  claim, price or peer). The prompt lists points already made and asks for new ones.
+- **Repeat filter:** an AI post that mostly repeats an earlier one (over 60% word overlap,
+  brand and prices ignored) is replaced by that agent's own task voice and counted, so
+  the live-evidence gate shows it.
+- **Offline engine:** builds a test plan from the pages it read (price, claims,
+  ingredients, data and safety, partner route) and writes each post from the agent's
+  task, so the text names this site's details instead of swapping a brand name.
+- **Report:** a "Due diligence and test plan" panel with intent, claims with evidence
+  chips, product facts, the peers table and each task's pass/fail count. Experiments
+  start from the tasks that failed most. The copied report includes both.
+- **Gate change:** "Actionable" now also needs a test plan of at least 5 tasks.
+- **Phone fix:** the two report cards stack under 860 px (an inline two-column style
+  overrode the phone rule).
+- **Market fix:** switching to website mode replaces a sample idea's market with "People
+  who would visit this website".
+
+**Limits.** Shoal runs in the browser, so it cannot search the web: peers come from the
+AI model's own knowledge and are labelled unverified. Checking them needs a search API
+on a server (for example a small proxy with a search key), which this page does not have.
+Pages that block the public readers are skipped. The offline engine cannot name peers.
