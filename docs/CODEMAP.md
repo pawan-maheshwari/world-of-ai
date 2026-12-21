@@ -14,9 +14,10 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `index.html` | 183 KB | 1787 | 4 |
 | `assay.html` | 181 KB | 938 | 2 |
 | `green-llm.html` | 163 KB | 2479 |  |
-| `shoal.html` | 124 KB | 1076 |  |
+| `shoal.html` | 153 KB | 1340 |  |
 | `origin-lens.html` | 87 KB | 1106 |  |
 | `range-studio.html` | 38 KB | 549 |  |
+| `tour.html` | 26 KB | 411 |  |
 | `spaces/origin-lens-models/app.py` | 5 KB | 144 |  |
 | `tools/claude/codemap.py` | 5 KB | 129 |  |
 | `tools/claude/check_html.py` | 2 KB | 65 |  |
@@ -410,29 +411,36 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 - L267 style
 - L292 h2 `Report`
 - L320 style
-- L331 section `chatSec`
-- L332 h2 `Question the crowd`
-- L345 style
-- L352 script
-- L360 data `ROLES`
-- L369 data `PERSONA`
-- L376 data `QUIRK`
-- L377 data `FIRST`
-- L378 data `LAST`
-- L380 data `THEMES`
-- L387 data `SENT`
-- L419 data `EXP`
-- L420 data `EVENTS`
-- L427 data `PRESETS`
-- L432 data `LIVE_KEY`
-- L451 data `STOP`
-- L464 data `PROV`
-- L469 data `KEY_STORE`
-- L547 data `SITE_SENT`
-- L851 data `GCATS`
-- L1063 style
-- L1070 script
-- functions (110): $@354, esc@355, clamp@356, sleep@357, rng@358, loadPreset@438, outs@442, remember@444, stage@447, status@448, parseOffline@452, typeOf@458, keys@470, saveKeys@471, ready@473, wait@474, callKey@475, extractJSON@492, b64@493, canSee@495, ask@496, askText@500, parseLive@503, spawn@521, snap@532, means@533, signal@534, word@535, applyEvent@538, pickPosters@539, influence@541, fill@544, siteThemes@558, siteCred@564, sayOnce@566, offlinePosts@568, livePosts@576, runRound@593, offlineShock@613, liveShock@617, liveFail@620, run@626, renderQueue@658, drawSwarm@664, legendHTML@684, renderScrub@685, selectAgent@691, drawLines@697, drawGraph@713, tr@714, postHTML@730, renderFeed@732, stats@740, top@742, offlineReport@749, writeReport@763, arr@776, li@780, renderReport@781, setMode@796, siteSt@803, wordsIn@807, fetchHtml@808, cleanUrl@813, textOf@822, digest@823, uniq@824, host@831, useSite@841, shrink@846, renderShots@847, shotNote@848, guideCheck@852, lineAt@856, attrs@857, firstIdx@859, inner@862, vis@863, short@864, guideSummary@903, renderGuide@904, renderAcc@906, pdfSafe@913, pesc@914, tw@915, buildPdf@916, rgb@918, newPage@919, need@920, txt@921, wrap@922, para@923, rect@924, line@925, circ@926, head@927, lst@953, reportName@977, consistency@988, cr@990, renderWho@1001, whoChanged@1004, renderLog@1009, offlineAnswer@1012, renderAll@1027, audienceLabel@1030, aiName@1033, renderProv@1034, liveNote@1039, on@1072
+- L383 section `raas`
+- L384 h2 `Results as a Service`
+- L464 style
+- L475 section `chatSec`
+- L476 h2 `Question the crowd`
+- L489 style
+- L496 script
+- L504 data `ROLES`
+- L513 data `PERSONA`
+- L520 data `QUIRK`
+- L521 data `FIRST`
+- L522 data `LAST`
+- L524 data `THEMES`
+- L531 data `SENT`
+- L563 data `EXP`
+- L564 data `EVENTS`
+- L571 data `PRESETS`
+- L576 data `LIVE_KEY`
+- L597 data `STOP`
+- L610 data `PROV`
+- L615 data `KEY_STORE`
+- L693 data `SITE_SENT`
+- L997 data `GCATS`
+- L1209 script
+- L1220 data `DEC`
+- L1222 data `CHK`
+- L1269 data `FLOW`
+- L1327 style
+- L1334 script
+- functions (127): $@498, esc@499, clamp@500, sleep@501, rng@502, loadPreset@584, outs@588, remember@590, stage@593, status@594, parseOffline@598, typeOf@604, keys@616, saveKeys@617, ready@619, wait@620, callKey@621, extractJSON@638, b64@639, canSee@641, ask@642, askText@646, parseLive@649, spawn@667, snap@678, means@679, signal@680, word@681, applyEvent@684, pickPosters@685, influence@687, fill@690, siteThemes@704, siteCred@710, sayOnce@712, offlinePosts@714, livePosts@722, runRound@739, offlineShock@759, liveShock@763, liveFail@766, run@772, renderQueue@804, drawSwarm@810, legendHTML@830, renderScrub@831, selectAgent@837, drawLines@843, drawGraph@859, tr@860, postHTML@876, renderFeed@878, stats@886, top@888, offlineReport@895, writeReport@909, arr@922, li@926, renderReport@927, setMode@942, siteSt@949, wordsIn@953, fetchHtml@954, cleanUrl@959, textOf@968, digest@969, uniq@970, host@977, useSite@987, shrink@992, renderShots@993, shotNote@994, guideCheck@998, lineAt@1002, attrs@1003, firstIdx@1005, inner@1008, vis@1009, short@1010, guideSummary@1049, renderGuide@1050, renderAcc@1052, pdfSafe@1059, pesc@1060, tw@1061, buildPdf@1062, rgb@1064, newPage@1065, need@1066, txt@1067, wrap@1068, para@1069, rect@1070, line@1071, circ@1072, head@1073, lst@1099, reportName@1123, consistency@1134, cr@1136, renderWho@1148, whoChanged@1151, renderLog@1156, offlineAnswer@1159, renderAll@1174, audienceLabel@1177, aiName@1180, renderProv@1181, liveNote@1186, $@1212, esc@1213, load@1215, save@1216, usd@1219, closed@1225, hit@1226, guarantee@1227, evaluate@1229, priceNow@1253, renderCard@1254, renderFlow@1274, base@1280, owed@1281, renderLedger@1282, renderPrice@1307, renderAll@1322, on@1336
 ### `origin-lens.html`
 - L12 style
 - L209 style
@@ -492,6 +500,18 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 - L515 data `ITEMS`
 - L522 data `MODES`
 - functions (3): mail@463, show@487, setMode@527
+### `tour.html`
+- L4 script
+- L21 style
+- L166 h2 `From a headline to a`
+- L176 section `line`
+- L181 h2 `Awareness first. Then`
+- L219 h2 `The work that pays for the free beacons.`
+- L255 script
+- L258 data `STOPS`
+- L297 data `WINDOW`
+- L298 data `LAYOUTS`
+- functions (14): clamp@278, range@279, easeOutCubic@280, pinProgress@281, onFrame@283, pad@286, $@287, legPaths@302, mk@315, build@317, setStep@355, render@368, tick@390, fit@405
 ### `spaces/origin-lens-models/app.py`
 - L80 class `TextIn`
 - L85 class `ImageIn`
