@@ -13,7 +13,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `harmonia.html` | 221 KB | 2884 | 2 |
 | `assay.html` | 210 KB | 1024 | 2 |
 | `index.html` | 183 KB | 1787 | 4 |
-| `shoal.html` | 174 KB | 1457 |  |
+| `shoal.html` | 178 KB | 1484 |  |
 | `green-llm.html` | 163 KB | 2479 |  |
 | `origin-lens.html` | 87 KB | 1106 |  |
 | `range-studio.html` | 38 KB | 549 |  |
@@ -390,17 +390,18 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 - L622 data `KEY_STORE`
 - L677 data `DD_LINK`
 - L678 data `DD_CLAIM`
-- L741 data `ECHO_STOP`
-- L777 data `SITE_SENT`
-- L798 data `TASK_VOICE`
-- L1114 data `GCATS`
-- L1326 script
-- L1337 data `DEC`
-- L1339 data `CHK`
-- L1386 data `FLOW`
-- L1444 style
-- L1451 script
-- functions (148): $@505, esc@506, clamp@507, sleep@508, rng@509, loadPreset@591, outs@595, remember@597, stage@600, status@601, parseOffline@605, typeOf@611, keys@623, saveKeys@624, ready@626, wait@627, callKey@628, extractJSON@645, b64@646, canSee@648, ask@649, askText@653, parseLive@656, ddLinks@679, kind@683, pageFacts@686, ddGather@693, ddLive@698, arr@709, ddOffline@717, add@719, cut@720, research@733, assignTasks@737, taskOf@739, echoKey@742, isEcho@744, dropEchoes@745, taskResults@747, spawn@751, snap@762, means@763, signal@764, word@765, applyEvent@768, pickPosters@769, influence@771, fill@774, siteThemes@788, siteCred@794, sayOnce@796, taskPost@799, offlinePosts@806, livePosts@815, runRound@836, offlineShock@857, liveShock@861, liveFail@864, run@870, renderQueue@902, drawSwarm@908, legendHTML@928, renderScrub@929, selectAgent@935, drawLines@941, drawGraph@957, tr@958, postHTML@974, renderFeed@976, stats@984, top@986, ddReportCtx@993, offlineReport@998, writeReport@1014, arr@1027, li@1031, renderReport@1032, renderDD@1040, chip@1041, host@1042, setMode@1059, siteSt@1066, wordsIn@1070, fetchHtml@1071, cleanUrl@1076, textOf@1085, digest@1086, uniq@1087, host@1094, useSite@1104, shrink@1109, renderShots@1110, shotNote@1111, guideCheck@1115, lineAt@1119, attrs@1120, firstIdx@1122, inner@1125, vis@1126, short@1127, guideSummary@1166, renderGuide@1167, renderAcc@1169, pdfSafe@1176, pesc@1177, tw@1178, buildPdf@1179, rgb@1181, newPage@1182, need@1183, txt@1184, wrap@1185, para@1186, rect@1187, line@1188, circ@1189, head@1190, lst@1216, reportName@1240, consistency@1251, cr@1253, renderWho@1265, whoChanged@1268, renderLog@1273, offlineAnswer@1276, renderAll@1291, audienceLabel@1294, aiName@1297, renderProv@1298, liveNote@1303, $@1329, esc@1330, load@1332, save@1333, usd@1336, closed@1342, hit@1343, guarantee@1344, evaluate@1346, priceNow@1370, renderCard@1371, renderFlow@1391, base@1397, owed@1398, renderLedger@1399, renderPrice@1424, renderAll@1439, on@1453
+- L742 data `ECHO_STOP`
+- L778 data `SITE_SENT`
+- L803 data `TASK_VOICE_OPEN`
+- L807 data `TASK_VOICE`
+- L1133 data `GCATS`
+- L1345 script
+- L1356 data `DEC`
+- L1358 data `CHK`
+- L1413 data `FLOW`
+- L1471 style
+- L1478 script
+- functions (151): $@505, esc@506, clamp@507, sleep@508, rng@509, loadPreset@591, outs@595, remember@597, stage@600, status@601, parseOffline@605, typeOf@611, keys@623, saveKeys@624, ready@626, wait@627, callKey@628, extractJSON@645, b64@646, canSee@648, ask@649, askText@653, parseLive@656, ddLinks@679, kind@683, pageFacts@686, ddGather@693, ddLive@698, arr@709, ddOffline@717, add@719, cut@720, research@734, assignTasks@738, taskOf@740, echoKey@743, isEcho@745, dropEchoes@746, taskResults@748, spawn@752, snap@763, means@764, signal@765, word@766, applyEvent@769, pickPosters@770, influence@772, fill@775, siteThemes@789, openTaskPost@794, siteCred@799, sayOnce@801, groundedResult@805, taskPost@808, offlinePosts@816, livePosts@825, runRound@846, offlineShock@869, liveShock@873, liveFail@876, run@882, renderQueue@914, drawSwarm@920, legendHTML@940, renderScrub@941, selectAgent@947, drawLines@953, drawGraph@969, tr@970, postHTML@986, renderFeed@988, stats@996, top@998, ddReportCtx@1005, offlineReport@1010, writeReport@1026, arr@1039, li@1043, renderReport@1044, renderDD@1052, chip@1053, host@1054, setMode@1071, siteSt@1078, wordsIn@1082, fetchHtml@1083, cleanUrl@1088, textOf@1097, outline@1100, digest@1105, uniq@1106, host@1113, useSite@1123, shrink@1128, renderShots@1129, shotNote@1130, guideCheck@1134, lineAt@1138, attrs@1139, firstIdx@1141, inner@1144, vis@1145, short@1146, guideSummary@1185, renderGuide@1186, renderAcc@1188, pdfSafe@1195, pesc@1196, tw@1197, buildPdf@1198, rgb@1200, newPage@1201, need@1202, txt@1203, wrap@1204, para@1205, rect@1206, line@1207, circ@1208, head@1209, lst@1235, reportName@1259, consistency@1270, cr@1272, renderWho@1284, whoChanged@1287, renderLog@1292, offlineAnswer@1295, renderAll@1310, audienceLabel@1313, aiName@1316, renderProv@1317, liveNote@1322, $@1348, esc@1349, load@1351, save@1352, usd@1355, closed@1361, hit@1362, guarantee@1363, evaluate@1365, priceNow@1397, renderCard@1398, renderFlow@1418, base@1424, owed@1425, renderLedger@1426, renderPrice@1451, renderAll@1466, on@1480
 ### `green-llm.html`
 - L10 style
 - L356 style
