@@ -230,6 +230,22 @@ dialog.sheet[open]{animation:up .45s cubic-bezier(.2,.8,.2,1)}
 .deliv b{font:900 46px/1 "Big Shoulders Display",sans-serif}
 .deliv span{color:var(--muted);font-size:14px}
 .awaiting{margin-top:14px;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;color:var(--muted);font-size:14px}
+.credit{margin-top:14px;font-size:13px;line-height:1.55;color:#C9CBE0;max-width:62ch}
+.credit a{color:#F7D98E;font-weight:700}
+.credit .free{display:inline-block;font:800 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#1A1203;background:linear-gradient(180deg,#F7D98E,#E0A93E);border-radius:5px;padding:5px 7px;margin-right:6px;vertical-align:1px}
+.csrc{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.csrc a{color:var(--gold)}
+.cacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.dispute{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--ink);background:rgba(232,184,92,.12);border-left:3px solid var(--gold)}
+.dispute b{color:var(--gold)}
+.tile.disp::after{content:"!";position:absolute;top:-5px;right:-5px;width:16px;height:16px;border-radius:50%;background:var(--gold);color:#1A1203;font:900 11px/16px "Instrument Sans",sans-serif;text-align:center}
+.fair-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fair-grid h3{font:800 20px/1.1 "Big Shoulders Display",sans-serif;text-transform:uppercase;margin-bottom:8px}
+.fair-grid p,.fair-grid li{color:var(--muted);font-size:14px;line-height:1.55}
+.fair-grid a{color:var(--gold);font-weight:700}
+.fair-grid ol{padding-left:18px;display:grid;gap:6px}
+.dlog{list-style:none;padding:0;display:grid;gap:8px}
+.dlog li{border-left:3px solid var(--gold);padding-left:10px}
 .cflag{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--ink);background:rgba(192,112,212,.14);border-left:3px solid var(--bad)}
 details.ev{margin-top:12px;font-size:13.5px}
 details.ev summary{cursor:pointer;color:var(--gold);font-weight:700;list-style:none}
@@ -351,6 +367,7 @@ footer a{color:var(--muted)}
       <a class="btn gold" href="#wall">See every verdict</a>
       <a class="btn ghost" id="pdfLink" href="#" target="_blank" rel="noopener">Latest audit PDF</a>
     </div>
+    <p class="credit"><span class="free">Free</span>No sign-up, no paywall. Audits prepared by Bhavin Maheshwari, Group CTO, planetAI LLP. <a href="#how">How a verdict is scored</a> · <a href="#fair">Corrections and disputes</a> · <a href="https://doi.org/10.5281/zenodo.23051176" target="_blank" rel="noopener">Method white paper</a></p>
     <div class="fresh" id="fresh" aria-label="Most recent releases assayed" hidden></div>
     <div class="status"><span class="dot" id="srcDot"></span><span id="srcText">Loading the ledger…</span></div>
   </div>
@@ -366,6 +383,7 @@ footer a{color:var(--muted)}
     <a href="#releases">Releases</a>
     <a href="#desk">Release desk</a>
     <a href="#how">Strike a hallmark</a>
+    <a href="#fair">Fair play</a>
     <a href="#watch">Watch</a>
   </div>
 </nav>
@@ -388,7 +406,7 @@ footer a{color:var(--muted)}
       <div class="head rv">
         <div class="kicker">Lab showdown</div>
         <h2>Whose gold is <em>real?</em></h2>
-        <p class="intro">A karat score out of 24: how much of each lab's promises survived testing. 24k means every claim delivered in full.</p>
+        <p class="intro">A karat score out of 24: how much of each lab's promises survived testing. 24k means every claim delivered in full. <a class="lnk" href="#how">How a karat is scored →</a></p>
       </div>
       <div class="labs" id="labGrid"></div>
     </div>
@@ -445,6 +463,21 @@ footer a{color:var(--muted)}
             <div class="kt"><span>0k marketing</span><span>12k</span><span>24k all real</span></div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="fair">
+    <div class="wrap">
+      <div class="head rv">
+        <div class="kicker">Fair play</div>
+        <h2>Corrections and <em>disputes</em></h2>
+        <p class="intro">A verdict is only as good as its working. Every one can be challenged, and every change is shown here.</p>
+      </div>
+      <div class="fair-grid">
+        <div class="panel rv"><h3>How we judge</h3><p>We compare the lab's own launch wording with independent measurements, at the settings the lab named where the source reports them. Each claim lists its source, date and numbers under <b>Evidence and sources</b>.</p></div>
+        <div class="panel rv d1"><h3>Dispute a verdict</h3><ol><li>Email <a href="mailto:maheshwari1382@gmail.com?subject=Assay%20verdict%20dispute">the Assay desk</a> with the claim's link and the evidence you think we missed.</li><li>The claim is tagged <b>Disputed</b> while we recheck it.</li><li>We publish the outcome here: verdict upheld, or corrected with the date and reason.</li></ol></div>
+        <div class="panel rv d2"><h3>Disputes and corrections</h3><ul class="dlog" id="dlog"></ul></div>
       </div>
     </div>
   </section>
@@ -600,19 +633,41 @@ function claimCard(sc, c, v, idx){
       <div class="lane"><div class="lab2"><span>Measured</span><b>${esc(phrase(c.metric, meas))}</b></div><div class="track"><i class="ms" style="--w:${wm.toFixed(1)}%;background:${VERDICTS[v.key].color}"></i></div>${wrong ? `<div class="wrongway">◂ It went the wrong way</div>` : ""}</div>
     </div>
     <div class="deliv"><b style="color:${VERDICTS[v.key].color}">${delivered}%</b><span>of the promise delivered</span></div>`;
-  } else race = `<div class="awaiting">Awaiting independent data. ${esc(v.note)}</div>`;
+  } else race = `<div class="awaiting">Awaiting independent data. ${esc(v.note)} Rechecked in every Monday audit.</div>`;
   return `<article class="cl" id="cl-${esc(sc.id)}-${idx}">
     <div class="stampbox">${stamp(v.key)}</div>
     <div class="ctext">${esc(c.text)}</div>${kind ? `<span class="tagk">${kind}</span>` : ""}
     ${race}
     ${v.flag ? `<div class="cflag">⚠ ${esc(v.flag)}</div>` : ""}
+    ${disputeNote(c)}
+    ${refs.length ? `<div class="csrc">Data: ${refs.slice(0, 2).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.publisher || s.label)}</a>, ${esc(fmtDate(s.date))}`).join(" · ")}</div>` : ""}
     ${(assayed || c.scopeNote || refs.length) ? `<details class="ev"><summary>Evidence and sources</summary><ul>
       ${assayed ? `<li>${esc(v.note)}</li>` : ""}
       ${c.ref ? `<li>Reference: ${esc(c.ref.baseline)} → ${esc(c.ref.candidate)} ${esc(c.ref.unit || "")}${c.ref.note ? ". " + esc(c.ref.note) : ""}</li>` : ""}
       ${c.scopeNote ? `<li>${esc(c.scopeNote)}</li>` : ""}
       ${refs.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>, ${esc(s.publisher)}, ${esc(fmtDate(s.date))}</li>`).join("")}
     </ul></details>` : ""}
+    <div class="cacts"><button class="mini" data-clink="${esc(sc.id)}" data-ci="${idx}">Copy link</button><button class="mini" data-cite="${esc(sc.id)}" data-ci="${idx}">Cite this verdict</button></div>
   </article>`;
+}
+
+/* Disputes: a claim may carry dispute:{status:"open"|"upheld"|"corrected", date, by, note} in the Assay repo */
+const DSTAT = { open:"Disputed, under review", upheld:"Disputed, verdict upheld", corrected:"Corrected" };
+function disputeNote(c){
+  const d = c.dispute; if(!d) return "";
+  return `<div class="dispute"><b>${esc(DSTAT[d.status] || "Disputed")}</b>${d.date ? " · " + esc(fmtDate(d.date)) : ""}${d.by ? " · raised by " + esc(d.by) : ""}${d.note ? ". " + esc(d.note) : ""}</div>`;
+}
+function renderFair(){
+  const items = S.flatMap(s => s.rows.map((r, i) => ({ s, r, i }))).filter(x => x.r.c.dispute)
+    .sort((a, b) => String(b.r.c.dispute.date || "").localeCompare(String(a.r.c.dispute.date || "")));
+  $("dlog").innerHTML = items.length ? items.map(x => `<li><a class="lnk" href="#claim-${esc(x.s.sc.id)}-${x.i}">${esc(shortName(x.s.sc.title))}</a>: ${esc(x.r.c.text)}<br>${esc(DSTAT[x.r.c.dispute.status] || "Disputed")}${x.r.c.dispute.date ? ", " + esc(fmtDate(x.r.c.dispute.date)) : ""}</li>`).join("")
+    : `<li>No disputes or corrections recorded yet.</li>`;
+}
+const claimURL = (id, i) => location.origin + location.pathname + "#claim-" + id + "-" + i;
+function citation(id, i){
+  const s = S.find(x => x.sc.id === id); if(!s || !s.rows[i]) return "";
+  const { c, v } = s.rows[i], pct = isFinite(v.ratio) && v.point >= 0 ? `, ${Math.round(Math.min(v.ratio, 1) * 100)}% of the promise delivered` : "";
+  return `Assay (planetAI LLP). "${c.text}" ${VERDICTS[v.key].label}${pct}. ${shortName(s.sc.title)}, ${s.sc.vendor}, released ${fmtDate(s.sc.released)}. ${claimURL(id, i)}`;
 }
 
 /* ---------- State ---------- */
@@ -686,7 +741,7 @@ function renderWall(){
   let d = 0;
   $("wallGrid").innerHTML = S.map(s => `<div class="wrow">
       <button class="wname" data-open="${esc(s.sc.id)}"><span class="mk">${s.k === null ? "–" : s.k + "K"}</span><span>${esc(shortName(s.sc.title))}<small>${esc(s.sc.vendor)} · ${esc(fmtDate(s.sc.released))}</small></span></button>
-      <div class="tiles">${s.rows.map((r, i) => `<button class="tile ${r.v.key === "noref" ? "noref" : ""} ${FILTER !== "all" && r.v.key !== FILTER ? "dim" : ""}" style="${r.v.key === "noref" ? "" : "background:" + VERDICTS[r.v.key].color + ";"}transition-delay:${(d++ * 0.018).toFixed(3)}s" data-open="${esc(s.sc.id)}" data-claim="${i}" title="${esc(VERDICTS[r.v.key].label)}: ${esc(r.c.text)}" aria-label="${esc(VERDICTS[r.v.key].label)}: ${esc(r.c.text)}">${GLYPH[r.v.key]}</button>`).join("")}</div>
+      <div class="tiles">${s.rows.map((r, i) => `<button class="tile ${r.v.key === "noref" ? "noref" : ""} ${r.c.dispute ? "disp" : ""} ${FILTER !== "all" && r.v.key !== FILTER ? "dim" : ""}" style="${r.v.key === "noref" ? "" : "background:" + VERDICTS[r.v.key].color + ";"}transition-delay:${(d++ * 0.018).toFixed(3)}s" data-open="${esc(s.sc.id)}" data-claim="${i}" title="${esc(VERDICTS[r.v.key].label)}: ${esc(r.c.text)}" aria-label="${esc(VERDICTS[r.v.key].label)}: ${esc(r.c.text)}">${GLYPH[r.v.key]}</button>`).join("")}</div>
     </div>`).join("");
 }
 function strip3(n, tot){ return `<div class="bars3" aria-hidden="true">${ORDER.filter(k => n[k]).map(k => `<i style="width:${n[k] / tot * 100}%;background:${VERDICTS[k].color}"></i>`).join("")}</div>`; }
@@ -729,7 +784,7 @@ function openSheet(id, claim){
     <div style="display:flex;gap:16px;flex-wrap:wrap"><button class="lnk" data-more>Read the full summary</button>${vs ? `<a class="lnk" href="${esc(vs.url)}" target="_blank" rel="noopener">Vendor announcement ↗</a>` : ""}</div>
     <div class="claims">${s.rows.map((r, i) => claimCard(sc, r.c, r.v, i)).join("")}</div>`;
   if(typeof sheet.showModal === "function"){ if(!sheet.open) sheet.showModal(); } else sheet.setAttribute("open", "");
-  if(location.hash !== "#rel-" + id) history.replaceState(null, "", "#rel-" + id);
+  if(location.hash !== "#rel-" + id && !/^#claim-/.test(location.hash)) history.replaceState(null, "", "#rel-" + id);
   const box = $("shIn"); box.scrollTop = 0;
   requestAnimationFrame(() => {
     fillRings(box);
@@ -740,7 +795,7 @@ function openSheet(id, claim){
   });
 }
 function closeSheet(){ if(sheet.open){ if(typeof sheet.close === "function") sheet.close(); else sheet.removeAttribute("open"); } }
-sheet.addEventListener("close", () => { if(/^#rel-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); });
+sheet.addEventListener("close", () => { if(/^#(rel|claim)-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); });
 sheet.addEventListener("click", e => { if(e.target === sheet) closeSheet(); });
 
 /* ---------- Scroll reveals ---------- */
@@ -903,9 +958,18 @@ function focusPost(){
   const el = document.getElementById("post-" + m[1]); if(!el) return;
   el.classList.add("in"); el.scrollIntoView({ block:"center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2400);
 }
-function focusRelease(){ const m = location.hash.match(/^#rel-(.+)$/); if(m && S.some(s => s.sc.id === m[1]) && !sheet.open) openSheet(m[1]); }
+function focusRelease(){
+  const c = location.hash.match(/^#claim-(.+)-(\d+)$/);
+  if(c && S.some(s => s.sc.id === c[1])){ openSheet(c[1], +c[2]); history.replaceState(null, "", "#claim-" + c[1] + "-" + c[2]); return; }
+  const m = location.hash.match(/^#rel-(.+)$/); if(m && S.some(s => s.sc.id === m[1]) && !sheet.open) openSheet(m[1]);
+}
 document.addEventListener("click", async e => {
   if(e.target.id === "deskToggle"){ DESK_ALL = !DESK_ALL; renderDesk(); return; }
+  const q = e.target.closest("[data-clink],[data-cite]");
+  if(q){ const id = q.dataset.clink || q.dataset.cite, i = +q.dataset.ci, lab = q.textContent;
+    const txt = q.dataset.clink ? claimURL(id, i) : citation(id, i);
+    try{ await navigator.clipboard.writeText(txt); q.textContent = "Copied"; } catch(err){ q.textContent = "Copy failed"; }
+    setTimeout(() => q.textContent = lab, 1800); return; }
   const b = e.target.closest("[data-copy]"); if(!b) return;
   const p = DESK.posts.find(x => x.id === b.dataset.copy); if(!p) return;
   try{ await navigator.clipboard.writeText(p.share); b.textContent = "Copied"; }
@@ -942,7 +1006,7 @@ function setSource(live){
   $("srcText").textContent = live ? "Live from the Assay repository · checked daily" : "Showing the " + fmtDate(SNAPSHOT.latest.generatedAt) + " snapshot · live data unavailable";
 }
 function renderAll(first){
-  score(); renderCrucible(); renderFresh(); renderTicker(); renderWall(); renderLabs(); renderRail(); renderWatch(); renderDesk();
+  score(); renderCrucible(); renderFresh(); renderTicker(); renderWall(); renderLabs(); renderRail(); renderWatch(); renderDesk(); renderFair();
   observe(document);
   if(!first && $("wallGrid")) io ? io.observe($("wallGrid")) : $("wallGrid").classList.add("in");
 }
