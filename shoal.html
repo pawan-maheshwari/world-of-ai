@@ -583,7 +583,7 @@ const PRESETS=[
 const LIVE_KEY='shoal.v1';
 const state={agents:[],posts:[],snaps:[],events:[],queue:[],idea:null,live:false,running:false,stop:false,view:0,sel:-1,report:null,seed:1,cons:null,mode:'offline'};
 /* read-only handle for the Results as a Service layer below */
-window.SHOAL={state,ROLES,word,mode:()=>mode,site:()=>site,seedWords:()=>($('#seed').value.trim().match(/\S+/g)||[]).length};
+window.SHOAL={state,ROLES,word,taskResults:()=>taskResults(),mode:()=>mode,site:()=>site,seedWords:()=>($('#seed').value.trim().match(/\S+/g)||[]).length};
 let sample=null;
 
 /* ---------- controls ---------- */
@@ -604,12 +604,12 @@ function status(t){$('#status').textContent=t}
 const STOP=new Set('about after again also among because before being between could every first from have into just like more most much only other over same some such than that their them then there these they this those through under until very what when where which while with would your their will need needs offers owners partner pays based using order orders existing'.split(' '));
 function parseOffline(seed,market){
  const nm=(seed.split(':')[0]||'').trim();const name=nm&&nm.length<32?nm:seed.split(/\s+/).slice(0,3).join(' ');
- const pm=seed.match(/(R|₹|\$|£|€|USD|ZAR|INR)\s?\d[\d,.]*(\s*(per|\/)\s*\w+(\s+per\s+\w+)?)?/i);
+ const pm=seed.match(/((?<![A-Za-z])R|₹|\$|£|€|USD|ZAR|INR)\s?\d[\d,.]*(\s*(per|\/)\s*\w+(\s+per\s+\w+)?)?/i);
  const words=(seed.toLowerCase().match(/[a-z][a-z-]{4,}/g)||[]).filter(w=>!STOP.has(w)&&!name.toLowerCase().includes(w));
  const f={};words.forEach(w=>f[w]=(f[w]||0)+1);
  const kw=Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,10).map(e=>e[0]);
  const typeOf=w=>/compet|rival|incumb|vendor|rep/.test(w)?'competitor':/whole|partner|distrib|integrat|channel/.test(w)?'partner':/licen|complian|regul|safety|data/.test(w)?'regulator':/owner|shop|user|nurse|hospital|shopper|customer|household/.test(w)?'customer':'concept';
- return{name,summary:seed.slice(0,180),kw:kw.length?kw:['this market'],price:pm?pm[0]:'this price',market,
+ return{name,summary:seed.slice(0,180),kw:kw.length?kw:['this market'],price:pm?pm[0]:'',market,
   entities:kw.map(w=>({name:w,type:typeOf(w)})),relations:[],segments:{},assumptions:['Target users feel the pain strongly enough to switch','Customers will pay the stated price','A channel exists to reach users cheaply']}}
 
 /* ---------- live calls ---------- */
@@ -688,15 +688,15 @@ function pageFacts(html,url){const d=new DOMParser().parseFromString(html,'text/
  const body=raw.replace(/\s+/g,' ').trim(),sents=raw.split(/(?<=[.!?])\s+|\n+/).map(x=>x.replace(/\s+/g,' ')).map(s=>s.trim()).filter(s=>s.length>25&&s.length<220);
  const ingr=((body.match(/\b(?:ingredients?|key actives?|made with|materials?|composition)\b\s*[:\-–]?\s*([^.]{15,260})/i)||[])[1]||'').trim();
  return{url,heads:[...new Set([...d.querySelectorAll('h1,h2,h3')].map(textOf).filter(t=>t&&t.length<80))].slice(0,10),
-  claims:[...new Set(sents.filter(s=>DD_CLAIM.test(s)))].slice(0,6),ingr,prices:[...new Set(body.match(/(?:₹|\$|£|€|R|AED|USD|INR|ZAR)\s?\d[\d,.]*/g)||[])].slice(0,6),
-  text:body.slice(0,1400),words:body.split(' ').filter(Boolean).length}}
+  claims:[...new Set(sents.filter(s=>DD_CLAIM.test(s)))].slice(0,6),ingr,prices:[...new Set(body.match(/(?:₹|\$|£|€|(?<![A-Za-z])R|AED|USD|INR|ZAR)\s?\d[\d,.]*/g)||[])].slice(0,6),
+  text:outline(d,2400),words:body.split(' ').filter(Boolean).length}}
 async function ddGather(){if(mode!=='site'||!site.html)return[];const pages=[pageFacts(site.html,site.url||'')];
  if(!/^https?:/.test(site.url||''))return pages;const links=ddLinks(site.html,site.url);if(!links.length)return pages;
  status(`Reading ${links.length} more page${links.length>1?'s':''} of the site: ${links.map(l=>l.lab||new URL(l.url).pathname).join(', ')}…`);
  const got=await Promise.all(links.map(async l=>{try{return pageFacts(await fetchHtml(l.url),l.url)}catch(e){return null}}));
  got.forEach(g=>{if(g&&g.words>40)pages.push(g)});return pages}
 async function ddLive(pages){const I=state.idea;
- const pg=pages.map((p,i)=>`PAGE ${i+1} ${p.url}\nHeadlines: ${p.heads.join(' / ')}\nPrices: ${p.prices.join(', ')||'none'}\nClaims: ${p.claims.join(' | ')||'none'}\n${p.ingr?'Ingredients or materials: '+p.ingr+'\n':''}Text: ${p.text.slice(0,i?700:1100)}`).join('\n\n');
+ const pg=pages.map((p,i)=>`PAGE ${i+1} ${p.url}\nHeadlines: ${p.heads.join(' / ')}\nPrices: ${p.prices.join(', ')||'none'}\nClaims: ${p.claims.join(' | ')||'none'}\n${p.ingr?'Ingredients or materials: '+p.ingr+'\n':''}Text, start of each section: ${p.text.slice(0,i?900:2400)}`).join('\n\n');
  const v=await ask(`You are Shoal's ResearchAgent. Before any audience reacts, do due diligence on this ${mode==='site'?'website':'startup idea'} the way a product analyst and a UX researcher would.
 ${mode==='site'?'Pages read from the site:\n'+pg:'Brief:\n"""'+$('#seed').value.trim().slice(0,2500)+'"""'}
 Market: ${I.market||'unspecified'}. Product: ${I.name}: ${I.summary}
@@ -721,6 +721,7 @@ function ddOffline(pages){const I=state.idea,claims=[...new Set(pages.flatMap(p=
  if(mode==='site'){
   add('cust','clear offer',`Say what ${I.name} offers, and to whom, after the first screen`,'The offer fits in one sentence',`the first screen told me what ${I.name} offers and who it's for`,`after the first screen I still couldn't say what ${I.name} gives me`);
   if(prices.length)add('main','price clarity',`Work out what you'd pay (${prices[0]}) and what that includes`,'Total cost and contents are clear before checkout',`${prices[0]} is shown and I could see what it includes`,`I found ${prices[0]} but not what it includes or the final total`);
+  else if(site.facts&&site.facts.free)add('main','free offer','Check what "free" covers and what you give in return','The page says what is free and whether sign-up or data is needed','the page says it is free and what that covers','the page says free but not what that covers');
   else add('main','price hidden','Find the price before committing','A price, or "free", is stated before sign-up','the cost was clear before I committed','I couldn\'t find a price anywhere before signing up');
   claims.slice(0,2).forEach((c,i)=>add(i?'media':'cust','claim proof',`Check the claim “${cut(c,90)}”`,'The site shows evidence for it',`the site backs “${cut(c,60)}” with something I can check`,`nothing on the site backs “${cut(c,60)}”`));
   if(ingr)add('main','ingredients',`Read the ingredients or materials (${cut(ingr,80)})`,'It is clear what is in it and why it matters',`the list (${cut(ingr,50)}) is clear and explains why each matters`,`the list (${cut(ingr,50)}) names things but never says why they matter to me`);
@@ -771,7 +772,7 @@ function pickPosters(agents,r){const k=clamp(Math.round(agents.length*.18),6,14)
 function influence(agents,recent,r){if(!recent.length)return;const tot=recent.reduce((s,p)=>s+p.w,0);
  agents.forEach(a=>{let d=0;for(let k=0;k<3;k++){let x=r()*tot,p=recent[0];for(const q of recent){x-=q.w;if(x<=0){p=q;break}}if(p.a===a.i)continue;const diff=p.s-a.stance;if(Math.abs(diff)<.3+a.open*.5)d+=.1*a.open*diff;if(p.k)d+=.035*a.open*p.k*(p.c??.6)}a.stance=clamp(a.stance+d,-1,1)})}
 
-function fill(t,role){const I=state.idea;return t.replace(/\{idea\}/g,I.name).replace(/\{kw\}/g,I.kw[Math.floor(Math.random()*Math.min(3,I.kw.length))]).replace(/\{price\}/g,I.price)}
+function fill(t,role){const I=state.idea;return t.replace(/\{idea\}/g,I.name).replace(/\{kw\}/g,I.kw[Math.floor(Math.random()*Math.min(3,I.kw.length))]).replace(/\{price\}/g,I.price||'this price')}
 /* Offline site voices: several wordings per theme, and themes that would contradict the page are dropped
    (no "price is visible" when no price was found, no "clear contact details" when none were). */
 const SITE_SENT={
@@ -790,19 +791,28 @@ function siteThemes(){const F=site.facts||{},pos=['clear offer','easy sign-up'],
  if(F.price)pos.push('fair price');else neg.push('price hidden');
  if(!F.contact)neg.push('weak trust signals');else if(!F.reviews)neg.push('weak proof');
  return{pos,neg}}
+function openTaskPost(a,band,r,t){lc=x=>x.charAt(0).toLowerCase()+x.slice(1);const vs=TASK_VOICE_OPEN[band],v=vs[Math.floor(r()*vs.length)];
+ const text=v.replace('{s}',lc(t.scenario)).replace('{S}',t.scenario).replace('{succ}',lc(t.success).replace(/\.$/,''));
+ const theme=t.theme||t.scenario.split(' ').slice(0,4).join(' ').toLowerCase();
+ return{a:a.i,text,reply:null,kind:band==='pos'?'support':'objection',theme,task:t.id,result:'unclear',plat:r()<.7?'pulse':'forum',shift:(band==='pos'?1:-1)*.02,wt:a.stance>.2,fr:band==='neg'?theme:'',src:'tpl',cred:.3}}
 /* how well an objection or pull is backed by what the page shows: grounded points persuade more */
 function siteCred(theme){const F=site.facts;if(!F)return .6;
  return({'price hidden':F.price?.2:1,'fair price':F.price?1:.2,'weak trust signals':F.contact?.3:1,'looks trustworthy':F.contact?1:.3,'weak proof':F.reviews?.3:1})[theme]??.6}
 function sayOnce(theme,r){const vs=SITE_SENT[theme];state.said=state.said||{};const used=state.said;
  const free=vs.map((v,i)=>i).filter(i=>!used[theme+i]);const i=free.length?free[Math.floor(r()*free.length)]:Math.floor(r()*vs.length);used[theme+i]=1;return fill(vs[i])}
+const TASK_VOICE_OPEN={pos:['{S}: I\'d give it a chance, but from the page text alone I couldn\'t confirm that {succ}.','Tried to {s}. Promising, though I couldn\'t confirm that {succ}.'],neg:['{S}: I couldn\'t confirm that {succ}, so I\'d hold off.','Tried to {s}, and couldn\'t confirm that {succ}. Not convinced yet.']};
+/* Page facts Shoal checked itself: only these tasks may pass or fail without a live AI reading the page */
+function groundedResult(t){const F=site.facts;if(!F||mode!=='site')return null;
+ if(t.theme==='price hidden')return F.price||F.free?'pass':'fail';if(t.theme==='free offer')return F.free?'pass':null;return null}
 const TASK_VOICE={pos:['Tried to {s}: {ok}.','{S}? Done, and {ok}.','Went through it ({s}) and {ok}.'],neg:['Tried to {s}, but {miss}.','{S}? I stopped there: {miss}.','Went through it ({s}) and {miss}. That is where I would drop off.']};
 function taskPost(a,band,r){let t=taskOf(a);state.said=state.said||{};const fresh=x=>[0,1,2].some(i=>!state.said[x.id+band+i]);
- if(!fresh(t)){const alt=state.dd.tasks.filter(fresh);if(alt.length)t=alt[Math.floor(r()*alt.length)]}const lc=x=>x.charAt(0).toLowerCase()+x.slice(1);
+ if(!fresh(t)){const alt=state.dd.tasks.filter(fresh);if(alt.length)t=alt[Math.floor(r()*alt.length)]}
+ const g=groundedResult(t);if(!g)return openTaskPost(a,band,r,t);band=g==='pass'?'pos':'neg';const lc=x=>x.charAt(0).toLowerCase()+x.slice(1);
  const ok=t.ok||'that held up ('+lc(t.success).replace(/\.$/,'')+')',miss=t.miss||'I couldn\'t confirm that '+lc(t.success).replace(/\.$/,'');
  const vs=TASK_VOICE[band];state.said=state.said||{};const key=t.id+band,free=vs.map((v,i)=>i).filter(i=>!state.said[key+i]);const i=free.length?free[Math.floor(r()*free.length)]:Math.floor(r()*vs.length);state.said[key+i]=1;
  const text=vs[i].replace('{s}',lc(t.scenario)).replace('{S}',t.scenario).replace('{ok}',ok).replace('{miss}',miss);
  const theme=t.theme||t.scenario.split(' ').slice(0,4).join(' ').toLowerCase(),c=mode==='site'?siteCred(theme):.6;
- return{a:a.i,text,reply:null,kind:band==='pos'?'support':'objection',theme,task:t.id,result:band==='pos'?'pass':'fail',plat:r()<.7?'pulse':'forum',shift:(band==='pos'?1:-1)*.05*c,wt:a.stance>.2,fr:band==='neg'?theme:'',src:'tpl',cred:c}}
+ return{a:a.i,text,reply:null,kind:band==='pos'?'support':'objection',theme,task:t.id,result:g,plat:r()<.7?'pulse':'forum',shift:(band==='pos'?1:-1)*.05*c,wt:a.stance>.2,fr:band==='neg'?theme:'',src:'tpl',cred:c}}
 function offlinePosts(batch,round,r){
  if(state.dd&&(mode==='site'||state.dd.src==='live')&&batch.every(a=>taskOf(a)))return batch.map(a=>taskPost(a,a.stance>.15?'pos':a.stance<-.15?'neg':(r()<.5?'pos':'neg'),r));
  if(mode==='site'){const TH=siteThemes();return batch.map(a=>{const band=a.stance>.15?'pos':a.stance<-.15?'neg':(r()<.5?'pos':'neg');const th=TH[band],theme=th[Math.floor(r()*th.length)];const c=siteCred(theme);
@@ -845,7 +855,9 @@ async function runRound(r){
  let made=[];
  if(state.live){for(let i=0;i<batch.length&&state.live;i+=6){const part=batch.slice(i,i+6);
    try{const got=await livePosts(part,round,news);if(!got.length)throw{code:'empty',message:'no posts returned'};made.push(...got);
-    const done=new Set(got.map(m=>m.a)),miss=part.filter(a=>!done.has(a.i));if(miss.length)made.push(...offlinePosts(miss,round,rand))}
+    const done=new Set(got.map(m=>m.a));let miss=part.filter(a=>!done.has(a.i));
+    if(miss.length){try{const again=await livePosts(miss,round,news);made.push(...again);const d2=new Set(again.map(m=>m.a));miss=miss.filter(a=>!d2.has(a.i))}catch(e){}}
+    if(miss.length)made.push(...offlinePosts(miss,round,rand))}
    catch(e){liveFail(e);made.push(...offlinePosts(part,round,rand));if(e&&e.code==='rate_limited')break}}
   made=dropEchoes(made);/* a repeated live post is replaced by that agent's own task voice, and counted */
   if(made.length<batch.length){const done=new Set(made.map(m=>m.a));made.push(...offlinePosts(batch.filter(a=>!done.has(a.i)),round,rand))}}
@@ -1083,23 +1095,30 @@ $('#siteUrl').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#readSite'
 $('#useHtml').onclick=()=>{const h=$('#siteHtml').value;if(h.trim().length<50){siteSt('Paste the full page HTML first.',1);$('#siteHtml').focus();return}useSite(h,cleanUrl($('#siteUrl').value)||'')};
 $('#htmlFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#siteHtml').value=String(r.result);useSite(String(r.result),cleanUrl($('#siteUrl').value)||f.name)};r.readAsText(f);e.target.value=''};
 function textOf(el){return(el?.textContent||'').replace(/\s+/g,' ').trim()}
+/* Whole-page reading: the start of every section, not just the first screen, so a long single-page site
+   (method, policies, feeds further down) is judged on what it actually shows. */
+function outline(d,budget,lv){lv=lv||2;const h=(d.body?d.body.innerHTML:'').replace(lv===2?/<h[12]\b[^>]*>/gi:/<h[1-3]\b[^>]*>/gi,'\u0001').replace(/<\/(h[1-6]|p|li|div|section|td|dd|dt|blockquote)>|<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&[a-z#0-9]+;/gi,' ');
+ const parts=h.split('\u0001').map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x.length>2);
+ if(parts.length<3)return lv===2?outline(d,budget,3):parts.join(' ').slice(0,budget);
+ const per=Math.max(140,Math.floor(budget/parts.length)),cut=x=>x.length>per?x.slice(0,per-1).replace(/\s+\S*$/,'')+'…':x;
+ return parts.map(cut).join(' ¶ ').slice(0,budget)}
 function digest(html,url){const d=new DOMParser().parseFromString(html,'text/html');d.querySelectorAll('script,style,noscript,template,svg').forEach(n=>n.remove());
  const uniq=a=>[...new Set(a.filter(Boolean))];const meta=n=>d.querySelector(`meta[name="${n}"],meta[property="${n}"]`)?.getAttribute('content')||'';
  const title=textOf(d.querySelector('title'))||meta('og:title');const desc=meta('description')||meta('og:description');
  const heads=uniq([...d.querySelectorAll('h1,h2,h3')].map(textOf)).slice(0,14);
  const ctas=uniq([...d.querySelectorAll('button,input[type=submit],a[class*=btn],a[class*=button],a[role=button],[class*=cta] a')].map(e=>textOf(e)||e.getAttribute('value')||e.getAttribute('aria-label')||'')).filter(t=>t.length<40).slice(0,12);
- const body=textOf(d.body);const prices=uniq(body.match(/(?:₹|\$|£|€|R|AED|USD|INR|ZAR)\s?\d[\d,.]*(?:\s*(?:\/|per)\s*\w+)?/g)||[]).slice(0,8);
+ const body=textOf(d.body);const prices=uniq(body.match(/(?:₹|\$|£|€|(?<![A-Za-z])R|AED|USD|INR|ZAR)\s?\d[\d,.]*(?:\s*(?:\/|per)\s*\w+)?/g)||[]).slice(0,8);
  const forms=[...d.querySelectorAll('form')].map(f=>[...f.querySelectorAll('input,select,textarea')].filter(i=>!/hidden|submit|button/.test(i.type)).map(i=>i.getAttribute('name')||i.getAttribute('placeholder')||i.type).join(', ')).filter(Boolean).slice(0,4);
  const nav=uniq([...d.querySelectorAll('nav a,header a')].map(textOf)).filter(t=>t.length<30).slice(0,12);
  const host=(()=>{try{return new URL(url).hostname.replace(/^www\./,'')}catch(e){return''}})();
- const name=(title.split(/[|\-–—:]/)[0]||host||'This website').trim().slice(0,40);
+ const name=(title.split(/[|\-–—:·•]/)[0]||host||'This website').trim().slice(0,40);
  const words=body.split(' ').filter(Boolean).length;
  /* facts are read from text with a space between elements, so 'About us' + 'Founded by' don't fuse into one word */
  const spaced=(d.body?d.body.innerHTML:'').replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/\s+/g,' ');
- const facts={price:prices.length>0,contact:/[\w.+-]+@[\w-]+\.[\w.]+|\+?\d[\d\s-]{8,}\d|\b(address|whatsapp|call us|contact us)\b/i.test(spaced),
-  reviews:/\b(reviews?|testimonials?|rated|ratings?|trusted by|case stud(y|ies))\b|★/i.test(spaced),team:/\b(meet the team|our founders?|founded by|about us|who we are|leadership team)\b/i.test(spaced),
+ const facts={price:prices.length>0,contact:/[\w.+-]+@[\w-]+\.[\w.]+|\+\d{1,3}[\s-]?\(?\d[\d\s-]{7,}\d|\b0\d{2,4}[\s-]\d{3,4}[\s-]\d{3,4}\b|\b(address|whatsapp|call us|contact us)\b/i.test(spaced)||!!d.querySelector('a[href^="mailto:"],a[href^="tel:"]'),
+  reviews:/\b(reviews?|testimonials?|rated \d|ratings?|trusted by|case stud(y|ies))\b|\d(\.\d)?\s?★|★{3,}/i.test(spaced),free:/\b(free to (use|read|try)|it'?s free|free plan|no sign-?up|no paywall|free forever)\b|\bfree\b(?!\s*(from|of)\b)/i.test(spaced),team:/\b(meet the team|our founders?|founded by|about us|who we are|leadership team)\b/i.test(spaced),
   thin:words<250||/^(loading|please wait)/i.test(body.slice(0,60))};
- const lines=[`${name}: website${url?' at '+url:''}.`,title&&`Page title: ${title}`,desc&&`Description: ${desc}`,heads.length&&`Headlines: ${heads.join(' / ')}`,ctas.length&&`Calls to action: ${ctas.join(' / ')}`,prices.length&&`Prices shown: ${prices.join(', ')}`,forms.length&&`Forms ask for: ${forms.join(' | ')}`,nav.length&&`Navigation: ${nav.join(' / ')}`,`About ${words} words on the page.`,`Page text (start): ${body.slice(0,1100)}`].filter(Boolean);
+ const lines=[`${name}: website${url?' at '+url:''}.`,title&&`Page title: ${title}`,desc&&`Description: ${desc}`,heads.length&&`Headlines: ${heads.join(' / ')}`,ctas.length&&`Calls to action: ${ctas.join(' / ')}`,prices.length&&`Prices shown: ${prices.join(', ')}`,forms.length&&`Forms ask for: ${forms.join(' | ')}`,nav.length&&`Navigation: ${nav.join(' / ')}`,`About ${words} words on the page.`,`Page sections (start of each): ${outline(d,2600)}`].filter(Boolean);
  return{name,text:lines.join('\n'),facts,words}}
 function useSite(html,url){site.html=html;site.url=url;if(/^https?:/.test(url))$('#siteUrl').value=url;const dg=digest(html,url);site.name=dg.name;site.facts=dg.facts;site.words=dg.words;$('#seed').value=dg.text;
  site.findings=guideCheck(html,url);const n=site.findings.cats.reduce((s,c)=>s+c.issues.length,0);
@@ -1277,7 +1296,7 @@ function offlineAnswer(a,q){const S=state.report?state.report.S:stats();const I=
  if(!a){const o=S.obj[0],b=ROLES.filter(r=>r.w).sort((x,y)=>S.m[y.id]-S.m[x.id])[0];return`Signal ${S.sig}/100. The warmest group is ${b.name.toLowerCase()}. The loudest objection is ${o?o.theme+' (raised by '+o.who+')':'unclear'}. ${o&&EXP[o.theme]?'Next test: '+EXP[o.theme]:''}`}
  const neg=THEMES[a.role].neg[a.i%THEMES[a.role].neg.length],pos=THEMES[a.role].pos[a.i%THEMES[a.role].pos.length];
  const mine=state.posts.filter(p=>p.a===a.i).map(p=>p.theme);const worry=mine.find(t=>THEMES[a.role].neg.includes(t))||neg;
- if(/price|pay|cost/i.test(q))return a.stance>.15?`${I.price} is fine if it works as promised. I'd pay it for three months and then judge.`:`At ${I.price} I'm not convinced. Show me a saving bigger than the fee in the first month.`;
+ if(/price|pay|cost/i.test(q))return a.stance>.15?`${I.price||'The price'} is fine if it works as promised. I'd pay it for three months and then judge.`:`At ${I.price||'that price'} I'm not convinced. Show me a saving bigger than the fee in the first month.`;
  return `I'm ${word(a.stance).toLowerCase()}. ${a.stance>0?'What I like: '+pos+'.':'My main concern is '+worry+'.'} ${EXP[worry]?'What would move me: '+EXP[worry].replace(/^./,c=>c.toLowerCase()):''}`}
 $('#askF').onsubmit=async e=>{e.preventDefault();const q=$('#askI').value.trim();if(!q||!state.agents.length)return;const k=$('#who').value;const a=k==='report'?null:state.agents[+k];
  const L=chats[k]=chats[k]||[];L.push({me:1,t:q});$('#askI').value='';const ans={t:'…'};L.push(ans);renderLog();
@@ -1355,7 +1374,15 @@ function evaluate(){const st=SH.state;if(!st.report||!st.cons||!st.agents.length
   {k:'Every group heard',ok:heard.length===paying.length,got:heard.length+' of '+paying.length+' paying groups posted',need:'all '+paying.length+' groups post at least once'},
   {k:'Stable signal',ok:range<=15,got:'8 reruns span '+range+' points ('+min+' to '+max+')',need:'15 points or less'},
   {k:'Actionable',ok:rounds>=3&&R.objections.length>=2&&R.experiments.length>=2&&nt>=5,got:rounds+' rounds, '+nt+' tasks in the test plan, '+R.objections.length+' objections, '+R.experiments.length+' tests',need:'3 rounds, a test plan of 5 tasks, 2 objections and 2 tests or more'}];
- const di=min>=55?0:sig>=50?1:max>=45?2:3;
+ /* The decision starts from the signal band, but failed test tasks and named objections can only make it more
+    cautious: a "Ship it" needs a clear signal across all reruns AND no test task that more agents failed than passed. */
+ const sigDi=min>=55?0:sig>=50?1:max>=45?2:3;
+ const TR=SH.taskResults?SH.taskResults():{},T=(st.dd&&st.dd.tasks)||[];
+ const tried=T.filter(t=>TR[t.id]&&(TR[t.id].pass+TR[t.id].fail)>0),failed=tried.filter(t=>TR[t.id].fail>TR[t.id].pass);
+ const failDi=!failed.length?0:failed.length>=2&&failed.length*2>=tried.length?2:1;
+ const objDi=sigDi===0&&R.objections.length&&!tried.length?1:0;
+ const di=Math.max(sigDi,failDi,objDi);
+ const why=[`signal ${sig} (reruns ${min} to ${max})`,tried.length?`${failed.length} of ${tried.length} checked test tasks failed${failed.length?' ('+failed.map(t=>t.id).join(', ')+')':''}`:'no test task was checked either way',T.length>tried.length?`${T.length-tried.length} task${T.length-tried.length>1?'s':''} unclear`:''].filter(Boolean).join('; ');
  const obj=R.objections[0]?String(R.objections[0].point):'';
  const warm=paying.slice().sort((a,b)=>S.m[b.id]-S.m[a.id])[0];
  const preds=[
@@ -1365,14 +1392,14 @@ function evaluate(){const st=SH.state;if(!st.report||!st.cons||!st.agents.length
    :{t:sig>=50?'Real interest will beat the target you set before testing.':'Real interest will fall short of the target you set before testing.',how:'Set a target first, for example sign-ups from a landing page in one week, then run it.'}];
  const subject=mode==='site'?String((SH.site().url||st.idea.name||'Website')).replace(/^https?:\/\//,'').replace(/\/$/,''):String(st.idea.name||'Idea');
  return{key:st.seed+':'+rounds+':'+st.events.length,date:new Date().toISOString().slice(0,10),subject,mode,sig,min,max,acc:S.acc&&S.acc.overall!=null?S.acc.overall:null,
-  decision:DEC[mode][di],di,gates,pass:gates.every(g=>g.ok),preds}}
+  decision:DEC[mode][di],di,why,gates,pass:gates.every(g=>g.ok),preds}}
 
 function priceNow(r){return r&&r.pass?(guarantee()?0:P.brief):0}
 function renderCard(){const r=cur;const card=$('#rxCard');
  if(!r){card.innerHTML='<p class="small">Run a simulation to see its result here.</p>';$('#rxPred').innerHTML='<li class="small">They appear after a run.</li>';renderFlow();return}
  const miss=r.gates.filter(g=>!g.ok);const saved=L.some(e=>e.key===r.key);const p=priceNow(r);
  card.innerHTML=`<span class="badge${r.pass?' paid':''}">${r.pass?'Decision Brief':'Free rehearsal'}</span>
- <p class="rdec">${esc(r.decision)}</p>
+ <p class="rdec">${esc(r.decision)}</p>${r.why?`<p class="small">Decided from: ${esc(r.why)}.</p>`:''}
  <p class="small">${esc(r.subject)} · signal ${r.sig}/100, reruns ${r.min} to ${r.max}${r.acc!=null?' · '+r.acc+'% of visitor agents would sign up, buy or try':''}</p>
  <ul class="gates">${r.gates.map(g=>`<li class="${g.ok?'ok':''}"><i aria-hidden="true">${g.ok?'✓':'✕'}</i><span><b>${esc(g.k)}</b> <span class="vh">${g.ok?'passed':'missed'}</span>: ${esc(g.got)}<span class="gn">Needs ${esc(g.need)}</span></span></li>`).join('')}</ul>
  <p class="owe">${r.pass?(p?`You would pay ${usd(p)}, and only if you accept this brief.`:'You would pay $0: the accuracy guarantee covers this brief.'):`$0, a free rehearsal. Missed: ${esc(miss.map(g=>g.k.toLowerCase()).join(', '))}.`}</p>
