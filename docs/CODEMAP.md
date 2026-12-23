@@ -10,9 +10,9 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 |---|---|---|---|
 | `stotra-sangraha.html` | 1.7 MB | 1742 | 46 |
 | `meridian-test-agents.html` | 721 KB | 4524 | 4 |
+| `shoal.html` | 250 KB | 1983 | 1 |
 | `harmonia.html` | 221 KB | 2884 | 2 |
 | `assay.html` | 210 KB | 1024 | 2 |
-| `shoal.html` | 202 KB | 1637 |  |
 | `index.html` | 183 KB | 1787 | 4 |
 | `green-llm.html` | 163 KB | 2479 |  |
 | `origin-lens.html` | 87 KB | 1106 |  |
@@ -210,6 +210,76 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 - L3052 script
 - L3064 data `SRC`
 - functions (332): M@539, modById@1161, procById@1162, riskScore@1163, priority@1164, pad@1165, step@1166, decimals@1167, fmt@1168, dataOf@1169, baseSteps@1171, siFor@1181, genTestCases@1182, id@1188, mk@1189, saveStep@1194, testCasesToCSV@1277, esc@1278, q@1285, pyq@1286, camel@1287, genPlaywright@1288, genSelenium@1496, workloadModel@1649, num@1650, xmlEsc@1680, readPath@1681, v@1682, keyFields@1686, genJMeter@1687, prop@1691, sampler@1692, assertion@1701, genLoadRunner@1754, siOwner@1813, siRole@1814, riskTable@1815, fm@1816, fsdSection@1825, cell@1827, moduleAgentMd@1832, roleAgentMd@1878, num@2020, sanitize@2021, cleanHistory@2035, feats@2042, CI@2043, estimate@2046, z@2051, round1@2072, network@2077, lagDep@2080, mondayOf@2123, addWeeks@2124, iso@2125, parseFreezes@2126, inWindow@2131, freezeHit@2132, inFreeze@2133, freezeEndAfter@2134, schedule@2137, forward@2142, buildPlan@2162, SHARE@2180, ov@2183, csvq@2206, effortToCSV@2207, toCSV@2208, toMermaid@2212, xmlEsc@2220, toMSPDI@2221, hrs@2223, historyToCSV@2231, historyFromCSV@2233, sha256@2251, r@2257, utf8@2268, canon@2270, textHash@2272, idNorm@2274, caseHash@2276, appendEntry@2281, verifyLedger@2298, reconcileLedgers@2316, appendOnly@2330, status@2336, csvq@2346, PRIO@2347, stepRows@2348, reviewNote@2349, labelsOf@2350, toXrayCSV@2353, cloudAlmRows@2367, splitRows@2381, qTestRows@2386, toscaRows@2395, rowsToCSV@2403, CRC@2406, crc32@2407, zip@2408, u16@2410, xesc@2420, colName@2421, toXLSX@2422, enc@2423, styleOf@2425, sheetXml@2426, selectForExport@2438, parseDelimited@2455, readXLSX@2473, dec@2478, get@2482, xmlText@2483, mapHeader@2495, notesIn@2503, words@2504, similarity@2505, parseSICheck@2510, parseATC@2523, siCatalog@2535, objectIndex@2536, buildScope@2540, counts@2556, caseScope@2562, customCodeCases@2575, scopedCases@2594, attr@2599, parseJUnit@2600, parsePlaywrightJSON@2607, parseJTL@2612, q@2614, parseResults@2616, phaseOf@2624, parseDefects@2627, median@2640, pct@2641, buildModel@2642, ev@2667, esc@2702, fmt@2703, barSVG@2717, niceStep@2729, lineSVG@2731, xs@2734, tbl@2742, stCell@2743, listOr@2747, completionHTML@2749, completionMD@2776, metricsHTML@2780, SL@2810, mapHeader@2852, parseInventory@2855, dirOf@2861, highFreq@2862, norm@2863, has@2864, mapInterface@2870, mapInventory@2885, interfaceCases@2890, id@2896, mk@2897, catalogueInventory@2953, catalogueCSV@2954, catalogueCases@2955, esc@2958, mappingRows@2959, mappingCSV@2961, mappingHTML@2962, chip@2964, mappingXLSXSheets@2982, nfrCases@2999, req@3012, audit@3015, esc@3036, auditHTML@3037, cell@3038, add@3074, norm@3108, headerMap@3109, knownCodes@3115, tcodesIn@3117, paramsIn@3127, actionOf@3140, parseQC@3143, get@3149, detectModule@3174, pascal@3189, remapText@3190, convert@3191, by@3209, tmBulk@3213, csvCell@3214, remapCSV@3215, mapCSV@3221, planMD@3222, flakiness@3282, classifyFailure@3292, healPlan@3305, healMD@3324, cnt@3325, x@3391, vbStr@3392, ident@3393, key@3394, guid@3396, Doc@3403, header@3405, invoke@3419, indent@3424, seq@3425, typeInto@3426, click@3427, getText@3428, appCard@3429, verify@3430, doThrow@3431, wrap@3432, P@3435, compFor@3462, componentXaml@3463, fieldArg@3465, shortId@3485, harvestUFT@3486, targetMap@3504, targetsCSV@3510, parseFunctionLib@3521, linkDependents@3532, functionXaml@3534, functionsCSV@3537, defaultsFromParams@3542, mapArgs@3543, caseTargets@3557, xamlTestCase@3558, expText@3575, buildProject@3589, buildMD@3607, T@3654, sumP@3656, readOnly@3736, query@3737, se16h@3742, num@3745, normKey@3754, rowsToSide@3755, r6@3771, compare@3774, normKeyText@3796, runCycle@3797, by@3800, esc@3806, fmt@3807, stChip@3816, trendSVG@3818, signoffHTML@3824, differencesCSV@3839, reconSamples@3851, both@3855, bump@3867, glS4@3875, list@3876, samples@3904, csv@3907, xmlEsc@3942, $@3966, esc@3967, toast@3969, copy@3970, opt@3971, codeBlock@3973, route@3978, drawConst@3988, renderCard@4015, totalCases@4032, shade@4037, heatDetail@4039, renderEE@4046, renderSI@4054, fillProc@4064, renderDesign@4071, pr@4075, drawViz@4081, txt@4084, ledger@4131, saveLedger@4132, reviewer@4136, decide@4137, reviewFooter@4140, renderLedger@4148, moduleCases@4157, exportSet@4160, exportPayload@4161, renderScripts@4176, allModuleCases@4191, pvTable@4193, pvScopeView@4196, tile@4197, pvSave@4206, pvReadResults@4217, pvResView@4221, pvModel@4223, num@4225, pvShow@4229, rcCatalog@4238, rcShow@4240, rcHistory@4248, rcRender@4249, ifUnderTest@4272, extraCases@4273, ifRender@4274, quRender@4301, quShow@4309, quRun@4313, quCsv@4319, sfx@4320, hlRender@4327, pbParsed@4339, pbBuild@4340, pbRender@4343, pbShow@4351, wl@4363, renderPerf@4366, drawProf@4377, renderPack@4399, fmtD@4416, flagInputs@4418, renderHist@4431, tot@4433, renderPlan@4443, drawGantt@4459, X@4463, band@4467
+### `shoal.html`
+- L9 script
+- L13 style
+- L50 script
+- L55 style
+- L75 style
+- L82 h2 `Shoal`
+- L88 style
+- L217 style
+- L230 h2 `Change the world mid-run`
+- L245 style
+- L256 h2 `How the crowd sees it, and how it moved`
+- L263 style
+- L279 h2 `What the agents said`
+- L288 style
+- L322 h2 `Report`
+- L354 style
+- L417 section `raas`
+- L418 h2 `Results as a Service`
+- L506 style
+- L517 section `chatSec`
+- L518 h2 `Question the crowd`
+- L531 style
+- L556 section `pilot`
+- L557 h2 `A two-week pilot`
+- L608 section `gov`
+- L609 h2 `Governance pack`
+- L674 script
+- L677 data `NOTE`
+- L678 data `DAYS`
+- L725 style
+- L732 script
+- L740 data `ROLES`
+- L749 data `PERSONA`
+- L756 data `QUIRK`
+- L757 data `FIRST`
+- L758 data `LAST`
+- L760 data `THEMES`
+- L767 data `SENT`
+- L799 data `EXP`
+- L800 data `EVENTS`
+- L807 data `PRESETS`
+- L812 data `LIVE_KEY`
+- L813 data `NOTICE`
+- L815 data `CONF`
+- L836 data `STOP`
+- L849 data `PROV`
+- L854 data `KEY_STORE`
+- L899 data `AI_ADDR`
+- L920 data `HIDDEN_SEL`
+- L925 data `GUARD_RULE`
+- L935 data `JUDGE_ALT`
+- L970 data `DD_LINK`
+- L971 data `DD_CLAIM`
+- L1036 data `ECHO_STOP`
+- L1082 data `SITE_SENT`
+- L1107 data `TASK_VOICE_OPEN`
+- L1111 data `TASK_VOICE`
+- L1343 data `JUDGE_N`
+- L1521 data `GCATS`
+- L1669 data `RERUNS`
+- L1771 script
+- L1782 data `DEC`
+- L1784 data `CHK`
+- L1841 data `FLOW`
+- L1898 data `RECV`
+- L1904 data `REC`
+- L1970 style
+- L1977 script
+- functions (207): renderDays@685, ledger@689, renderScore@690, saveText@703, toMd@710, $@734, esc@735, clamp@736, sleep@737, rng@738, loadPreset@823, outs@827, remember@829, stage@832, status@833, parseOffline@837, typeOf@843, keys@855, saveKeys@856, ready@858, wait@859, callKey@860, extractJSON@877, b64@878, canSee@880, modelName@882, logCall@883, ask@884, askText@892, aiLine@914, noteHit@915, scrub@916, stripDom@921, deepScrub@923, shield@924, newGuard@926, guardTripped@928, guardFlag@929, guardText@930, judgeModel@936, judgePick@937, askJudge@943, parseLive@948, ddLinks@972, kind@976, pageFacts@979, ddGather@986, ddLive@991, arr@1003, ddOffline@1011, add@1013, cut@1014, research@1028, assignTasks@1032, taskOf@1034, echoKey@1037, isEcho@1039, dropEchoes@1040, taskResults@1042, writerResults@1045, spawn@1049, snap@1060, means@1061, signal@1062, voice@1066, word@1070, applyEvent@1073, pickPosters@1074, influence@1076, fill@1079, siteThemes@1093, openTaskPost@1098, siteCred@1103, sayOnce@1105, groundedResult@1109, taskPost@1112, offlinePosts@1120, lastSaid@1130, saidOf@1132, livePosts@1133, runRound@1157, offlineShock@1180, liveShock@1184, liveFail@1187, run@1193, renderQueue@1227, drawSwarm@1233, legendHTML@1253, renderScrub@1254, selectAgent@1260, drawLines@1266, drawGraph@1282, tr@1283, postHTML@1299, renderFeed@1301, stats@1309, top@1311, ddReportCtx@1319, offlineReport@1324, normQ@1344, quoteFound@1345, judgeSource@1346, judgeLabel@1349, judgeTasks@1350, judgeStats@1381, tmplBanner@1385, writeReport@1389, arr@1403, li@1407, renderReport@1408, renderGuard@1416, renderDD@1418, chip@1419, host@1420, judgeHTML@1430, disagreeHTML@1435, setMode@1444, siteSt@1451, wordsIn@1455, fetchHtml@1456, confSiteNote@1461, renderConf@1462, cleanUrl@1471, textOf@1480, outline@1483, digest@1488, uniq@1489, host@1496, prescan@1507, useSite@1511, shrink@1516, renderShots@1517, shotNote@1518, guideCheck@1522, lineAt@1526, attrs@1527, firstIdx@1529, inner@1532, vis@1533, short@1534, guideSummary@1573, renderGuide@1574, renderAcc@1576, pdfSafe@1584, pesc@1585, tw@1586, buildPdf@1587, rgb@1589, newPage@1590, need@1591, txt@1592, wrap@1593, para@1594, rect@1595, line@1596, circ@1597, head@1598, lst@1624, reportName@1650, consistency@1661, cr@1663, ctxLine@1670, liveReruns@1674, renderCons@1692, stability@1698, announce@1700, renderWho@1707, whoChanged@1710, renderLog@1715, offlineAnswer@1718, renderAll@1733, audienceLabel@1736, aiName@1739, renderProv@1740, liveNote@1745, $@1774, esc@1775, load@1777, save@1778, usd@1781, closed@1787, hit@1788, guarantee@1789, evaluate@1791, priceNow@1824, renderCard@1825, renderFlow@1846, base@1852, owed@1853, renderLedger@1854, renderPrice@1879, canon@1899, hex@1900, sha@1901, b64e@1902, b64d@1903, idb@1905, tx@1907, keyPair@1908, buildRecord@1911, verifyRec@1930, record@1935, recNote@1941, renderRecs@1944, dl@1950, renderAll@1965, on@1979
 ### `harmonia.html`
 - L18 style
 - L361 style
@@ -314,62 +384,6 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 - L674 data `DATA`
 - L929 data `DESK`
 - functions (53): delta@546, refVerdict@552, purity@568, karatOf@575, $@581, esc@582, phrase@583, fmtDate@589, reduced@590, shortName@591, vsName@592, stamp@595, ring@606, fillRings@618, claimCard@621, src@623, disputeNote@656, renderFair@660, claimURL@666, citation@667, score@676, allRows@683, latestDate@685, renderFresh@686, counts@693, renderCrucible@696, go@720, step@726, renderTicker@731, renderWall@737, strip3@747, renderLabs@748, mv@755, renderRail@759, openSheet@779, closeSheet@797, observe@806, sim@813, apply@846, upd@866, size@883, spawn@884, count@886, frame@887, postCard@930, renderDesk@948, focusPost@956, focusRelease@961, renderWatch@982, getJSON@994, loadLive@995, setSource@1004, renderAll@1008
-### `shoal.html`
-- L9 script
-- L13 style
-- L50 script
-- L55 style
-- L75 style
-- L82 h2 `Shoal`
-- L87 style
-- L210 style
-- L223 h2 `Change the world mid-run`
-- L238 style
-- L249 h2 `How the crowd sees it, and how it moved`
-- L256 style
-- L272 h2 `What the agents said`
-- L281 style
-- L312 h2 `Report`
-- L341 style
-- L404 section `raas`
-- L405 h2 `Results as a Service`
-- L493 style
-- L504 section `chatSec`
-- L505 h2 `Question the crowd`
-- L518 style
-- L525 script
-- L533 data `ROLES`
-- L542 data `PERSONA`
-- L549 data `QUIRK`
-- L550 data `FIRST`
-- L551 data `LAST`
-- L553 data `THEMES`
-- L560 data `SENT`
-- L592 data `EXP`
-- L593 data `EVENTS`
-- L600 data `PRESETS`
-- L605 data `LIVE_KEY`
-- L607 data `CONF`
-- L628 data `STOP`
-- L641 data `PROV`
-- L646 data `KEY_STORE`
-- L708 data `DD_LINK`
-- L709 data `DD_CLAIM`
-- L773 data `ECHO_STOP`
-- L816 data `SITE_SENT`
-- L841 data `TASK_VOICE_OPEN`
-- L845 data `TASK_VOICE`
-- L1188 data `GCATS`
-- L1334 data `RERUNS`
-- L1432 script
-- L1443 data `DEC`
-- L1445 data `CHK`
-- L1500 data `FLOW`
-- L1557 data `RECV`
-- L1563 data `REC`
-- L1624 style
-- L1631 script
-- functions (177): $@527, esc@528, clamp@529, sleep@530, rng@531, loadPreset@615, outs@619, remember@621, stage@624, status@625, parseOffline@629, typeOf@635, keys@647, saveKeys@648, ready@650, wait@651, callKey@652, extractJSON@669, b64@670, canSee@672, modelName@674, logCall@675, ask@676, askText@684, parseLive@687, ddLinks@710, kind@714, pageFacts@717, ddGather@724, ddLive@729, arr@740, ddOffline@748, add@750, cut@751, research@765, assignTasks@769, taskOf@771, echoKey@774, isEcho@776, dropEchoes@777, taskResults@779, spawn@783, snap@794, means@795, signal@796, voice@800, word@804, applyEvent@807, pickPosters@808, influence@810, fill@813, siteThemes@827, openTaskPost@832, siteCred@837, sayOnce@839, groundedResult@843, taskPost@846, offlinePosts@854, lastSaid@864, saidOf@866, livePosts@867, runRound@888, offlineShock@911, liveShock@915, liveFail@918, run@924, renderQueue@958, drawSwarm@964, legendHTML@984, renderScrub@985, selectAgent@991, drawLines@997, drawGraph@1013, tr@1014, postHTML@1030, renderFeed@1032, stats@1040, top@1042, ddReportCtx@1050, offlineReport@1055, writeReport@1071, arr@1084, li@1088, renderReport@1089, renderDD@1097, chip@1098, host@1099, setMode@1116, siteSt@1123, wordsIn@1127, fetchHtml@1128, confSiteNote@1133, renderConf@1134, cleanUrl@1143, textOf@1152, outline@1155, digest@1160, uniq@1161, host@1168, useSite@1178, shrink@1183, renderShots@1184, shotNote@1185, guideCheck@1189, lineAt@1193, attrs@1194, firstIdx@1196, inner@1199, vis@1200, short@1201, guideSummary@1240, renderGuide@1241, renderAcc@1243, pdfSafe@1251, pesc@1252, tw@1253, buildPdf@1254, rgb@1256, newPage@1257, need@1258, txt@1259, wrap@1260, para@1261, rect@1262, line@1263, circ@1264, head@1265, lst@1291, reportName@1315, consistency@1326, cr@1328, ctxLine@1335, liveReruns@1339, renderCons@1356, stability@1362, announce@1364, renderWho@1371, whoChanged@1374, renderLog@1379, offlineAnswer@1382, renderAll@1397, audienceLabel@1400, aiName@1403, renderProv@1404, liveNote@1409, $@1435, esc@1436, load@1438, save@1439, usd@1442, closed@1448, hit@1449, guarantee@1450, evaluate@1452, priceNow@1484, renderCard@1485, renderFlow@1505, base@1511, owed@1512, renderLedger@1513, renderPrice@1538, canon@1558, hex@1559, sha@1560, b64e@1561, b64d@1562, idb@1564, tx@1566, keyPair@1567, buildRecord@1570, verifyRec@1586, record@1591, recNote@1597, renderRecs@1600, dl@1605, renderAll@1619, on@1633
 ### `index.html`
 - L11 style
 - L509 script
