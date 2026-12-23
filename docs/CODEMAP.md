@@ -12,8 +12,8 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `meridian-test-agents.html` | 721 KB | 4524 | 4 |
 | `harmonia.html` | 221 KB | 2884 | 2 |
 | `assay.html` | 210 KB | 1024 | 2 |
+| `shoal.html` | 202 KB | 1637 |  |
 | `index.html` | 183 KB | 1787 | 4 |
-| `shoal.html` | 178 KB | 1484 |  |
 | `green-llm.html` | 163 KB | 2479 |  |
 | `origin-lens.html` | 87 KB | 1106 |  |
 | `range-studio.html` | 38 KB | 549 |  |
@@ -314,6 +314,62 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 - L674 data `DATA`
 - L929 data `DESK`
 - functions (53): delta@546, refVerdict@552, purity@568, karatOf@575, $@581, esc@582, phrase@583, fmtDate@589, reduced@590, shortName@591, vsName@592, stamp@595, ring@606, fillRings@618, claimCard@621, src@623, disputeNote@656, renderFair@660, claimURL@666, citation@667, score@676, allRows@683, latestDate@685, renderFresh@686, counts@693, renderCrucible@696, go@720, step@726, renderTicker@731, renderWall@737, strip3@747, renderLabs@748, mv@755, renderRail@759, openSheet@779, closeSheet@797, observe@806, sim@813, apply@846, upd@866, size@883, spawn@884, count@886, frame@887, postCard@930, renderDesk@948, focusPost@956, focusRelease@961, renderWatch@982, getJSON@994, loadLive@995, setSource@1004, renderAll@1008
+### `shoal.html`
+- L9 script
+- L13 style
+- L50 script
+- L55 style
+- L75 style
+- L82 h2 `Shoal`
+- L87 style
+- L210 style
+- L223 h2 `Change the world mid-run`
+- L238 style
+- L249 h2 `How the crowd sees it, and how it moved`
+- L256 style
+- L272 h2 `What the agents said`
+- L281 style
+- L312 h2 `Report`
+- L341 style
+- L404 section `raas`
+- L405 h2 `Results as a Service`
+- L493 style
+- L504 section `chatSec`
+- L505 h2 `Question the crowd`
+- L518 style
+- L525 script
+- L533 data `ROLES`
+- L542 data `PERSONA`
+- L549 data `QUIRK`
+- L550 data `FIRST`
+- L551 data `LAST`
+- L553 data `THEMES`
+- L560 data `SENT`
+- L592 data `EXP`
+- L593 data `EVENTS`
+- L600 data `PRESETS`
+- L605 data `LIVE_KEY`
+- L607 data `CONF`
+- L628 data `STOP`
+- L641 data `PROV`
+- L646 data `KEY_STORE`
+- L708 data `DD_LINK`
+- L709 data `DD_CLAIM`
+- L773 data `ECHO_STOP`
+- L816 data `SITE_SENT`
+- L841 data `TASK_VOICE_OPEN`
+- L845 data `TASK_VOICE`
+- L1188 data `GCATS`
+- L1334 data `RERUNS`
+- L1432 script
+- L1443 data `DEC`
+- L1445 data `CHK`
+- L1500 data `FLOW`
+- L1557 data `RECV`
+- L1563 data `REC`
+- L1624 style
+- L1631 script
+- functions (177): $@527, esc@528, clamp@529, sleep@530, rng@531, loadPreset@615, outs@619, remember@621, stage@624, status@625, parseOffline@629, typeOf@635, keys@647, saveKeys@648, ready@650, wait@651, callKey@652, extractJSON@669, b64@670, canSee@672, modelName@674, logCall@675, ask@676, askText@684, parseLive@687, ddLinks@710, kind@714, pageFacts@717, ddGather@724, ddLive@729, arr@740, ddOffline@748, add@750, cut@751, research@765, assignTasks@769, taskOf@771, echoKey@774, isEcho@776, dropEchoes@777, taskResults@779, spawn@783, snap@794, means@795, signal@796, voice@800, word@804, applyEvent@807, pickPosters@808, influence@810, fill@813, siteThemes@827, openTaskPost@832, siteCred@837, sayOnce@839, groundedResult@843, taskPost@846, offlinePosts@854, lastSaid@864, saidOf@866, livePosts@867, runRound@888, offlineShock@911, liveShock@915, liveFail@918, run@924, renderQueue@958, drawSwarm@964, legendHTML@984, renderScrub@985, selectAgent@991, drawLines@997, drawGraph@1013, tr@1014, postHTML@1030, renderFeed@1032, stats@1040, top@1042, ddReportCtx@1050, offlineReport@1055, writeReport@1071, arr@1084, li@1088, renderReport@1089, renderDD@1097, chip@1098, host@1099, setMode@1116, siteSt@1123, wordsIn@1127, fetchHtml@1128, confSiteNote@1133, renderConf@1134, cleanUrl@1143, textOf@1152, outline@1155, digest@1160, uniq@1161, host@1168, useSite@1178, shrink@1183, renderShots@1184, shotNote@1185, guideCheck@1189, lineAt@1193, attrs@1194, firstIdx@1196, inner@1199, vis@1200, short@1201, guideSummary@1240, renderGuide@1241, renderAcc@1243, pdfSafe@1251, pesc@1252, tw@1253, buildPdf@1254, rgb@1256, newPage@1257, need@1258, txt@1259, wrap@1260, para@1261, rect@1262, line@1263, circ@1264, head@1265, lst@1291, reportName@1315, consistency@1326, cr@1328, ctxLine@1335, liveReruns@1339, renderCons@1356, stability@1362, announce@1364, renderWho@1371, whoChanged@1374, renderLog@1379, offlineAnswer@1382, renderAll@1397, audienceLabel@1400, aiName@1403, renderProv@1404, liveNote@1409, $@1435, esc@1436, load@1438, save@1439, usd@1442, closed@1448, hit@1449, guarantee@1450, evaluate@1452, priceNow@1484, renderCard@1485, renderFlow@1505, base@1511, owed@1512, renderLedger@1513, renderPrice@1538, canon@1558, hex@1559, sha@1560, b64e@1561, b64d@1562, idb@1564, tx@1566, keyPair@1567, buildRecord@1570, verifyRec@1586, record@1591, recNote@1597, renderRecs@1600, dl@1605, renderAll@1619, on@1633
 ### `index.html`
 - L11 style
 - L509 script
@@ -351,57 +407,6 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 - L1514 data `ADD`
 - L1650 data `FILTERS`
 - functions (68): renderRows@987, selectBeacon@1010, PTS@1048, ll@1052, rot@1056, slerp@1062, resize@1066, hudCoord@1074, draw@1086, loop@1157, pos@1172, animateTo@1192, onScroll@1209, setTheme@1218, hit@1232, botReply@1262, esc@1266, botScroll@1267, addMsg@1268, clearChips@1273, addChips@1274, typing@1280, botSend@1282, openBot@1295, closeBot@1302, copyLink@1310, done@1312, fb@1313, doShare@1316, fmtCount@1337, animateCount@1338, initVisitors@1343, openModal@1395, closeModal@1396, $@1426, h@1433, open3D@1437, close3D@1459, cssColor@1475, ll2v@1479, fmtLL@1483, hash@1488, vnoise@1489, fbm@1495, glowTex@1496, build@1505, counts@1641, resize@1643, inFilter@1651, buildFilters@1652, visibleOrder@1665, select@1666, deselect@1684, step@1685, flyTo@1687, startTour@1696, run@1698, stopTour@1702, bindInput@1707, end@1718, dist2@1723, clampPh@1733, zoom@1734, setPtr@1735, pick@1736, hoverPick@1740, facing@1743, loop@1744
-### `shoal.html`
-- L11 style
-- L48 script
-- L53 style
-- L73 style
-- L80 h2 `Shoal`
-- L85 style
-- L196 style
-- L209 h2 `Change the world mid-run`
-- L224 style
-- L235 h2 `How the crowd sees it, and how it moved`
-- L242 style
-- L258 h2 `What the agents said`
-- L267 style
-- L298 h2 `Report`
-- L327 style
-- L390 section `raas`
-- L391 h2 `Results as a Service`
-- L471 style
-- L482 section `chatSec`
-- L483 h2 `Question the crowd`
-- L496 style
-- L503 script
-- L511 data `ROLES`
-- L520 data `PERSONA`
-- L527 data `QUIRK`
-- L528 data `FIRST`
-- L529 data `LAST`
-- L531 data `THEMES`
-- L538 data `SENT`
-- L570 data `EXP`
-- L571 data `EVENTS`
-- L578 data `PRESETS`
-- L583 data `LIVE_KEY`
-- L604 data `STOP`
-- L617 data `PROV`
-- L622 data `KEY_STORE`
-- L677 data `DD_LINK`
-- L678 data `DD_CLAIM`
-- L742 data `ECHO_STOP`
-- L778 data `SITE_SENT`
-- L803 data `TASK_VOICE_OPEN`
-- L807 data `TASK_VOICE`
-- L1133 data `GCATS`
-- L1345 script
-- L1356 data `DEC`
-- L1358 data `CHK`
-- L1413 data `FLOW`
-- L1471 style
-- L1478 script
-- functions (151): $@505, esc@506, clamp@507, sleep@508, rng@509, loadPreset@591, outs@595, remember@597, stage@600, status@601, parseOffline@605, typeOf@611, keys@623, saveKeys@624, ready@626, wait@627, callKey@628, extractJSON@645, b64@646, canSee@648, ask@649, askText@653, parseLive@656, ddLinks@679, kind@683, pageFacts@686, ddGather@693, ddLive@698, arr@709, ddOffline@717, add@719, cut@720, research@734, assignTasks@738, taskOf@740, echoKey@743, isEcho@745, dropEchoes@746, taskResults@748, spawn@752, snap@763, means@764, signal@765, word@766, applyEvent@769, pickPosters@770, influence@772, fill@775, siteThemes@789, openTaskPost@794, siteCred@799, sayOnce@801, groundedResult@805, taskPost@808, offlinePosts@816, livePosts@825, runRound@846, offlineShock@869, liveShock@873, liveFail@876, run@882, renderQueue@914, drawSwarm@920, legendHTML@940, renderScrub@941, selectAgent@947, drawLines@953, drawGraph@969, tr@970, postHTML@986, renderFeed@988, stats@996, top@998, ddReportCtx@1005, offlineReport@1010, writeReport@1026, arr@1039, li@1043, renderReport@1044, renderDD@1052, chip@1053, host@1054, setMode@1071, siteSt@1078, wordsIn@1082, fetchHtml@1083, cleanUrl@1088, textOf@1097, outline@1100, digest@1105, uniq@1106, host@1113, useSite@1123, shrink@1128, renderShots@1129, shotNote@1130, guideCheck@1134, lineAt@1138, attrs@1139, firstIdx@1141, inner@1144, vis@1145, short@1146, guideSummary@1185, renderGuide@1186, renderAcc@1188, pdfSafe@1195, pesc@1196, tw@1197, buildPdf@1198, rgb@1200, newPage@1201, need@1202, txt@1203, wrap@1204, para@1205, rect@1206, line@1207, circ@1208, head@1209, lst@1235, reportName@1259, consistency@1270, cr@1272, renderWho@1284, whoChanged@1287, renderLog@1292, offlineAnswer@1295, renderAll@1310, audienceLabel@1313, aiName@1316, renderProv@1317, liveNote@1322, $@1348, esc@1349, load@1351, save@1352, usd@1355, closed@1361, hit@1362, guarantee@1363, evaluate@1365, priceNow@1397, renderCard@1398, renderFlow@1418, base@1424, owed@1425, renderLedger@1426, renderPrice@1451, renderAll@1466, on@1480
 ### `green-llm.html`
 - L10 style
 - L356 style

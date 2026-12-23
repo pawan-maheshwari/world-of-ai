@@ -115,6 +115,15 @@ Page: https://world-of-ai.co.in/shoal.html
 ## Website mode
 Shoal reads a page, checks it against Vercel's Web Interface Guidelines, then lets the AI audience react and shows whether visitors would sign up.
 
+## How the signal is measured
+The headline signal comes from what the agents said: each agent's latest post counts once, at the view it states (a live AI gives each post a stance from -1 to 1; template posts count as support or objection). Paying groups are weighted; rivals are shown but not counted. The live AI is no longer told any starting attitude. The opinion model's dials are still shown as a second reading. With a live audience, Shoal checks stability by asking the AI again, three times, for every speaking agent's final view.
+
+## Where your data goes, and confidential mode
+With a live audience, the brief, page text and screenshots go to the AI provider you choose. Read site uses two public page readers, r.jina.ai and api.allorigins.win, and Google Fonts serves the page's fonts. API keys, the last brief, the ledger and run records are saved in the browser. Confidential mode turns off the page readers and Google Fonts and keeps keys, the brief and run records in the tab only.
+
+## Signed run records
+Every run gets a record of its inputs, settings, AI provider and model, every prompt and reply, every post, the reruns, the five gates and the decision. Shoal hashes it with SHA-256 and signs it with an ECDSA P-256 key the browser makes and cannot export; each record names the previous one. Records can be downloaded and checked on the page.
+
 ## Limits
 Shoal is a rehearsal, not a forecast. It shows possible reactions and objections; reruns will differ. Without an AI key the audience writes template posts; with a key, a live model plays the audience.
 
