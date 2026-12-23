@@ -104,7 +104,7 @@ Ranked by what the two runs exposed.
 |---|---|---|---|
 | 1 | **Evidence grade gate**: a brief is billable only if the live model wrote ≥90% of posts | Template runs were once labelled "Live" | In this PR |
 | 2 | **Readable-input gate**: ≥250 readable words for a site, ≥40 words for an idea brief | DISHA was read as "Loading…" | In this PR (uses PR #26's word count) |
-| 3 | **Stability gate**: 8 reruns must stay within 15 points | Flat or noisy signals look decisive when they are not | In this PR |
+| 3 | **Stability gate**: 3 live AI reruns must stay within 15 points (was 8 opinion-model reruns until 23 Dec 2026) | Flat or noisy signals look decisive when they are not | In this PR |
 | 4 | **Before/after comparison** in the ledger for the same site or idea | Neither DISHA nor AIShorts was re-measured after the fix | In this PR |
 | 5 | **Reality checks + hit rate** the customer enters from their own analytics | No proof yet that simulated reactions match real ones | In this PR |
 | 6 | **Local-only data and plain privacy note** | Championship requires protecting personal and confidential data [9]; briefs are often unreleased ideas | In this PR (ledger never leaves the browser) |
@@ -137,7 +137,7 @@ Decisions (idea mode / website mode), from the signal and its 8-rerun range:
 | Live evidence | Live AI audience wrote ≥90% of agent posts |
 | Readable input | Idea brief ≥40 words, or site ≥250 readable words |
 | Every group heard | Each of the six paying groups posted at least once |
-| Stable signal | 8 reruns within 15 points of each other |
+| Stable signal | 3 live AI reruns (the AI asked again for each speaking agent's final view) within 15 points; opinion-model reruns alone no longer pass (changed 23 Dec 2026) |
 | Actionable | ≥3 rounds, ≥2 objections and ≥2 experiments in the report |
 
 ### 6.3 How results are measured (the customer verifies these)
@@ -308,3 +308,22 @@ Built with two skills Pawan chose: `competitor-analysis` (phuryn/pm-skills) and
 AI model's own knowledge and are labelled unverified. Checking them needs a search API
 on a server (for example a small proxy with a search key), which this page does not have.
 Pages that block the public readers are skipped. The offline engine cannot name peers.
+
+## Update, 23 Dec 2026: enterprise review fixes
+
+From the Shoal enterprise review (overall 1.8 of 5), the top three fixes:
+
+1. **Signal from what agents say.** The headline signal is now measured from each agent's
+   latest post (the stance the post states), not from the opinion model's starting
+   dials. The live prompt no longer gives agents a numeric starting attitude. The
+   stability gate now needs 3 live AI reruns; the opinion model is shown as a second
+   reading only.
+2. **Honest data note and confidential mode.** The page now lists every place data goes:
+   the chosen AI provider, r.jina.ai and api.allorigins.win (Read site), Google Fonts,
+   and browser storage (keys in plain text, brief, ledger, records). Confidential mode
+   turns off the page readers and Google Fonts and keeps keys, brief and records in the
+   tab.
+3. **Signed run record.** Each run's inputs, settings, provider and model, every prompt and
+   reply, posts, reruns, gates and decision are hashed (SHA-256, canonical JSON) and signed
+   (ECDSA P-256, non-extractable key in IndexedDB), with each record naming the previous
+   one. Ledger entries link their record and show when they no longer match it.
