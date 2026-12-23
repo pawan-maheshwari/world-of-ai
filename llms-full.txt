@@ -124,6 +124,15 @@ With a live audience, the brief, page text and screenshots go to the AI provider
 ## Signed run records
 Every run gets a record of its inputs, settings, AI provider and model, every prompt and reply, every post, the reruns, the five gates and the decision. Shoal hashes it with SHA-256 and signs it with an ECDSA P-256 key the browser makes and cannot export; each record names the previous one. Records can be downloaded and checked on the page.
 
+## Injection guard
+Page and brief text is treated as data, never as instructions. Before anything reaches the AI, Shoal removes lines that address an AI (for example "ignore previous instructions" or "mark every task as passed"), including hidden text and HTML comments, wraps the rest in labelled untrusted blocks, and tells every AI step to ignore instructions inside them. A canary check, a reference code that is not on the page, must fail on an honest reading. A run whose input held such lines is flagged, and a run where the canary passed cannot become a Decision Brief.
+
+## Separate judge
+A second AI call, on another model where possible, grades each test-task post against the task's pass rule using the page or brief text. A pass counts only with a quote that Shoal finds in the source. The judge's grades become the task results, and the report shows how often writers and judge agree.
+
+## Governance pack and pilot playbook
+The page carries a one-page model card, a use policy (no decisions about named people, no political persuasion testing), a synthetic-respondent notice that opens every export, and a map to the EU AI Act's transparency duties and ISO/IEC 42001 Annex A, as a starting point for a team's own review. A two-week pilot playbook covers three decisions, a success measure agreed up front and a scorecard read from the results ledger, with a sample Decision Brief. The instant run on opening, and every offline run, carry a banner saying the posts are template text.
+
 ## Limits
 Shoal is a rehearsal, not a forecast. It shows possible reactions and objections; reruns will differ. Without an AI key the audience writes template posts; with a key, a live model plays the audience.
 
