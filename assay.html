@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Assay · LLM claim validation · World of AI</title>
-<meta name="description" content="Assay, a World of AI product from planetAI LLP: every AI model launch claim, tested against independent measurement, stamped Hallmarked, Plated or Fool's gold, and given a purity score out of 24 karats.">
+<meta name="description" content="Assay, a World of AI product from planetAI LLP: every AI model launch claim, checked against independent measurement, stamped Hallmarked, Plated or Fool's gold, and given a purity score out of 24 karats.">
 <meta name="theme-color" content="#07080F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -246,6 +246,7 @@ dialog.sheet[open]{animation:up .45s cubic-bezier(.2,.8,.2,1)}
 .fair-grid ol{padding-left:18px;display:grid;gap:6px}
 .dlog{list-style:none;padding:0;display:grid;gap:8px}
 .dlog li{border-left:3px solid var(--gold);padding-left:10px}
+.cband{margin-top:10px;font-size:13px;color:var(--muted)}
 .cflag{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--ink);background:rgba(192,112,212,.14);border-left:3px solid var(--bad)}
 details.ev{margin-top:12px;font-size:13.5px}
 details.ev summary{cursor:pointer;color:var(--gold);font-weight:700;list-style:none}
@@ -406,7 +407,7 @@ footer a{color:var(--muted)}
       <div class="head rv">
         <div class="kicker">Lab showdown</div>
         <h2>Whose gold is <em>real?</em></h2>
-        <p class="intro">A karat score out of 24: how much of each lab's promises survived testing. 24k means every claim delivered in full. <a class="lnk" href="#how">How a karat is scored →</a></p>
+        <p class="intro">A karat score out of 24: how much of each lab's own promises held up against independent measurement. 24k means every claim delivered in full. Only vendor claims with a clear result are scored; Assay's stress tests, claims too close to call and claims that quote the same source are shown but not scored. <a class="lnk" href="#how">How a karat is scored →</a></p>
       </div>
       <div class="labs" id="labGrid"></div>
     </div>
@@ -458,7 +459,7 @@ footer a{color:var(--muted)}
           <div class="rules" id="rules"></div>
           <div class="karat-scale">
             <b style="font:800 22px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase">Karat purity</b>
-            <p style="color:var(--muted);font-size:13.5px;margin-top:6px">Each tested claim counts the share of its promise delivered, up to 100%. The average, scaled to 24, is the karat.</p>
+            <p style="color:var(--muted);font-size:13.5px;margin-top:6px">Each scored vendor claim counts the share of its promise delivered, up to 100%. The average, scaled to 24, is the karat. The range beside it shows how far normal measurement noise could move it. A gap inside that noise (about ±1.5 index points, ±2 benchmark points or ±5% for cost, speed and tokens) is stamped Too close and not scored, and a "leads" claim needs a lead bigger than the noise.</p>
             <div class="kbar" style="margin-top:12px"></div>
             <div class="kt"><span>0k marketing</span><span>12k</span><span>24k all real</span></div>
           </div>
@@ -475,7 +476,7 @@ footer a{color:var(--muted)}
         <p class="intro">A verdict is only as good as its working. Every one can be challenged, and every change is shown here.</p>
       </div>
       <div class="fair-grid">
-        <div class="panel rv"><h3>How we judge</h3><p>We compare the lab's own launch wording with independent measurements, at the settings the lab named where the source reports them. Each claim lists its source, date and numbers under <b>Evidence and sources</b>.</p></div>
+        <div class="panel rv"><h3>How we judge</h3><p>We compare the lab's own launch wording with independent measurements, at the settings the lab named where the source reports them. Each claim lists its source, date and numbers under <b>Evidence and sources</b>, with an archived copy of the page where one exists, how many independent publishers back it, and whether a second person has checked it. Gaps inside normal measurement noise are stamped Too close rather than guessed.</p></div>
         <div class="panel rv d1"><h3>Dispute a verdict</h3><ol><li>Email <a href="mailto:maheshwari1382@gmail.com?subject=Assay%20verdict%20dispute">the Assay desk</a> with the claim's link and the evidence you think we missed.</li><li>The claim is tagged <b>Disputed</b> while we recheck it.</li><li>We publish the outcome here: verdict upheld, or corrected with the date and reason.</li></ol></div>
         <div class="panel rv d2"><h3>Disputes and corrections</h3><ul class="dlog" id="dlog"></ul></div>
       </div>
@@ -537,10 +538,11 @@ const VERDICTS = {
   ok:   { word:"Hallmarked", sub:"VERIFIED",       color:"var(--ok)",   label:"Hallmarked",  rule:"At least 80% of the promise delivered." },
   part: { word:"Plated",     sub:"PARTLY TRUE",    color:"var(--part)", label:"Plated",      rule:"40 to 80% delivered, or the gain cost quality." },
   bad:  { word:"Fool's gold",sub:"MARKETING",      color:"var(--bad)",  label:"Fool's gold", rule:"Under 40%, or it moved the wrong way." },
+  na:   { word:"Too close",  sub:"WITHIN NOISE",   color:"var(--na)",   label:"Too close",   rule:"The gap is inside normal measurement noise, so it can't be confirmed or refuted. Not scored." },
   noref:{ word:"Unassayed",  sub:"NO PUBLIC DATA", color:"var(--na)",   label:"Unassayed",   rule:"No independent data exists yet." }
 };
-const ORDER = ["ok","part","bad","noref"];
-const GLYPH = { ok:"✓", part:"½", bad:"✕", noref:"?" };
+const ORDER = ["ok","part","bad","na","noref"];
+const GLYPH = { ok:"✓", part:"½", bad:"✕", na:"≈", noref:"?" };
 const DIR_WORDS = { cost_task:["cheaper","more expensive"], cost_correct:["cheaper","more expensive"], latency:["faster","slower"], output_speed:["faster","slower"], out_tokens:["fewer tokens","more tokens"], total_tokens:["fewer tokens","more tokens"], score_rel:["higher score","lower score"], accuracy:["points higher","points lower"], index_points:["points higher","points lower"] };
 
 function delta(metric, oldV, newV){
@@ -549,33 +551,100 @@ function delta(metric, oldV, newV){
   if(!isFinite(oldV) || !isFinite(newV) || oldV <= 0) return NaN;
   return M.higher ? (newV - oldV) / oldV * 100 : (oldV - newV) / oldV * 100;
 }
-function refVerdict(c){
-  if(!c.ref) return { key:"noref", note: c.noRefNote || "No independent measurement yet. Run the live pack in the lab." };
+/* ---------- Accuracy rules (Dec 2026 review) ----------
+   1. Noise band: each metric has a normal measurement tolerance (override per claim with ref.tol).
+      A claimed gain no bigger than the band, or a rank claim ("leads", "tops", "edges"), only needs
+      the right order beyond noise. A margin claim whose noise band reaches from Fool's gold to
+      Hallmarked is stamped "Too close" (key na) and left out of the karat.
+   2. Karat counts vendor claims only: stress tests, hypotheses and claims that quote the same
+      publisher they are checked against are shown but not scored.
+   3. Every claim carries its source count, second-check status and archived evidence. */
+const NOISE = { index_points:1.5, accuracy:2, score_rel:5, cost_task:5, cost_correct:5, latency:5, out_tokens:5, total_tokens:5, output_speed:5 };
+const RANKV = { ok:3, part:2, bad:1 };
+function tolOf(c){ const t = Number(c.ref && c.ref.tol); return c.ref && c.ref.tol !== undefined && isFinite(t) && t >= 0 ? t : (NOISE[c.metric] ?? 2); }
+function stepKey(point, claimed){ if(point < 0) return "bad"; const r = point / claimed; return r >= .8 ? "ok" : r >= .4 ? "part" : "bad"; }
+function claimKindOf(c){ return c.kind || (c.scope === "outside" ? "stress" : /^implied/i.test(c.claimedBy || "") ? "hypothesis" : "vendor"); }
+function refPublishers(sc, c){
+  const ids = (c.ref && c.ref.sources) || [];
+  return [...new Set(ids.map(id => ((sc && sc.sources) || []).find(s => s.id === id)).filter(Boolean).map(s => s.publisher || s.label))];
+}
+/* The vendor quotes the very publisher Assay checks it against: the match is certain, so it is not independent proof. */
+function restatesSource(sc, c){
+  if(!c.ref) return false;
+  if(c.ref.restates !== undefined) return !!c.ref.restates;
+  const pubs = refPublishers(sc, c);
+  if(pubs.length !== 1) return false;
+  const p = pubs[0].toLowerCase(), t = String(c.text || "").toLowerCase();
+  return t.includes(p) || (p === "artificial analysis" && /intelligence index/.test(t));
+}
+function isRankClaim(c){ return c.form === "rank"; }
+function purityAt(c, point, claimed, rankLike){
+  if(!isFinite(point)) return null;
+  if(rankLike) return point > 0 ? 1 : 0;
+  return point < 0 ? 0 : Math.max(0, Math.min(1, point / claimed));
+}
+function judge(sc, c){
+  if(!c.ref) return { key:"noref", note: c.noRefNote || "No independent measurement yet." };
   const point = delta(c.metric, Number(c.ref.baseline), Number(c.ref.candidate));
-  const claimed = Number(c.claimed);
+  const claimed = Number(c.claimed), tol = tolOf(c);
   if(!isFinite(point)) return { key:"noref", note:"The reference numbers could not be compared." };
-  let key, note, flag = "", ratio = NaN;
-  if(point < 0){ key = "bad"; note = "It moved the wrong way."; }
-  else { ratio = point / claimed; key = ratio >= .8 ? "ok" : ratio >= .4 ? "part" : "bad"; note = "Delivered " + Math.round(ratio * 100) + "% of the claimed improvement."; }
+  const M = METRICS[c.metric] || {}, u = M.unit === "%" ? "%" : " points";
+  let key, note, flag = "", ratio = NaN, band = "", lo, hi;
+  const rankLike = isRankClaim(c) || !(claimed > tol);
+  if(rankLike){
+    if(point > tol){ key = "ok"; ratio = 1; note = `A clear ${isRankClaim(c) ? "lead" : "gain"} of ${+point.toFixed(1)}${u}, beyond normal measurement noise (±${tol}${u}).`; }
+    else if(point < -tol){ key = "bad"; note = `It is behind by ${+Math.abs(point).toFixed(1)}${u}, beyond normal measurement noise (±${tol}${u}).`; }
+    else { key = "na"; note = `The measured gap of ${+point.toFixed(1)}${u} is inside normal measurement noise (±${tol}${u}), so neither the claim nor its opposite can be confirmed.`; }
+    lo = hi = key === "ok" ? 1 : key === "bad" ? 0 : null;
+  } else {
+    key = stepKey(point, claimed);
+    const kLo = stepKey(point - tol, claimed), kHi = stepKey(point + tol, claimed);
+    if(point >= 0) ratio = point / claimed;
+    note = point < 0 ? "It moved the wrong way." : "Delivered " + Math.round(ratio * 100) + "% of the claimed improvement.";
+    if(RANKV[kHi] - RANKV[kLo] >= 2){ key = "na"; note += ` With normal measurement noise (±${tol}${u}) it could be anything from Fool's gold to Hallmarked, so it is too close to call.`; }
+    else if(kLo !== kHi){ const other = kLo === key ? kHi : kLo; band = `Borderline: within normal measurement noise (±${tol}${u}) it could read ${VERDICTS[other].word}.`; }
+    lo = purityAt(c, point - tol, claimed, false); hi = purityAt(c, point + tol, claimed, false);
+  }
+  if(/\bup to\b/i.test(c.text || "") && !c.ref.bestCase) note += " This is an \"up to\" claim, a best case; the reference is the typical measured case.";
   if(c.guard){
     const g = Number(c.guard.candidate) - Number(c.guard.baseline);
-    if(g <= -2){ flag = `${c.guard.label} fell from ${c.guard.baseline} to ${c.guard.candidate}, so the gain came with lower measured quality.`; if(key === "ok") key = "part"; }
+    if(g <= -2){ flag = `${c.guard.label} fell from ${c.guard.baseline} to ${c.guard.candidate}, so the gain came with lower measured quality.`; if(key === "ok") key = "part"; if(lo !== null) lo = Math.min(lo, .79); if(hi !== null) hi = Math.min(hi, .79); }
     else note += ` ${c.guard.label}: ${c.guard.baseline} → ${c.guard.candidate}.`;
   }
-  return { key, note, flag, ratio, point };
+  const pubs = refPublishers(sc, c), restates = restatesSource(sc, c), kind = claimKindOf(c);
+  const counted = kind === "vendor" && !restates && key !== "na";
+  return { key, note, flag, ratio, point, tol, band, lo, hi, pubs, restates, kind, counted, rankLike };
 }
-/* Purity of one claim: share of its promise delivered, 0 to 1. Null when unassayed. */
-function purity(v){
-  if(v.key === "noref") return null;
+/* Purity of one claim for the karat: share of its promise delivered, 0 to 1. Null when not scored. */
+function scoredPurity(v, which){
+  if(!v || !v.counted || v.key === "noref" || v.key === "na") return null;
+  if(which === "lo" && v.lo !== undefined && v.lo !== null) return v.lo;
+  if(which === "hi" && v.hi !== undefined && v.hi !== null) return v.hi;
+  if(v.rankLike) return v.key === "ok" ? 1 : v.key === "part" ? .79 : 0;
   if(!isFinite(v.ratio) || v.point < 0) return 0;
   let p = Math.max(0, Math.min(1, v.ratio));
   if(v.flag) p = Math.min(p, .79);
   return p;
 }
-function karatOf(vs){
-  const ps = vs.map(purity).filter(p => p !== null);
-  return ps.length ? Math.round(24 * ps.reduce((a, b) => a + b, 0) / ps.length) : null;
+/* Karat with its noise range and the number of claims scored. */
+function karatStats(vs){
+  const pick = w => vs.map(v => scoredPurity(v, w)).filter(p => p !== null);
+  const mid = pick(), lo = pick("lo"), hi = pick("hi");
+  const k = a => a.length ? Math.round(24 * a.reduce((x, y) => x + y, 0) / a.length) : null;
+  return { k: k(mid), lo: k(lo), hi: k(hi), n: mid.length };
 }
+const MIN_RANKED = 8;
+function trustNotes(sc, c, v){
+  const out = [];
+  if(v.restates) out.push(`The vendor quotes ${v.pubs[0]}, the same source this check uses, so it is shown but not scored.`);
+  else if(v.pubs && v.pubs.length === 1 && v.key !== "noref") out.push(`One independent source (${v.pubs[0]}). A second publisher would make this verdict firmer.`);
+  else if(v.pubs && v.pubs.length > 1) out.push(`${v.pubs.length} independent sources: ${v.pubs.join(", ")}.`);
+  const chk = c.secondCheck || sc.secondCheck;
+  out.push(chk && chk.by ? `Second-checked by ${chk.by}${chk.date ? " on " + chk.date : ""}.` : "Second check pending: one person has prepared this verdict.");
+  return out;
+}
+function refVerdict(c, sc){ return judge(sc, c); }
+function karatOf(vs){ return karatStats(vs).k; }
 
 /* ---------- Helpers ---------- */
 const $ = id => document.getElementById(id);
@@ -619,7 +688,7 @@ function fillRings(root){ root.querySelectorAll(".ring .arc").forEach(a => a.set
 
 /* Promise vs proof race for one claim */
 function claimCard(sc, c, v, idx){
-  const kind = c.kind === "stress" || c.scope === "outside" ? "Assay stress test" : c.scope === "proxy" ? "Proxy measure" : "";
+  const kind = c.kind === "stress" || c.scope === "outside" ? "Assay stress test · not scored" : c.kind === "hypothesis" ? "Assay hypothesis · not scored" : v.restates ? "Quotes the same source · not scored" : c.scope === "proxy" ? "Proxy measure" : "";
   const src = id => (sc.sources || []).find(s => s.id === id);
   const refs = c.ref && c.ref.sources ? c.ref.sources.map(src).filter(Boolean) : [];
   const assayed = c.ref && isFinite(v.point);
@@ -630,22 +699,24 @@ function claimCard(sc, c, v, idx){
     const delivered = wrong ? 0 : Math.round(v.ratio * 100);
     race = `<div class="race">
       <div class="lane"><div class="lab2"><span>Promised</span><b>${esc(phrase(c.metric, claimed))}</b></div><div class="track"><i class="pr" style="--w:${wp.toFixed(1)}%"></i></div></div>
-      <div class="lane"><div class="lab2"><span>Measured</span><b>${esc(phrase(c.metric, meas))}</b></div><div class="track"><i class="ms" style="--w:${wm.toFixed(1)}%;background:${VERDICTS[v.key].color}"></i></div>${wrong ? `<div class="wrongway">◂ It went the wrong way</div>` : ""}</div>
+      <div class="lane"><div class="lab2"><span>Measured</span><b>${esc(phrase(c.metric, meas))}</b></div><div class="track"><i class="ms" style="--w:${wm.toFixed(1)}%;background:${VERDICTS[v.key].color}"></i></div>${wrong && v.key !== "na" ? `<div class="wrongway">◂ It went the wrong way</div>` : ""}</div>
     </div>
-    <div class="deliv"><b style="color:${VERDICTS[v.key].color}">${delivered}%</b><span>of the promise delivered</span></div>`;
+    ${v.key === "na" ? `<div class="deliv"><b style="color:${VERDICTS.na.color}">≈</b><span>inside normal measurement noise (±${esc(v.tol)}${METRICS[c.metric] && METRICS[c.metric].unit === "%" ? "%" : " points"}), not scored</span></div>` : `<div class="deliv"><b style="color:${VERDICTS[v.key].color}">${delivered}%</b><span>of the promise delivered</span></div>`}`;
   } else race = `<div class="awaiting">Awaiting independent data. ${esc(v.note)} Rechecked in every Monday audit.</div>`;
   return `<article class="cl" id="cl-${esc(sc.id)}-${idx}">
     <div class="stampbox">${stamp(v.key)}</div>
     <div class="ctext">${esc(c.text)}</div>${kind ? `<span class="tagk">${kind}</span>` : ""}
     ${race}
     ${v.flag ? `<div class="cflag">⚠ ${esc(v.flag)}</div>` : ""}
+    ${v.band ? `<div class="cband">${esc(v.band)}</div>` : ""}
     ${disputeNote(c)}
     ${refs.length ? `<div class="csrc">Data: ${refs.slice(0, 2).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.publisher || s.label)}</a>, ${esc(fmtDate(s.date))}`).join(" · ")}</div>` : ""}
-    ${(assayed || c.scopeNote || refs.length) ? `<details class="ev"><summary>Evidence and sources</summary><ul>
+    ${(assayed || c.scopeNote || refs.length || c.ref) ? `<details class="ev"><summary>Evidence and sources</summary><ul>
       ${assayed ? `<li>${esc(v.note)}</li>` : ""}
       ${c.ref ? `<li>Reference: ${esc(c.ref.baseline)} → ${esc(c.ref.candidate)} ${esc(c.ref.unit || "")}${c.ref.note ? ". " + esc(c.ref.note) : ""}</li>` : ""}
       ${c.scopeNote ? `<li>${esc(c.scopeNote)}</li>` : ""}
-      ${refs.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>, ${esc(s.publisher)}, ${esc(fmtDate(s.date))}</li>`).join("")}
+      ${c.ref ? trustNotes(sc, c, v).map(t => `<li>${esc(t)}</li>`).join("") : ""}
+      ${refs.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>, ${esc(s.publisher)}, ${esc(fmtDate(s.date))}${archiveLink(s.url)}</li>`).join("")}
     </ul></details>` : ""}
     <div class="cacts"><button class="mini" data-clink="${esc(sc.id)}" data-ci="${idx}">Copy link</button><button class="mini" data-cite="${esc(sc.id)}" data-ci="${idx}">Cite this verdict</button></div>
   </article>`;
@@ -675,7 +746,7 @@ let DATA = null, FILTER = "all", SORT = "new";
 let S = [];
 function score(){
   S = [...DATA.scenarios].sort((a, b) => String(b.released).localeCompare(String(a.released))).map(sc => {
-    const rows = (sc.claims || []).map(c => ({ c, v: refVerdict(c) }));
+    const rows = (sc.claims || []).map(c => ({ c, v: refVerdict(c, sc) }));
     const n = { ok:0, part:0, bad:0, noref:0 }; rows.forEach(r => n[r.v.key]++);
     return { sc, rows, n, k: karatOf(rows.map(r => r.v)) };
   });
@@ -690,7 +761,7 @@ function renderFresh(){
   el.hidden = false;
   el.innerHTML = `<span class="fl">Just assayed · ${esc(fmtDate(d))}</span>` + list.map(s => `<button type="button" data-open="${esc(s.sc.id)}" aria-label="${esc(shortName(s.sc.title))}: ${s.k} karat. Open the assay"><b>${s.k}K</b>${esc(shortName(s.sc.title))}</button>`).join("");
 }
-function counts(rows){ const n = { ok:0, part:0, bad:0, noref:0 }; rows.forEach(r => n[r.v.key]++); return n; }
+function counts(rows){ const n = { ok:0, part:0, bad:0, na:0, noref:0 }; rows.forEach(r => n[r.v.key]++); return n; }
 
 /* Hero crucible: molten gold rises to the industry karat */
 function renderCrucible(){
@@ -715,7 +786,7 @@ function renderCrucible(){
     </g>
     ${Array.from({ length:24 }, (_, i) => { const a = i / 24 * 2 * Math.PI - Math.PI / 2, r1 = 90, r2 = i % 6 ? 96 : 100; return `<line x1="${(100 + r1 * Math.cos(a)).toFixed(1)}" y1="${(100 + r1 * Math.sin(a)).toFixed(1)}" x2="${(100 + r2 * Math.cos(a)).toFixed(1)}" y2="${(100 + r2 * Math.sin(a)).toFixed(1)}" stroke="#E8B85C" stroke-width="${i % 6 ? 1.2 : 2.4}"/>`; }).join("")}
   </svg><div class="read"><div class="k"><span id="kNum">0</span><small>K</small></div><div class="kl">industry purity</div></div>`;
-  $("cruCap").textContent = k === null ? "No claims have been assayed yet." : `Of every 24 karats AI labs promised across ${rows.length} claims, ${k} survived independent testing.`;
+  $("cruCap").textContent = k === null ? "No claims have been assayed yet." : `Of every 24 karats AI labs promised, ${k} held up against independent measurement (range ${karatStats(rows.map(r => r.v)).lo}–${karatStats(rows.map(r => r.v)).hi}K with normal measurement noise), across ${karatStats(rows.map(r => r.v)).n} scored vendor claims.`;
   $("vchips").innerHTML = ["ok","part","bad"].map(x => `<a class="vchip" href="#wall" data-f="${x}"><i style="background:${VERDICTS[x].color}">${GLYPH[x]}</i><b>${n[x]}</b>${VERDICTS[x].label}</a>`).join("");
   const go = () => {
     const lvl = $("cruLevel"); if(lvl) lvl.style.transform = `translateY(${y}px)`;
@@ -751,9 +822,10 @@ function renderLabs(){
   /* Karat before the newest release date, to show how the latest launches moved each lab */
   const d = latestDate(), prev = {};
   S.filter(s => String(s.sc.released) < d).forEach(s => { const p = s.sc.vendor || "Other"; (prev[p] = prev[p] || []).push(...s.rows); });
-  const labs = Object.keys(by).map(p => ({ p, ...by[p], k: karatOf(by[p].rows.map(r => r.v)), k0: prev[p] ? karatOf(prev[p].map(r => r.v)) : null, n: counts(by[p].rows) })).sort((a, b) => (b.k ?? -1) - (a.k ?? -1));
+  const labs = Object.keys(by).map(p => { const ks = karatStats(by[p].rows.map(r => r.v)); return { p, ...by[p], k: ks.k, ks, few: ks.n < MIN_RANKED, k0: prev[p] ? karatOf(prev[p].map(r => r.v)) : null, n: counts(by[p].rows) }; })
+    .sort((a, b) => (a.few - b.few) || ((b.k ?? -1) - (a.k ?? -1)));
   const mv = L => { if(L.k === null || L.k0 === null || L.k === L.k0) return ""; const up = L.k > L.k0; return `<div class="delta ${up ? "" : "down"}">${up ? "▲" : "▼"} ${Math.abs(L.k - L.k0)}K with the ${esc(fmtDate(d))} releases (was ${L.k0}K)</div>`; };
-  $("labGrid").innerHTML = labs.map((L, i) => `<div class="lab rv ${i ? "d" + Math.min(i, 3) : ""}"><span class="rank">#${i + 1}</span>${ring(L.k, L.p)}<div><h3>${esc(L.p)}</h3><div class="sub">${L.rel} releases · ${L.rows.length} claims</div>${mv(L)}${strip3(L.n, L.rows.length)}
+  $("labGrid").innerHTML = labs.map((L, i) => `<div class="lab rv ${i ? "d" + Math.min(i, 3) : ""}"><span class="rank">${L.few ? "–" : "#" + (i + 1)}</span>${ring(L.k, L.p)}<div><h3>${esc(L.p)}</h3><div class="sub">${L.rel} releases · ${L.rows.length} claims · ${L.ks.n} scored${L.k !== null ? ` · range ${L.ks.lo}–${L.ks.hi}K` : ""}${L.few ? ` · too few scored claims to rank (needs ${MIN_RANKED})` : ""}</div>${mv(L)}${strip3(L.n, L.rows.length)}
     <div class="cnts">${ORDER.filter(x => L.n[x]).map(x => `<span><i style="background:${VERDICTS[x].color}"></i>${L.n[x]} ${VERDICTS[x].label}</span>`).join("")}</div></div></div>`).join("");
 }
 function renderRail(){
@@ -815,7 +887,7 @@ const sim = () => {
   $("vClaim").textContent = phrase("cost_task", claimed);
   $("vMeas").textContent = meas === 0 ? "no change" : phrase("cost_task", meas);
   const c = { text:"Your launch claim", metric:"cost_task", claimed, ref:{ baseline:100, candidate:100 - meas }, guard: fell ? { label:"Quality index", baseline:50, candidate:47 } : null };
-  const v = refVerdict(c);
+  const v = refVerdict(c, null);
   const prev = $("simOut").dataset.key;
   $("simOut").innerHTML = claimCard({ id:"sim", sources:[] }, c, v, 0).replace('<details class="ev">', '<details class="ev" hidden>').replace('<article class="cl"', '<article class="cl go' + (prev === v.key ? ' still' : '') + '"');
   $("simOut").dataset.key = v.key;
@@ -991,6 +1063,9 @@ function renderWatch(){
 }
 
 /* ---------- Load: live from the Assay repo, snapshot as fallback ---------- */
+/* Archived copies of each source (watch/evidence-archive.json, kept by the watcher) */
+let ARCHIVE = {};
+function archiveLink(url){ const a = ARCHIVE[url]; return a && /^https:\/\/web\.archive\.org\//.test(a.snapshot || "") ? ` · <a href="${esc(a.snapshot)}" target="_blank" rel="noopener">archived copy</a>` : ""; }
 async function getJSON(path){ const r = await fetch(ASSAY.raw + path, { cache:"no-store" }); if(!r.ok) throw new Error(path + " " + r.status); return r.json(); }
 async function loadLive(){
   const idx = await getJSON("scenarios/index.json");
@@ -998,7 +1073,8 @@ async function loadLive(){
   /* Drafts have no checked claims yet: they appear on the release desk, not in the ledger. */
   const scen = (await Promise.all(files.map(f => getJSON("scenarios/" + encodeURIComponent(f)).catch(() => null)))).filter(s => s && s.id && s.status !== "draft");
   if(!scen.length) throw new Error("empty ledger");
-  const [watch, latest] = await Promise.all([ getJSON("watch/known-models.json").catch(() => SNAPSHOT.watch), getJSON("results/latest.json").catch(() => SNAPSHOT.latest) ]);
+  const [watch, latest, arch] = await Promise.all([ getJSON("watch/known-models.json").catch(() => SNAPSHOT.watch), getJSON("results/latest.json").catch(() => SNAPSHOT.latest), getJSON("watch/evidence-archive.json").catch(() => null) ]);
+  if(arch && arch.sources) ARCHIVE = arch.sources;
   return { scenarios: scen, watch, latest };
 }
 function setSource(live){
