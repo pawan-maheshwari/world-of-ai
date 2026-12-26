@@ -11,12 +11,12 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `stotra-sangraha.html` | 1.7 MB | 1742 | 46 |
 | `meridian-test-agents.html` | 721 KB | 4524 | 4 |
 | `shoal.html` | 250 KB | 1983 | 1 |
+| `assay.html` | 234 KB | 1243 | 2 |
 | `harmonia.html` | 221 KB | 2884 | 2 |
-| `assay.html` | 210 KB | 1024 | 2 |
-| `index.html` | 183 KB | 1787 | 4 |
+| `index.html` | 185 KB | 1794 | 4 |
 | `green-llm.html` | 163 KB | 2479 |  |
-| `origin-lens.html` | 87 KB | 1106 |  |
-| `range-studio.html` | 38 KB | 549 |  |
+| `origin-lens.html` | 88 KB | 1106 |  |
+| `range-studio.html` | 39 KB | 549 |  |
 | `tour.html` | 26 KB | 411 |  |
 | `spaces/origin-lens-models/app.py` | 5 KB | 144 |  |
 | `tools/claude/codemap.py` | 5 KB | 129 |  |
@@ -280,6 +280,49 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 - L1970 style
 - L1977 script
 - functions (207): renderDays@685, ledger@689, renderScore@690, saveText@703, toMd@710, $@734, esc@735, clamp@736, sleep@737, rng@738, loadPreset@823, outs@827, remember@829, stage@832, status@833, parseOffline@837, typeOf@843, keys@855, saveKeys@856, ready@858, wait@859, callKey@860, extractJSON@877, b64@878, canSee@880, modelName@882, logCall@883, ask@884, askText@892, aiLine@914, noteHit@915, scrub@916, stripDom@921, deepScrub@923, shield@924, newGuard@926, guardTripped@928, guardFlag@929, guardText@930, judgeModel@936, judgePick@937, askJudge@943, parseLive@948, ddLinks@972, kind@976, pageFacts@979, ddGather@986, ddLive@991, arr@1003, ddOffline@1011, add@1013, cut@1014, research@1028, assignTasks@1032, taskOf@1034, echoKey@1037, isEcho@1039, dropEchoes@1040, taskResults@1042, writerResults@1045, spawn@1049, snap@1060, means@1061, signal@1062, voice@1066, word@1070, applyEvent@1073, pickPosters@1074, influence@1076, fill@1079, siteThemes@1093, openTaskPost@1098, siteCred@1103, sayOnce@1105, groundedResult@1109, taskPost@1112, offlinePosts@1120, lastSaid@1130, saidOf@1132, livePosts@1133, runRound@1157, offlineShock@1180, liveShock@1184, liveFail@1187, run@1193, renderQueue@1227, drawSwarm@1233, legendHTML@1253, renderScrub@1254, selectAgent@1260, drawLines@1266, drawGraph@1282, tr@1283, postHTML@1299, renderFeed@1301, stats@1309, top@1311, ddReportCtx@1319, offlineReport@1324, normQ@1344, quoteFound@1345, judgeSource@1346, judgeLabel@1349, judgeTasks@1350, judgeStats@1381, tmplBanner@1385, writeReport@1389, arr@1403, li@1407, renderReport@1408, renderGuard@1416, renderDD@1418, chip@1419, host@1420, judgeHTML@1430, disagreeHTML@1435, setMode@1444, siteSt@1451, wordsIn@1455, fetchHtml@1456, confSiteNote@1461, renderConf@1462, cleanUrl@1471, textOf@1480, outline@1483, digest@1488, uniq@1489, host@1496, prescan@1507, useSite@1511, shrink@1516, renderShots@1517, shotNote@1518, guideCheck@1522, lineAt@1526, attrs@1527, firstIdx@1529, inner@1532, vis@1533, short@1534, guideSummary@1573, renderGuide@1574, renderAcc@1576, pdfSafe@1584, pesc@1585, tw@1586, buildPdf@1587, rgb@1589, newPage@1590, need@1591, txt@1592, wrap@1593, para@1594, rect@1595, line@1596, circ@1597, head@1598, lst@1624, reportName@1650, consistency@1661, cr@1663, ctxLine@1670, liveReruns@1674, renderCons@1692, stability@1698, announce@1700, renderWho@1707, whoChanged@1710, renderLog@1715, offlineAnswer@1718, renderAll@1733, audienceLabel@1736, aiName@1739, renderProv@1740, liveNote@1745, $@1774, esc@1775, load@1777, save@1778, usd@1781, closed@1787, hit@1788, guarantee@1789, evaluate@1791, priceNow@1824, renderCard@1825, renderFlow@1846, base@1852, owed@1853, renderLedger@1854, renderPrice@1879, canon@1899, hex@1900, sha@1901, b64e@1902, b64d@1903, idb@1905, tx@1907, keyPair@1908, buildRecord@1911, verifyRec@1930, record@1935, recNote@1941, renderRecs@1944, dl@1950, renderAll@1965, on@1979
+### `assay.html`
+- L13 style
+- L347 script
+- L360 section `top`
+- L402 section `wall`
+- L406 h2 `Every claim.`
+- L414 section `labs`
+- L418 h2 `Whose gold is`
+- L425 section `own`
+- L429 h2 `Our questions.`
+- L436 section `releases`
+- L440 h2 `Swipe the`
+- L450 section `desk`
+- L454 h2 `Hot off`
+- L462 section `how`
+- L466 h2 `Strike a`
+- L491 section `fair`
+- L495 h2 `Corrections and`
+- L506 section `watch`
+- L510 h2 `Watching`
+- L529 section `sheet`
+- L536 script
+- L539 data `ASSAY`
+- L546 data `SNAPSHOT`
+- L549 data `DESK_SNAPSHOT`
+- L552 data `METRICS`
+- L557 data `VERDICTS`
+- L565 data `ORDER`
+- L566 data `GLYPH`
+- L567 data `DIR_WORDS`
+- L583 data `NOISE`
+- L584 data `RANKV`
+- L648 data `CROSS`
+- L737 data `MIN_RANKED`
+- L738 data `VWORD`
+- L773 data `PROVIDER`
+- L839 data `DSTAT`
+- L858 data `DATA`
+- L1114 data `DESK`
+- L1168 data `OWNTEST`
+- L1169 data `CATNAME`
+- L1207 data `ARCHIVE`
+- functions (72): delta@569, tolOf@585, stepKey@586, claimKindOf@587, sourcePub@588, refPublishers@589, restatesSource@594, isRankClaim@602, purityAt@603, judgeOne@609, setCrossContext@649, DECISIVE@650, judge@651, scoredPurity@720, karatStats@731, pick@732, k@734, trustNotes@739, refVerdict@757, karatOf@758, $@761, esc@762, phrase@763, fmtDate@769, reduced@770, shortName@771, vsName@772, stamp@775, ring@786, fillRings@798, claimCard@801, src@803, disputeNote@840, renderFair@844, claimURL@850, citation@851, score@860, allRows@867, latestDate@869, renderFresh@870, counts@877, renderCrucible@880, go@904, step@910, renderTicker@915, renderWall@921, strip3@931, renderLabs@932, mv@940, renderRail@944, openSheet@964, closeSheet@982, observe@991, sim@998, apply@1031, upd@1051, size@1068, spawn@1069, count@1071, frame@1072, postCard@1115, renderDesk@1133, focusPost@1141, focusRelease@1146, renderOwn@1170, lab@1183, renderWatch@1194, archiveLink@1208, getJSON@1209, loadLive@1210, setSource@1223, renderAll@1227
 ### `harmonia.html`
 - L18 style
 - L361 style
@@ -351,76 +394,43 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 - L2755 data `AN_SYS`
 - L2833 data `COUNTER_URL`
 - functions (99): daysSince@1202, staleBadge@1206, staleCount@1212, toBand@1219, bandIndex@1226, bandAt@1227, weightedMean@1232, composite@1237, atlasComposite@1238, gatedBand@1258, rubricFor@1315, biggestLever@1316, renderReport@1324, renderVersions@1348, audio@1377, intervalFor@1408, ratioFor@1412, semisForScore@1413, toVoices@1417, sound@1423, renderStaff@1453, yFor@1457, buildGauge@1518, pol@1528, arc@1529, paintGauge@1557, judgeEndpoint@1581, randomTag@1583, median@1592, validateVerdict@1603, str@1612, judgeOnce@1624, scoreViaAI@1648, scoreLocally@1701, escapeHtml@1728, optimizeLocally@1731, has@1733, renderOptimized@1754, done@1768, runId@1774, renderResult@1777, renderAtlas@1879, dots@1916, renderEthics@1917, fmtDate@1942, renderRoadmap@1944, clampScore@1975, liveCheck@1977, initLiveCheck@2016, evalRow@2078, evalMetrics@2083, unsafe@2088, flag@2089, pct@2096, renderEvalOut@2097, runEvalLocal@2144, runEvalJudge@2153, pack@2239, packW@2240, packFloor@2241, packLabel@2242, packRef@2243, canonical@2254, sha256hex@2259, sealReading@2265, b64urlEncode@2295, b64urlDecode@2298, encodeReading@2303, decodeReading@2310, permalinkFor@2321, restoreFromHash@2324, krippendorffInterval@2345, ratingSets@2367, irrReport@2374, makePerturbationProbe@2381, calibrationSVG@2402, x@2405, sparkline@2445, x@2449, historyBlock@2456, parseBatch@2482, csvCell@2493, batchCSV@2497, renderBatch@2509, batchRow@2549, runBatch@2556, worker@2573, setTab@2592, copyText@2602, ok@2603, paint@2612, renderEvalPlaceholder@2722, recentChanges@2726, checkAnnouncements@2761, wireBanner@2792, initBanner@2807, initVisitors@2834, animateCount@2850, step@2852
-### `assay.html`
-- L13 style
-- L338 script
-- L351 section `top`
-- L392 section `wall`
-- L396 h2 `Every claim.`
-- L404 section `labs`
-- L408 h2 `Whose gold is`
-- L415 section `releases`
-- L419 h2 `Swipe the`
-- L429 section `desk`
-- L433 h2 `Hot off`
-- L441 section `how`
-- L445 h2 `Strike a`
-- L470 section `fair`
-- L474 h2 `Corrections and`
-- L485 section `watch`
-- L489 h2 `Watching`
-- L508 section `sheet`
-- L515 script
-- L518 data `ASSAY`
-- L525 data `SNAPSHOT`
-- L528 data `DESK_SNAPSHOT`
-- L531 data `METRICS`
-- L536 data `VERDICTS`
-- L542 data `ORDER`
-- L543 data `GLYPH`
-- L544 data `DIR_WORDS`
-- L593 data `PROVIDER`
-- L655 data `DSTAT`
-- L674 data `DATA`
-- L929 data `DESK`
-- functions (53): delta@546, refVerdict@552, purity@568, karatOf@575, $@581, esc@582, phrase@583, fmtDate@589, reduced@590, shortName@591, vsName@592, stamp@595, ring@606, fillRings@618, claimCard@621, src@623, disputeNote@656, renderFair@660, claimURL@666, citation@667, score@676, allRows@683, latestDate@685, renderFresh@686, counts@693, renderCrucible@696, go@720, step@726, renderTicker@731, renderWall@737, strip3@747, renderLabs@748, mv@755, renderRail@759, openSheet@779, closeSheet@797, observe@806, sim@813, apply@846, upd@866, size@883, spawn@884, count@886, frame@887, postCard@930, renderDesk@948, focusPost@956, focusRelease@961, renderWatch@982, getJSON@994, loadLive@995, setSource@1004, renderAll@1008
 ### `index.html`
 - L11 style
 - L509 script
 - L513 script
 - L516 section `nav`
 - L531 section `links`
-- L559 section `top`
-- L584 div# `panel`
-- L599 section `atlas`
-- L611 section `premium`
-- L650 section `heritage`
-- L654 h2 `Keeping religious artifacts relevant in the age of AI.`
-- L686 section `horizon`
-- L698 section `about`
-- L702 h2 `A small studio drawing a bigger map of who gets to use AI.`
-- L765 section `mission`
-- L773 h2 `AI for every planet.`
-- L826 section `contact`
-- L913 div# `modalBack`
-- L921 div# `modalBody`
-- L925 script
-- L927 data `BEACONS`
-- L1033 data `THEMES`
-- L1231 data `BOT_AV`
-- L1236 data `BOT_INTENTS`
-- L1261 data `BOT_FALLBACK`
-- L1308 data `SHARE_URL`
-- L1309 data `SHARE_TEXT`
-- L1336 data `COUNTER`
-- L1364 data `MODALS`
-- L1422 script
-- L1425 data `THREE_URL`
-- L1428 data `DATA`
-- L1431 data `KEY`
-- L1514 data `ADD`
-- L1650 data `FILTERS`
-- functions (68): renderRows@987, selectBeacon@1010, PTS@1048, ll@1052, rot@1056, slerp@1062, resize@1066, hudCoord@1074, draw@1086, loop@1157, pos@1172, animateTo@1192, onScroll@1209, setTheme@1218, hit@1232, botReply@1262, esc@1266, botScroll@1267, addMsg@1268, clearChips@1273, addChips@1274, typing@1280, botSend@1282, openBot@1295, closeBot@1302, copyLink@1310, done@1312, fb@1313, doShare@1316, fmtCount@1337, animateCount@1338, initVisitors@1343, openModal@1395, closeModal@1396, $@1426, h@1433, open3D@1437, close3D@1459, cssColor@1475, ll2v@1479, fmtLL@1483, hash@1488, vnoise@1489, fbm@1495, glowTex@1496, build@1505, counts@1641, resize@1643, inFilter@1651, buildFilters@1652, visibleOrder@1665, select@1666, deselect@1684, step@1685, flyTo@1687, startTour@1696, run@1698, stopTour@1702, bindInput@1707, end@1718, dist2@1723, clampPh@1733, zoom@1734, setPtr@1735, pick@1736, hoverPick@1740, facing@1743, loop@1744
+- L560 section `top`
+- L585 div# `panel`
+- L600 section `atlas`
+- L612 section `premium`
+- L651 section `heritage`
+- L655 h2 `Keeping religious artifacts relevant in the age of AI.`
+- L687 section `horizon`
+- L699 section `about`
+- L703 h2 `A small studio drawing a bigger map of who gets to use AI.`
+- L766 section `mission`
+- L774 h2 `AI for every planet.`
+- L827 section `contact`
+- L915 div# `modalBack`
+- L923 div# `modalBody`
+- L927 script
+- L929 data `BEACONS`
+- L1039 data `THEMES`
+- L1237 data `BOT_AV`
+- L1242 data `BOT_INTENTS`
+- L1268 data `BOT_FALLBACK`
+- L1315 data `SHARE_URL`
+- L1316 data `SHARE_TEXT`
+- L1343 data `COUNTER`
+- L1371 data `MODALS`
+- L1429 script
+- L1432 data `THREE_URL`
+- L1435 data `DATA`
+- L1438 data `KEY`
+- L1521 data `ADD`
+- L1657 data `FILTERS`
+- functions (68): renderRows@993, selectBeacon@1016, PTS@1054, ll@1058, rot@1062, slerp@1068, resize@1072, hudCoord@1080, draw@1092, loop@1163, pos@1178, animateTo@1198, onScroll@1215, setTheme@1224, hit@1238, botReply@1269, esc@1273, botScroll@1274, addMsg@1275, clearChips@1280, addChips@1281, typing@1287, botSend@1289, openBot@1302, closeBot@1309, copyLink@1317, done@1319, fb@1320, doShare@1323, fmtCount@1344, animateCount@1345, initVisitors@1350, openModal@1402, closeModal@1403, $@1433, h@1440, open3D@1444, close3D@1466, cssColor@1482, ll2v@1486, fmtLL@1490, hash@1495, vnoise@1496, fbm@1502, glowTex@1503, build@1512, counts@1648, resize@1650, inFilter@1658, buildFilters@1659, visibleOrder@1672, select@1673, deselect@1691, step@1692, flyTo@1694, startTour@1703, run@1705, stopTour@1709, bindInput@1714, end@1725, dist2@1730, clampPh@1740, zoom@1741, setPtr@1742, pick@1743, hoverPick@1747, facing@1750, loop@1751
 ### `green-llm.html`
 - L10 style
 - L356 style
