@@ -84,6 +84,11 @@ body.public .public-only{display:block}
 .hchart .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .hchart .xh{stroke:var(--mute);stroke-width:1}
 .hchart .pt{fill:var(--ink);stroke:var(--zone);stroke-width:2}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:st}
+.steps li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;align-items:start;font-size:14px}
+.steps li::before{counter-increment:st;content:counter(st);font:600 15px "Space Grotesk",sans-serif;width:2em;height:2em;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--bg)}
+.route b{display:block}.route a{color:var(--acc)}
+.sign{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px;font-size:14px}
 .acc-big{font:600 30px "Space Grotesk",sans-serif;line-height:1.1}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}}
 body.kn,body.kn button,body.kn select,body.kn input,body.kn textarea{font-family:"Noto Sans Kannada",Inter,system-ui,sans-serif}
@@ -200,6 +205,20 @@ body.public .totop{bottom:84px}
   </div>
  </section>
 
+ <section class="two">
+  <div class="panel">
+   <h2 data-i="howTitle"></h2>
+   <ol class="steps"><li data-i="how1"></li><li data-i="how2"></li><li data-i="how3"></li><li data-i="how4"></li><li data-i="how5"></li></ol>
+   <p class="note" data-i="howNote"></p>
+  </div>
+  <div class="panel official">
+   <h2 data-i="raasTitle"></h2>
+   <p style="margin:0 0 8px;font-size:14px" data-i="raasLead"></p>
+   <ul class="ledger"><li data-i="raas1"></li><li data-i="raas2"></li><li data-i="raas3"></li><li data-i="raas4"></li></ul>
+   <p class="note" id="raasNote"></p>
+  </div>
+ </section>
+
  <section class="panel">
   <h2 data-i="histTitle"></h2>
   <div class="controls"><label><span data-i="histArea"></span> <select id="histPlace"></select></label></div>
@@ -232,13 +251,36 @@ body.public .totop{bottom:84px}
  <section class="panel official">
   <h2 data-i="actTitle"></h2>
   <p class="note" style="margin-top:0" data-i="actNote"></p>
-  <div class="scroll" style="margin-top:10px"><table class="stack" id="tickets"><thead><tr><th data-i="th_place"></th><th data-i="th_src"></th><th data-i="th_idx"></th><th data-i="th_who"></th><th data-i="th_status"></th><th data-i="th_note"></th><th data-i="th_opened"></th></tr></thead><tbody></tbody></table></div>
+  <div class="scroll" style="margin-top:10px"><table class="stack" id="tickets"><thead><tr><th data-i="th_place"></th><th data-i="th_src"></th><th data-i="th_idx"></th><th data-i="th_route"></th><th data-i="th_who"></th><th data-i="th_status"></th><th data-i="th_act"></th><th data-i="th_note"></th><th data-i="th_opened"></th></tr></thead><tbody></tbody></table></div>
   <div class="btns">
    <button id="copyTickets" data-i="copyTickets"></button>
    <button id="copyLog" data-i="copyLog"></button>
    <button id="clearTickets" data-i="clearTickets"></button>
   </div>
   <p class="flash" id="flash" aria-live="polite"></p>
+  <p class="note" data-i="routeNote"></p>
+ </section>
+
+ <section class="panel official">
+  <h2 data-i="resTitle"></h2>
+  <div class="scroll"><table class="stack" id="results"><thead><tr><th data-i="rs_place"></th><th data-i="rs_act"></th><th data-i="rs_before"></th><th data-i="rs_after"></th><th data-i="rs_adj"></th><th data-i="rs_hours"></th><th data-i="rs_cleared"></th><th data-i="rs_held"></th></tr></thead><tbody></tbody></table></div>
+  <p class="note" data-i="resNote"></p>
+ </section>
+
+ <section class="panel official" id="statement">
+  <h2 data-i="stmTitle"></h2>
+  <div class="controls">
+   <label><span data-i="stmMonth"></span> <select id="stmMonth"></select></label>
+   <label><span data-i="stmLevel"></span> <input id="stmLevel" type="number" min="50" max="300" step="10" value="100" style="width:6em"></label>
+   <label><span data-i="stmBase"></span> <input id="stmBase" type="number" min="0" step="1000" placeholder="—" style="width:8em"></label>
+   <label><span data-i="stmFee"></span> <input id="stmFee" type="number" min="0" step="1000" placeholder="—" style="width:8em"></label>
+  </div>
+  <div class="scroll"><table class="stack" id="stmTable"><thead><tr><th data-i="rs_place"></th><th data-i="th_src"></th><th data-i="th_route"></th><th data-i="rs_act"></th><th data-i="rs_before"></th><th data-i="rs_after"></th><th data-i="rs_adj"></th><th data-i="rs_avoided"></th><th data-i="rs_cleared"></th><th data-i="rs_held"></th></tr></thead><tbody></tbody></table></div>
+  <p id="stmSum" style="font-size:14px"></p>
+  <div class="sign" data-i="stmSign"></div>
+  <div class="btns"><button id="stmPrint" data-i="stmPrint"></button><button id="stmCsv" data-i="stmCsv"></button></div>
+  <p class="flash" id="stmFlash" aria-live="polite"></p>
+  <p class="note" data-i="stmNote"></p>
  </section>
 
  <section class="two official">
@@ -326,6 +368,39 @@ en:{title:"Bengaluru Air Watch",sub:"Street-level air quality estimates for Beng
  led_upd:"<b>Updates:</b> an hourly job reads the CPCB feed and the model and saves the latest readings; this page checks for them every 15 minutes.",
  toTop:"Back to top",helpBtn:"Help",helpHead:"Air Watch helper",close:"Close help",send:"Send",helpPh:"Ask, or type a place such as Jayanagar",
  hello:"Hi. I can explain this map, the colours and the buttons. Type a place name, such as Hebbal, to hear its air right now.",
+ howTitle:"How Air Watch cuts pollution",
+ how1:"Sense: every hour it combines official stations, the forecast model and partner sensors into a 500 m estimate.",
+ how2:"Find the cause: it flags hotspots, including ones that keep coming back, and tags a likely source.",
+ how3:"Route to the owner: each ticket names the agency that can fix that cause and gives a ready complaint to send.",
+ how4:"Protect people: residents get plain advice in Kannada and English while the source is being fixed.",
+ how5:"Prove it worked: it compares readings at the spot before and after the action, adjusted for weather, and reports them in a monthly statement.",
+ howNote:"Steps 3 and 5 only pay off when an agency acts on the tickets.",
+ raasTitle:"Results as a Service",
+ raasLead:"The city pays for cleaner air at agreed hotspots, measured by the before-and-after check, rather than for software.",
+ raas1:"Result: fewer unhealthy hours at agreed hotspots.",
+ raas2:"Meter: the weather-adjusted before-and-after check, signed off each month by the ward officer.",
+ raas3:"Fee: a fixed base fee for running the service, plus a fee for each hotspot that stays at or below the agreed level for 30 days. Amounts are to be agreed.",
+ raas4:"Work order (up to ₹25 lakh under Government First), paid by result: 1) live coverage and a 4-week baseline, 2) first hotspots cleared, 3) improvement held for 3 months. The split is to be agreed.",
+ raasNote:"Why it fits: under the National Clean Air Programme, cities have yearly PM10 reduction targets and are scored against them (PIB, March 2023), so a city needs proof that its actions worked.",
+ th_route:"Route to",th_act:"Action date",copyComplaint:"Copy complaint",
+ copiedC:"Complaint copied in English and Kannada. Paste it into one of the channels shown.",
+ r_burn:"GBA solid waste team (BSWML)",r_dust:"GBA ward office: road sweeping, water sprinkling, construction sites",r_traffic:"Bengaluru Traffic Police",
+ r_ind:"Karnataka State Pollution Control Board (KSPCB)",r_mixed:"GBA ward office",r_ozone:"No single local owner; tracked in the monthly statement",
+ c_1533:"GBA helpline 1533 (toll free)",c_wa:"GBA waste WhatsApp 9448197197",c_app:"Sahaaya 2.0 (Namma Bengaluru) app",c_btp:"Traffic Police complaint page",c_112:"Namma 112",c_kspcb:"KSPCB contact page",
+ routeNote:"Channels are from the official BSWML (GBA solid waste) and Bengaluru Traffic Police pages, checked on 26 Dec 2026. Air Watch never sends a complaint itself: you copy it and send it.",
+ resTitle:"Before and after",
+ resNote:"For each ticket with an action date: the estimated AQI at that spot for up to 7 days before and after. The weather-adjusted change subtracts the change the forecast model saw at the same spot, which mostly reflects weather and city-wide shifts. It needs 3 days of readings on each side. While station readings are stale, estimates follow the model and the adjusted change stays near zero.",
+ resNone:"No ticket has an action date yet. Set a ticket to Action taken to start the check.",
+ resWait:"Waiting: {b} days before, {a} days after (needs 3 each)",
+ rs_place:"Hotspot",rs_act:"Action date",rs_before:"Before",rs_after:"After",rs_adj:"Weather-adjusted change",rs_hours:"Hours above level per day",rs_cleared:"Cleared",rs_held:"Held 30 days",rs_avoided:"Unhealthy hours avoided",
+ yes:"Yes",no:"No",pending:"Pending",
+ stmTitle:"Monthly results statement",stmMonth:"Month",stmLevel:"Agreed level (AQI)",stmBase:"Base fee (₹)",stmFee:"Fee per hotspot held 30 days (₹)",
+ stmSum:"{c} of {n} hotspots cleared, {s} held for 30 days. Unhealthy hours avoided: about {h}.",
+ stmDue:"Amount due this month: ₹{a} (base ₹{b} plus {s} × ₹{f}).",stmNoFee:"Enter the agreed fees above to work out the amount due.",
+ stmEmpty:"No actions recorded in this month.",
+ stmSign:"Verified by (ward officer): name ____________ designation ____________ signature ____________ date ________",
+ stmPrint:"Print statement",stmCsv:"Copy statement as CSV",stmCopied:"Statement copied as CSV.",
+ stmNote:"Fees are placeholders to agree with the city. A hotspot counts as cleared when its average after the action is at or below the agreed level and the weather-adjusted change is down. It counts as held when every day for 30 days after the action stays at or below that level. History is kept for 42 days.",
  histTitle:"Last 7 days",histArea:"Area",
  histLead:"{p}: estimated AQI each hour. Moderate or worse in {a} of {h} hours.",
  histPeak:"Worst time of day so far: around {t}.",
@@ -394,6 +469,39 @@ kn:{title:"ಬೆಂಗಳೂರು ಏರ್ ವಾಚ್",sub:"ಅಧಿಕೃ
  led_upd:"<b>ನವೀಕರಣ:</b> ಪ್ರತಿ ಗಂಟೆ ಒಂದು ಸ್ವಯಂಚಾಲಿತ ಕೆಲಸ CPCB ಮಾಹಿತಿ ಮತ್ತು ಮಾದರಿಯನ್ನು ಓದಿ ಇತ್ತೀಚಿನ ಮಾಪನಗಳನ್ನು ಉಳಿಸುತ್ತದೆ; ಈ ಪುಟ ಪ್ರತಿ 15 ನಿಮಿಷಕ್ಕೊಮ್ಮೆ ಅವನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ.",
  toTop:"ಮೇಲಕ್ಕೆ",helpBtn:"ಸಹಾಯ",helpHead:"ಏರ್ ವಾಚ್ ಸಹಾಯಕ",close:"ಸಹಾಯ ಮುಚ್ಚಿ",send:"ಕಳುಹಿಸಿ",helpPh:"ಪ್ರಶ್ನೆ ಕೇಳಿ, ಅಥವಾ ಜಯನಗರದಂತಹ ಸ್ಥಳದ ಹೆಸರು ಬರೆಯಿರಿ",
  hello:"ನಮಸ್ಕಾರ. ಈ ನಕ್ಷೆ, ಬಣ್ಣಗಳು ಮತ್ತು ಗುಂಡಿಗಳ ಬಗ್ಗೆ ನಾನು ವಿವರಿಸಬಲ್ಲೆ. ಈಗಿನ ಗಾಳಿಯ ಸ್ಥಿತಿ ತಿಳಿಯಲು ಹೆಬ್ಬಾಳದಂತಹ ಸ್ಥಳದ ಹೆಸರು ಬರೆಯಿರಿ.",
+ howTitle:"ಏರ್ ವಾಚ್ ಮಾಲಿನ್ಯವನ್ನು ಹೇಗೆ ಕಡಿಮೆ ಮಾಡುತ್ತದೆ",
+ how1:"ಅಳೆಯುವುದು: ಪ್ರತಿ ಗಂಟೆ ಅಧಿಕೃತ ಕೇಂದ್ರಗಳು, ಮುನ್ಸೂಚನೆ ಮಾದರಿ ಮತ್ತು ಪಾಲುದಾರರ ಸೆನ್ಸರ್‌ಗಳನ್ನು ಸೇರಿಸಿ 500 ಮೀ. ಅಂದಾಜು ಮಾಡುತ್ತದೆ.",
+ how2:"ಕಾರಣ ಹುಡುಕುವುದು: ಮಾಲಿನ್ಯ ತಾಣಗಳನ್ನು, ಪದೇ ಪದೇ ಮರುಕಳಿಸುವವನ್ನೂ ಸೇರಿ, ಗುರುತಿಸಿ ಸಂಭವನೀಯ ಮೂಲವನ್ನು ಸೂಚಿಸುತ್ತದೆ.",
+ how3:"ಹೊಣೆ ಇರುವವರಿಗೆ ತಲುಪಿಸುವುದು: ಪ್ರತಿ ಟಿಕೆಟ್ ಆ ಕಾರಣವನ್ನು ಸರಿಪಡಿಸಬಲ್ಲ ಇಲಾಖೆಯನ್ನು ಹೆಸರಿಸುತ್ತದೆ ಮತ್ತು ಕಳುಹಿಸಲು ಸಿದ್ಧವಾದ ದೂರು ನೀಡುತ್ತದೆ.",
+ how4:"ಜನರನ್ನು ರಕ್ಷಿಸುವುದು: ಮೂಲ ಸರಿಯಾಗುವವರೆಗೆ ನಿವಾಸಿಗಳಿಗೆ ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಸರಳ ಸಲಹೆ ಸಿಗುತ್ತದೆ.",
+ how5:"ಫಲಿತಾಂಶ ಸಾಬೀತುಪಡಿಸುವುದು: ಕ್ರಮದ ಮೊದಲು ಮತ್ತು ನಂತರದ ಮಾಪನಗಳನ್ನು ಹವಾಮಾನದ ಪ್ರಭಾವ ತೆಗೆದು ಹೋಲಿಸಿ, ಫಲಿತಾಂಶವನ್ನು ಮಾಸಿಕ ವರದಿಯಲ್ಲಿ ತೋರಿಸುತ್ತದೆ.",
+ howNote:"ಇಲಾಖೆಯು ಟಿಕೆಟ್‌ಗಳ ಮೇಲೆ ಕ್ರಮ ಕೈಗೊಂಡಾಗ ಮಾತ್ರ 3 ಮತ್ತು 5ನೇ ಹಂತಗಳು ಫಲ ನೀಡುತ್ತವೆ.",
+ raasTitle:"ಫಲಿತಾಂಶ ಸೇವೆಯಾಗಿ",
+ raasLead:"ನಗರವು ಸಾಫ್ಟ್‌ವೇರ್‌ಗೆ ಅಲ್ಲ, ಒಪ್ಪಿದ ಮಾಲಿನ್ಯ ತಾಣಗಳಲ್ಲಿ ಶುದ್ಧ ಗಾಳಿಗೆ ಹಣ ಪಾವತಿಸುತ್ತದೆ. ಅದನ್ನು ಕ್ರಮದ ಮೊದಲು ಮತ್ತು ನಂತರದ ಹೋಲಿಕೆಯಿಂದ ಅಳೆಯಲಾಗುತ್ತದೆ.",
+ raas1:"ಫಲಿತಾಂಶ: ಒಪ್ಪಿದ ತಾಣಗಳಲ್ಲಿ ಅನಾರೋಗ್ಯಕರ ಗಾಳಿಯ ಗಂಟೆಗಳು ಕಡಿಮೆ.",
+ raas2:"ಮಾಪಕ: ಹವಾಮಾನದ ಪ್ರಭಾವ ತೆಗೆದ ಮೊದಲು ಮತ್ತು ನಂತರದ ಹೋಲಿಕೆ; ಪ್ರತಿ ತಿಂಗಳು ವಾರ್ಡ್ ಅಧಿಕಾರಿ ದೃಢೀಕರಿಸುತ್ತಾರೆ.",
+ raas3:"ಶುಲ್ಕ: ಸೇವೆ ನಡೆಸಲು ನಿಗದಿತ ಮೂಲ ಶುಲ್ಕ, ಜೊತೆಗೆ 30 ದಿನ ಒಪ್ಪಿದ ಮಟ್ಟದಲ್ಲಿ ಅಥವಾ ಅದಕ್ಕಿಂತ ಕೆಳಗೆ ಉಳಿದ ಪ್ರತಿ ತಾಣಕ್ಕೆ ಶುಲ್ಕ. ಮೊತ್ತಗಳನ್ನು ಒಪ್ಪಿಕೊಳ್ಳಬೇಕಿದೆ.",
+ raas4:"ಕೆಲಸದ ಆದೇಶ (ಗವರ್ನ್‌ಮೆಂಟ್ ಫಸ್ಟ್ ಅಡಿಯಲ್ಲಿ ₹25 ಲಕ್ಷದವರೆಗೆ), ಫಲಿತಾಂಶದ ಆಧಾರದಲ್ಲಿ ಪಾವತಿ: 1) ನೇರ ವ್ಯಾಪ್ತಿ ಮತ್ತು 4 ವಾರಗಳ ಮೂಲ ಮಾಪನ, 2) ಮೊದಲ ತಾಣಗಳ ಸುಧಾರಣೆ, 3) 3 ತಿಂಗಳು ಉಳಿದ ಸುಧಾರಣೆ. ಹಂಚಿಕೆಯನ್ನು ಒಪ್ಪಿಕೊಳ್ಳಬೇಕಿದೆ.",
+ raasNote:"ಏಕೆ ಸೂಕ್ತ: ರಾಷ್ಟ್ರೀಯ ಶುದ್ಧ ಗಾಳಿ ಕಾರ್ಯಕ್ರಮದಡಿ ನಗರಗಳಿಗೆ ವಾರ್ಷಿಕ PM10 ಕಡಿತದ ಗುರಿಗಳಿದ್ದು, ಅವುಗಳ ಆಧಾರದಲ್ಲಿ ಮೌಲ್ಯಮಾಪನ ನಡೆಯುತ್ತದೆ (ಪಿಐಬಿ, ಮಾರ್ಚ್ 2023). ಹಾಗಾಗಿ ಕ್ರಮಗಳು ಫಲ ನೀಡಿದವು ಎಂಬ ಪುರಾವೆ ನಗರಕ್ಕೆ ಬೇಕು.",
+ th_route:"ಯಾರಿಗೆ ದೂರು",th_act:"ಕ್ರಮದ ದಿನಾಂಕ",copyComplaint:"ದೂರು ನಕಲಿಸಿ",
+ copiedC:"ದೂರನ್ನು ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡದಲ್ಲಿ ನಕಲಿಸಲಾಗಿದೆ. ತೋರಿಸಿದ ಯಾವುದಾದರೂ ಮಾರ್ಗದಲ್ಲಿ ಅಂಟಿಸಿ.",
+ r_burn:"ಜಿಬಿಎ ಘನತ್ಯಾಜ್ಯ ತಂಡ (ಬಿಎಸ್‌ಡಬ್ಲ್ಯುಎಂಎಲ್)",r_dust:"ಜಿಬಿಎ ವಾರ್ಡ್ ಕಚೇರಿ: ರಸ್ತೆ ಗುಡಿಸುವಿಕೆ, ನೀರು ಸಿಂಪಡಣೆ, ಕಟ್ಟಡ ಕಾಮಗಾರಿ ಸ್ಥಳಗಳು",r_traffic:"ಬೆಂಗಳೂರು ಸಂಚಾರ ಪೊಲೀಸ್",
+ r_ind:"ಕರ್ನಾಟಕ ರಾಜ್ಯ ಮಾಲಿನ್ಯ ನಿಯಂತ್ರಣ ಮಂಡಳಿ (ಕೆಎಸ್‌ಪಿಸಿಬಿ)",r_mixed:"ಜಿಬಿಎ ವಾರ್ಡ್ ಕಚೇರಿ",r_ozone:"ಒಂದೇ ಸ್ಥಳೀಯ ಹೊಣೆಗಾರರಿಲ್ಲ; ಮಾಸಿಕ ವರದಿಯಲ್ಲಿ ದಾಖಲಾಗುತ್ತದೆ",
+ c_1533:"ಜಿಬಿಎ ಸಹಾಯವಾಣಿ 1533 (ಉಚಿತ)",c_wa:"ಜಿಬಿಎ ಕಸ ವಾಟ್ಸ್‌ಆ್ಯಪ್ 9448197197",c_app:"ಸಹಾಯ 2.0 (ನಮ್ಮ ಬೆಂಗಳೂರು) ಆ್ಯಪ್",c_btp:"ಸಂಚಾರ ಪೊಲೀಸ್ ದೂರು ಪುಟ",c_112:"ನಮ್ಮ 112",c_kspcb:"ಕೆಎಸ್‌ಪಿಸಿಬಿ ಸಂಪರ್ಕ ಪುಟ",
+ routeNote:"ಈ ಮಾರ್ಗಗಳನ್ನು ಬಿಎಸ್‌ಡಬ್ಲ್ಯುಎಂಎಲ್ (ಜಿಬಿಎ ಘನತ್ಯಾಜ್ಯ) ಮತ್ತು ಬೆಂಗಳೂರು ಸಂಚಾರ ಪೊಲೀಸ್ ಅಧಿಕೃತ ಪುಟಗಳಿಂದ 26 ಡಿಸೆಂಬರ್ 2026 ರಂದು ಪರಿಶೀಲಿಸಲಾಗಿದೆ. ಏರ್ ವಾಚ್ ತಾನಾಗಿ ದೂರು ಕಳುಹಿಸುವುದಿಲ್ಲ: ನೀವು ನಕಲಿಸಿ ಕಳುಹಿಸಬೇಕು.",
+ resTitle:"ಕ್ರಮದ ಮೊದಲು ಮತ್ತು ನಂತರ",
+ resNote:"ಕ್ರಮದ ದಿನಾಂಕವಿರುವ ಪ್ರತಿ ಟಿಕೆಟ್‌ಗೆ: ಆ ಸ್ಥಳದಲ್ಲಿ ಕ್ರಮದ 7 ದಿನಗಳ ಮೊದಲು ಮತ್ತು ನಂತರದ ಅಂದಾಜು AQI. ಹವಾಮಾನದ ಪ್ರಭಾವ ತೆಗೆದ ಬದಲಾವಣೆಯು ಅದೇ ಸ್ಥಳದಲ್ಲಿ ಮುನ್ಸೂಚನೆ ಮಾದರಿ ಕಂಡ ಬದಲಾವಣೆಯನ್ನು ಕಳೆಯುತ್ತದೆ; ಅದು ಹೆಚ್ಚಾಗಿ ಹವಾಮಾನ ಮತ್ತು ನಗರದಾದ್ಯಂತದ ಬದಲಾವಣೆ. ಪ್ರತಿ ಬದಿಗೆ 3 ದಿನಗಳ ಮಾಪನ ಬೇಕು. ಕೇಂದ್ರಗಳ ಮಾಪನ ಹಳೆಯದಾಗಿರುವಾಗ ಅಂದಾಜು ಮಾದರಿಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ, ಹಾಗಾಗಿ ಈ ಬದಲಾವಣೆ ಸೊನ್ನೆಯ ಹತ್ತಿರ ಇರುತ್ತದೆ.",
+ resNone:"ಇನ್ನೂ ಯಾವ ಟಿಕೆಟ್‌ಗೂ ಕ್ರಮದ ದಿನಾಂಕವಿಲ್ಲ. ಪರಿಶೀಲನೆ ಆರಂಭಿಸಲು ಟಿಕೆಟ್ ಸ್ಥಿತಿಯನ್ನು ‘ಕ್ರಮ ಕೈಗೊಳ್ಳಲಾಗಿದೆ’ ಎಂದು ಬದಲಿಸಿ.",
+ resWait:"ಕಾಯುತ್ತಿದೆ: ಮೊದಲು {b} ದಿನ, ನಂತರ {a} ದಿನ (ತಲಾ 3 ಬೇಕು)",
+ rs_place:"ಮಾಲಿನ್ಯ ತಾಣ",rs_act:"ಕ್ರಮದ ದಿನಾಂಕ",rs_before:"ಮೊದಲು",rs_after:"ನಂತರ",rs_adj:"ಹವಾಮಾನದ ಪ್ರಭಾವ ತೆಗೆದ ಬದಲಾವಣೆ",rs_hours:"ಮಟ್ಟ ಮೀರಿದ ಗಂಟೆಗಳು (ದಿನಕ್ಕೆ)",rs_cleared:"ಸುಧಾರಿಸಿದೆಯೇ",rs_held:"30 ದಿನ ಉಳಿದಿದೆಯೇ",rs_avoided:"ತಪ್ಪಿದ ಅನಾರೋಗ್ಯಕರ ಗಂಟೆಗಳು",
+ yes:"ಹೌದು",no:"ಇಲ್ಲ",pending:"ಬಾಕಿ",
+ stmTitle:"ಮಾಸಿಕ ಫಲಿತಾಂಶ ವರದಿ",stmMonth:"ತಿಂಗಳು",stmLevel:"ಒಪ್ಪಿದ ಮಟ್ಟ (AQI)",stmBase:"ಮೂಲ ಶುಲ್ಕ (₹)",stmFee:"30 ದಿನ ಉಳಿದ ಪ್ರತಿ ತಾಣಕ್ಕೆ ಶುಲ್ಕ (₹)",
+ stmSum:"{n} ತಾಣಗಳಲ್ಲಿ {c} ಸುಧಾರಿಸಿವೆ, {s} 30 ದಿನ ಉಳಿದಿವೆ. ತಪ್ಪಿದ ಅನಾರೋಗ್ಯಕರ ಗಂಟೆಗಳು: ಸುಮಾರು {h}.",
+ stmDue:"ಈ ತಿಂಗಳು ಪಾವತಿಸಬೇಕಾದ ಮೊತ್ತ: ₹{a} (ಮೂಲ ₹{b} ಜೊತೆಗೆ {s} × ₹{f}).",stmNoFee:"ಪಾವತಿ ಮೊತ್ತ ಲೆಕ್ಕಹಾಕಲು ಮೇಲೆ ಒಪ್ಪಿದ ಶುಲ್ಕಗಳನ್ನು ನಮೂದಿಸಿ.",
+ stmEmpty:"ಈ ತಿಂಗಳು ಯಾವುದೇ ಕ್ರಮ ದಾಖಲಾಗಿಲ್ಲ.",
+ stmSign:"ದೃಢೀಕರಿಸಿದವರು (ವಾರ್ಡ್ ಅಧಿಕಾರಿ): ಹೆಸರು ____________ ಹುದ್ದೆ ____________ ಸಹಿ ____________ ದಿನಾಂಕ ________",
+ stmPrint:"ವರದಿ ಮುದ್ರಿಸಿ",stmCsv:"ವರದಿಯನ್ನು CSV ಆಗಿ ನಕಲಿಸಿ",stmCopied:"ವರದಿಯನ್ನು CSV ಆಗಿ ನಕಲಿಸಲಾಗಿದೆ.",
+ stmNote:"ಶುಲ್ಕಗಳು ನಗರದೊಂದಿಗೆ ಒಪ್ಪಿಕೊಳ್ಳಬೇಕಾದ ತಾತ್ಕಾಲಿಕ ಮೊತ್ತಗಳು. ಕ್ರಮದ ನಂತರದ ಸರಾಸರಿ ಒಪ್ಪಿದ ಮಟ್ಟದಲ್ಲಿ ಅಥವಾ ಕೆಳಗಿದ್ದು, ಹವಾಮಾನದ ಪ್ರಭಾವ ತೆಗೆದ ಬದಲಾವಣೆ ಇಳಿಕೆಯಾಗಿದ್ದರೆ ತಾಣ ಸುಧಾರಿಸಿದೆ ಎಂದು ಎಣಿಸಲಾಗುತ್ತದೆ. ಕ್ರಮದ ನಂತರ 30 ದಿನವೂ ಆ ಮಟ್ಟದಲ್ಲಿ ಅಥವಾ ಕೆಳಗಿದ್ದರೆ ಉಳಿದಿದೆ ಎಂದು ಎಣಿಸಲಾಗುತ್ತದೆ. ಇತಿಹಾಸವನ್ನು 42 ದಿನ ಇರಿಸಲಾಗುತ್ತದೆ.",
  histTitle:"ಕಳೆದ 7 ದಿನಗಳು",histArea:"ಪ್ರದೇಶ",
  histLead:"{p}: ಪ್ರತಿ ಗಂಟೆಯ ಅಂದಾಜು AQI. {h} ಗಂಟೆಗಳಲ್ಲಿ {a} ಗಂಟೆ ಮಧ್ಯಮ ಅಥವಾ ಅದಕ್ಕಿಂತ ಕೆಟ್ಟದು.",
  histPeak:"ಇದುವರೆಗೆ ದಿನದ ಅತಿ ಕೆಟ್ಟ ಸಮಯ: ಸುಮಾರು {t}.",
@@ -533,10 +641,15 @@ const renderHot=()=>{const Lh=hotList();
 const STATUSES=["Open","Inspected","Action taken","Closed"];
 const renderTickets=()=>{const tb=$("tickets").querySelector("tbody");
  tb.innerHTML=tickets.length?tickets.map((k,i)=>`<tr><td>${esc(nm(k.place))}</td><td>${esc(k.keys?k.keys.map(tagName).join("; "):k.tag)}</td><td>${k.v}</td>
+ <td>${routeHtml(k)}<br><button type="button" data-c="${i}" style="margin-top:6px">${esc(t("copyComplaint"))}</button></td>
  <td><input id="who${k.id}" data-i="${i}" data-k="who" value="${esc(k.who)}" placeholder="${esc(t("whoPh"))}" aria-label="${esc(t("th_who"))}"></td>
  <td><select id="st${k.id}" data-i="${i}" data-k="status" aria-label="${esc(t("th_status"))}">${STATUSES.map(s=>`<option value="${s}"${s===k.status?" selected":""}>${esc(t("st_"+s))}</option>`).join("")}</select></td>
- <td><input id="nt${k.id}" data-i="${i}" data-k="note" value="${esc(k.note)}" placeholder="${esc(t("notePh"))}" aria-label="${esc(t("th_note"))}"></td><td>${esc(k.at)}</td></tr>`).join(""):`<tr><td colspan="7">${esc(t("noTickets"))}</td></tr>`;
- tb.querySelectorAll("[data-k]").forEach(el=>el.onchange=()=>{const k=tickets[+el.dataset.i];k[el.dataset.k]=el.value;store.set("baw.tickets",tickets);log("ticket "+el.dataset.k,k.place+": "+el.value)})};
+ <td><input id="ac${k.id}" type="date" data-i="${i}" data-k="actedAt" value="${esc(k.actedAt||"")}" aria-label="${esc(t("th_act"))}"></td>
+ <td><input id="nt${k.id}" data-i="${i}" data-k="note" value="${esc(k.note)}" placeholder="${esc(t("notePh"))}" aria-label="${esc(t("th_note"))}"></td><td>${esc(k.at)}</td></tr>`).join(""):`<tr><td colspan="9">${esc(t("noTickets"))}</td></tr>`;
+ tb.querySelectorAll("[data-k]").forEach(el=>el.onchange=()=>{const k=tickets[+el.dataset.i];k[el.dataset.k]=el.value;
+  if(el.dataset.k==="status"&&(el.value==="Action taken"||el.value==="Closed")&&!k.actedAt){k.actedAt=todayIST();const a=$("ac"+k.id);if(a)a.value=k.actedAt}
+  store.set("baw.tickets",tickets);log("ticket "+el.dataset.k,k.place+": "+el.value);if(el.dataset.k!=="who"&&el.dataset.k!=="note")renderResults()});
+ tb.querySelectorAll("button[data-c]").forEach(b=>b.onclick=()=>{const k=tickets[+b.dataset.c];copy(complaint(k),"flash",t("copiedC"));log("complaint copied",k.place)})};
 
 const renderKpis=()=>{const st=data.stations,rep=st.filter(s=>s.aqi!=null);const worst=rep.slice().sort((a,b)=>b.aqi-a.aqi)[0];
  let mod=0;for(const v of grid.v)if(v>100)mod++;const share=Math.round(mod/grid.v.length*100);
@@ -570,17 +683,18 @@ const renderAcc=()=>{const r=loo(stPts(data.stations),data.model,field),tb=$("ac
  $("accSum").innerHTML=`<div class="acc-big">${esc(t("accBig",{e:Math.round(r.e)}))}</div><p class="note" style="margin:2px 0 8px">${esc(t("accBigL",{f:FIELD(field)}))}</p><p style="margin:0;font-size:14px">${esc(t("accLead",{e:Math.round(r.e),m:Math.round(r.mo),k:r.k,n:r.n}))}</p>`;
  const L_=[t("accSt"),t("accMeas"),t("accEst"),t("accErr"),t("accNear")];
  tb.innerHTML=r.rows.slice().sort((a,b)=>Math.abs(b.est-b.meas)-Math.abs(a.est-a.meas)).map(x=>`<tr><td data-l="${esc(L_[0])}">${esc(nm(x.p.name))}</td><td data-l="${esc(L_[1])}">${Math.round(x.meas)}</td><td data-l="${esc(L_[2])}">${Math.round(x.est)}</td><td data-l="${esc(L_[3])}">${Math.round(Math.abs(x.est-x.meas))}</td><td data-l="${esc(L_[4])}">${x.near.toFixed(1)} km</td></tr>`).join("");
- const hs=histSnaps().filter(h=>h.fresh&&h.t_station!==data.t_station).map(h=>loo(stPts(h.stations),h.model,field)).filter(Boolean);
+ const hs=lastDays(histSnaps(),7).filter(h=>h.fresh&&h.t_station!==data.t_station).map(h=>loo(stPts(h.stations),h.model,field)).filter(Boolean);
  if(hs.length){const all=[...hs,r];const avg=k=>all.reduce((a,x)=>a+x[k],0)/all.length;$("accHist").textContent=t("accHist",{h:all.length,e:Math.round(avg("e")),m:Math.round(avg("mo"))})}else $("accHist").textContent="";
  $("accNote").textContent=t("accNote")};
 
 // Fix 6: rolling 7-day history from data/bengaluru-air/history.json.
-let hist=null,histSel=null;
-const histSnaps=()=>{if(!hist||!hist.entries)return[];const out=[];let st=null,lastTs=null;
- for(const e of hist.entries){let fresh=false;if(e.s){st=e.s.map(([n,lat,lon,aqi,h])=>({n,lat,lon,aqi,by:"",p:Object.fromEntries(Object.entries(h).map(([k,v])=>[k,[null,null,null,v]]))}));fresh=e.ts!==lastTs;lastTs=e.ts}
+let hist=null,histSel=null,_snaps=null;
+const histSnaps=()=>{if(_snaps)return _snaps;if(!hist||!hist.entries)return[];const out=[];let st=null,lastTs=null;
+ for(const e of hist.entries){let fresh=false;if(e.s){st=e.s.map((r,i)=>r&&{n:hist.names[i],lat:hist.coords[i][0],lon:hist.coords[i][1],aqi:r[0],by:"",p:Object.fromEntries(hist.pk.map((k,j)=>[k,[null,null,null,r[1][j]]]))}).filter(Boolean);fresh=e.ts!==lastTs;lastTs=e.ts}
   if(!st)continue;out.push({t:e.tm,t_station:e.ts,fresh,stations:st,model:{lats:hist.lats,lons:hist.lons,conc:e.m}})}
- return out};
-const histSeries=()=>{const S=histSnaps();return S.map(h=>{const f=fuser(stPts(h.stations),h.model,"AQI");return{t:Date.parse(h.t),ts:h.t_station,v:PLACES.map(p=>f(p[2],p[3]))}})};
+ return(_snaps=out)};
+const lastDays=(S,d)=>{if(!S.length)return S;const end=Date.parse(S[S.length-1].t);return S.filter(h=>Date.parse(h.t)>end-d*864e5)};
+const histSeries=()=>{const S=lastDays(histSnaps(),7);return S.map(h=>{const f=fuser(stPts(h.stations),h.model,"AQI");return{t:Date.parse(h.t),ts:h.t_station,v:PLACES.map(p=>f(p[2],p[3]))}})};
 const hourOf=ms=>+new Date(ms).toLocaleString("en-GB",{hour:"numeric",hour12:false,timeZone:"Asia/Kolkata"});
 const renderHist=()=>{const sel=$("histPlace");
  sel.innerHTML=PLACES.map((p,i)=>`<option value="${i}">${esc(plName(p))}</option>`).join("");
@@ -613,7 +727,56 @@ const renderRec=H=>{const box=$("recurring");const dayOf=ms=>new Date(ms).toLoca
  if(days.size<3){box.innerHTML=`<p class="note" style="margin:0">${esc(t("recWait",{h:H.length}))}</p>`;return}
  const rec=PLACES.map((p,i)=>{const badH=H.filter(h=>h.v[i]>100);return{p,a:badH.length,d:new Set(badH.map(h=>dayOf(h.t))).size}}).filter(x=>x.a>=H.length/4&&x.d>=3).sort((a,b)=>b.a-a.a);
  box.innerHTML=rec.length?rec.map(x=>`<div class="row" style="grid-template-columns:minmax(0,9em) minmax(0,1fr)"><span>${esc(plName(x.p))}</span><span>${esc(t("recRow",{a:x.a,h:H.length,d:x.d}))}</span></div>`).join(""):`<p class="note" style="margin:0">${esc(t("recNone"))}</p>`};
-const loadHist=async()=>{try{const r=await fetch("data/bengaluru-air/history.json",{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();if(!j.entries)throw 0;hist=j}catch(e){hist=null}renderHist();renderAcc()};
+const loadHist=async()=>{try{const r=await fetch("data/bengaluru-air/history.json",{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();if(!j.entries||j.v!==2)throw 0;hist=j}catch(e){hist=null}_snaps=null;renderHist();renderAcc();renderResults()};
+
+// Step 3: route each ticket to the agency that owns the likely cause. Channels checked on official pages, 26 Dec 2026.
+const CH={c_1533:null,c_wa:null,c_app:"https://play.google.com/store/apps/details?id=com.nammabengaluruNew.org",c_btp:"https://btp.karnataka.gov.in/complaint/en",c_112:null,c_kspcb:"https://kspcb.karnataka.gov.in/contact-us-0"};
+const ROUTES={burn:["c_wa","c_1533","c_app"],ind:["c_kspcb"],dust:["c_1533","c_app"],traffic:["c_btp","c_112"],mixed:["c_1533","c_app"],ozone:[]};
+const ROUTE_ORDER=["burn","ind","dust","traffic","mixed","ozone"];
+const routeKey=k=>{const ks=k.keys||[];return ROUTE_ORDER.find(r=>ks.includes(r))||"mixed"};
+const routeHtml=k=>{const r=routeKey(k);return`<span class="route"><b>${esc(t("r_"+r))}</b>${ROUTES[r].map(c=>CH[c]?`<a href="${CH[c]}" target="_blank" rel="noopener">${esc(t(c))}</a>`:esc(t(c))).join(" · ")}</span>`};
+const complaint=k=>{const c=cat(k.v),ks=k.keys||[],ll=`${(+k.lat).toFixed(4)}, ${(+k.lon).toFixed(4)}`;
+ const en=`Air pollution complaint: ${k.place}, Bengaluru (map point ${ll}).\nAir Watch reading on ${k.at}: index ${k.v} (${c[1]}).\nLikely cause: ${ks.map(x=>T.en["tag_"+x]).join("; ")||k.tag}.\nPlease inspect and take action. Reference: AW-${k.id}.`;
+ const kn=`ವಾಯು ಮಾಲಿನ್ಯ ದೂರು: ${STN_KN[k.place]||k.place}, ಬೆಂಗಳೂರು (ನಕ್ಷೆ ಬಿಂದು ${ll}).\n${k.at} ರಂದು ಏರ್ ವಾಚ್ ಮಾಪನ: ಸೂಚ್ಯಂಕ ${k.v} (${c[2]}).\nಸಂಭವನೀಯ ಕಾರಣ: ${ks.map(x=>T.kn["tag_"+x]).join("; ")||k.tag}.\nದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ ಕ್ರಮ ಕೈಗೊಳ್ಳಿ. ಉಲ್ಲೇಖ: AW-${k.id}.`;
+ return en+"\n\n"+kn};
+
+// Step 5: before and after at the ticket's spot, with the forecast model as the weather control.
+const IST=19800000,dayKey=ms=>new Date(ms+IST).toISOString().slice(0,10),todayIST=()=>dayKey(Date.now());
+const spotSeries=(lat,lon)=>histSnaps().map(h=>({t:Date.parse(h.t),v:fuser(stPts(h.stations),h.model,"AQI")(lat,lon),m:modelSubs(lat,lon,h.model).AQI}));
+const baCheck=(k,level)=>{if(!k.actedAt)return null;const t0=Date.parse(k.actedAt+"T00:00:00+05:30");if(isNaN(t0))return null;const S=spotSeries(+k.lat,+k.lon);
+ const B=S.filter(x=>x.t<t0&&x.t>=t0-7*864e5),A=S.filter(x=>x.t>=t0&&x.t<t0+7*864e5),A30=S.filter(x=>x.t>=t0&&x.t<t0+30*864e5);
+ const days=a=>new Set(a.map(x=>dayKey(x.t))).size,avg=(a,f)=>a.reduce((s,x)=>s+x[f],0)/a.length;
+ const r={bDays:days(B),aDays:days(A),ok:days(B)>=3&&days(A)>=3};if(!r.ok)return r;
+ r.before=avg(B,"v");r.after=avg(A,"v");r.adj=(r.after-r.before)-(avg(A,"m")-avg(B,"m"));
+ r.hb=B.filter(x=>x.v>level).length/r.bDays;r.ha=A.filter(x=>x.v>level).length/r.aDays;
+ r.cleared=r.after<=level&&r.adj<0;
+ const byD={};A30.forEach(x=>{(byD[dayKey(x.t)]=byD[dayKey(x.t)]||[]).push(x.v)});const dm=Object.values(byD).map(a=>a.reduce((s,v)=>s+v,0)/a.length);
+ r.held=dm.length>=30?dm.every(v=>v<=level):(dm.some(v=>v>level)?false:null);
+ r.avoided=Math.max(0,r.hb-r.ha)*days(A30);return r};
+const yn=v=>v==null?t("pending"):t(v?"yes":"no");
+const sgn=v=>(v>0?"+":"")+Math.round(v);
+const level=()=>Math.max(1,+$("stmLevel").value||100);
+const renderResults=()=>{const tb=$("results").querySelector("tbody"),L_=["rs_place","rs_act","rs_before","rs_after","rs_adj","rs_hours","rs_cleared","rs_held"].map(x=>esc(t(x)));
+ const acted=tickets.filter(k=>k.actedAt);
+ if(!acted.length){tb.innerHTML=`<tr><td colspan="8">${esc(t("resNone"))}</td></tr>`;renderStatement();return}
+ tb.innerHTML=acted.map(k=>{const r=baCheck(k,level());const c0=`<td data-l="${L_[0]}">${esc(nm(k.place))}</td><td data-l="${L_[1]}">${esc(k.actedAt)}</td>`;
+  if(!r||!r.ok)return`<tr>${c0}<td colspan="6">${esc(t("resWait",{b:r?r.bDays:0,a:r?r.aDays:0}))}</td></tr>`;
+  return`<tr>${c0}<td data-l="${L_[2]}">${Math.round(r.before)}</td><td data-l="${L_[3]}">${Math.round(r.after)}</td><td data-l="${L_[4]}">${sgn(r.adj)}</td><td data-l="${L_[5]}">${r.hb.toFixed(1)} → ${r.ha.toFixed(1)}</td><td data-l="${L_[6]}">${yn(r.cleared)}</td><td data-l="${L_[7]}">${yn(r.held)}</td></tr>`}).join("");
+ renderStatement()};
+
+// Monthly results statement: the billing meter for Results as a Service.
+const stmRows=()=>{const m=$("stmMonth").value;return tickets.filter(k=>k.actedAt&&k.actedAt.slice(0,7)===m).map(k=>({k,r:baCheck(k,level())}))};
+const renderStatement=()=>{const sel=$("stmMonth"),cur=sel.value;const months=[...new Set([todayIST().slice(0,7),...tickets.filter(k=>k.actedAt).map(k=>k.actedAt.slice(0,7))])].sort().reverse();
+ sel.innerHTML=months.map(m=>`<option value="${m}">${esc(new Date(m+"-15").toLocaleDateString(lang==="kn"?"kn-IN":"en-IN",{month:"long",year:"numeric"}))}</option>`).join("");sel.value=months.includes(cur)?cur:months[0];
+ const rows=stmRows(),tb=$("stmTable").querySelector("tbody"),L_=["rs_place","th_src","th_route","rs_act","rs_before","rs_after","rs_adj","rs_avoided","rs_cleared","rs_held"].map(x=>esc(t(x)));
+ if(!rows.length){tb.innerHTML=`<tr><td colspan="10">${esc(t("stmEmpty"))}</td></tr>`;$("stmSum").textContent="";return}
+ tb.innerHTML=rows.map(({k,r})=>{const ok=r&&r.ok;return`<tr><td data-l="${L_[0]}">${esc(nm(k.place))}</td><td data-l="${L_[1]}">${esc(k.keys?k.keys.map(tagName).join("; "):k.tag)}</td><td data-l="${L_[2]}">${esc(t("r_"+routeKey(k)))}</td><td data-l="${L_[3]}">${esc(k.actedAt)}</td>
+  <td data-l="${L_[4]}">${ok?Math.round(r.before):"–"}</td><td data-l="${L_[5]}">${ok?Math.round(r.after):"–"}</td><td data-l="${L_[6]}">${ok?sgn(r.adj):"–"}</td><td data-l="${L_[7]}">${ok?Math.round(r.avoided):"–"}</td><td data-l="${L_[8]}">${ok?yn(r.cleared):esc(t("pending"))}</td><td data-l="${L_[9]}">${ok?yn(r.held):esc(t("pending"))}</td></tr>`}).join("");
+ const ok=rows.filter(x=>x.r&&x.r.ok),c=ok.filter(x=>x.r.cleared).length,s=ok.filter(x=>x.r.held===true).length,h=Math.round(ok.reduce((a,x)=>a+x.r.avoided,0));
+ const b=$("stmBase").value,f=$("stmFee").value;
+ $("stmSum").textContent=t("stmSum",{c,n:rows.length,s,h})+" "+(b!==""&&f!==""?t("stmDue",{a:(+b+s*+f).toLocaleString("en-IN"),b:(+b).toLocaleString("en-IN"),s,f:(+f).toLocaleString("en-IN")}):t("stmNoFee"))};
+const stmCsv=()=>["hotspot,likely_source,route_to,action_date,before_aqi,after_aqi,weather_adjusted_change,unhealthy_hours_avoided,cleared,held_30_days"].concat(stmRows().map(({k,r})=>{const ok=r&&r.ok;
+ return[k.place,k.keys?k.keys.map(x=>T.en["tag_"+x]).join("; "):k.tag,T.en["r_"+routeKey(k)],k.actedAt,ok?Math.round(r.before):"",ok?Math.round(r.after):"",ok?Math.round(r.adj):"",ok?Math.round(r.avoided):"",ok?(r.cleared?"yes":"no"):"pending",ok?(r.held==null?"pending":r.held?"yes":"no"):"pending"].map(csvCell).join(",")})).join("\n");
 
 const renderLegend=()=>{$("legend").innerHTML=CATS.map((c,i)=>`<span><i style="background:${c[3]}"></i>${esc(catName(c))} ${i?CATS[i-1][0]+1:0}${i<CATS.length-1?"–"+c[0]:"+"}</span>`).join("")+`<span><i style="background:var(--bg);border:1px solid var(--line)"></i>${esc(t("shadedLegend"))}</span>`};
 
@@ -621,8 +784,8 @@ const renderLedger=()=>{const px=partners.length?t(sampleLoaded?"led_nS":"led_n"
  $("ledger").innerHTML=[t("led_st",{n:data.stations.length,t:esc(fmtT(data.t_station))}),t("led_model",{t:esc(fmtT(data.t_model))}),t("led_part",{x:esc(px)}),t("led_method"),t("led_limits",{n:data.stations.length}),t("led_upd")].map(x=>`<li>${x}</li>`).join("")};
 
 const setStatus=()=>{const stale=Date.now()-Date.parse(data.t_station)>3*3600e3;$("dataStatus").textContent=`${t(isLive&&!stale?"live":"stations")}: ${fmtT(data.t_station)}`+(isLive&&stale&&data.t_model?` · ${t("forecast")}: ${fmtT(data.t_model)}`:"")};
-const renderAll=()=>{build();renderLegend();draw();renderKpis();renderHot();renderAreas();renderRanges();renderLedger();renderTickets();setStatus();renderAcc();renderHist()};
-const renderText=()=>{renderLegend();draw();renderKpis();renderHot();renderAreas();renderRanges();renderLedger();renderTickets();setStatus();renderAcc();renderHist()};
+const renderAll=()=>{build();renderLegend();draw();renderKpis();renderHot();renderAreas();renderRanges();renderLedger();renderTickets();setStatus();renderAcc();renderHist();renderResults();$("raasNote").innerHTML=esc(t("raasNote"))+' <a href="https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1909910" target="_blank" rel="noopener">PIB</a>'};
+const renderText=()=>{renderLegend();draw();renderKpis();renderHot();renderAreas();renderRanges();renderLedger();renderTickets();setStatus();renderAcc();renderHist();renderResults();$("raasNote").innerHTML=esc(t("raasNote"))+' <a href="https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1909910" target="_blank" rel="noopener">PIB</a>'};
 
 const flash=(id,m)=>{$(id).textContent=m;setTimeout(()=>{if($(id).textContent===m)$(id).textContent=""},5000)};
 
@@ -641,7 +804,7 @@ $("clearCsv").onclick=()=>{partners=[];sampleLoaded=false;log("partner sensors r
 
 const copy=async(txt,id,ok)=>{try{await navigator.clipboard.writeText(txt);flash(id,ok)}catch(e){flash(id,t("copyBlocked"))}};
 const csvCell=s=>`"${String(s??"").replace(/"/g,'""')}"`;
-$("copyTickets").onclick=()=>{copy(["place,lat,lon,likely_source,index,assigned_to,status,note,opened"].concat(tickets.map(k=>[k.place,k.lat,k.lon,k.tag,k.v,k.who,k.status,k.note,k.at].map(csvCell).join(","))).join("\n"),"flash",t("copiedT"));log("tickets copied")};
+$("copyTickets").onclick=()=>{copy(["place,lat,lon,likely_source,index,route_to,assigned_to,status,action_date,note,opened"].concat(tickets.map(k=>[k.place,k.lat,k.lon,k.tag,k.v,T.en["r_"+routeKey(k)],k.who,k.status,k.actedAt||"",k.note,k.at].map(csvCell).join(","))).join("\n"),"flash",t("copiedT"));log("tickets copied")};
 $("copyLog").onclick=()=>{copy(["time,action,detail"].concat(uselog.map(u=>[u.t,u.a,u.d].map(csvCell).join(","))).join("\n"),"flash",t("copiedL",{n:uselog.length}))};
 let clearArmed=false;$("clearTickets").onclick=()=>{if(!clearArmed){clearArmed=true;$("clearTickets").textContent=t("clearArmed");setTimeout(()=>{clearArmed=false;$("clearTickets").textContent=t("clearTickets")},4000);return}
  tickets=[];store.set("baw.tickets",tickets);log("tickets cleared");clearArmed=false;$("clearTickets").textContent=t("clearTickets");renderTickets()};
@@ -693,6 +856,12 @@ const ro=new ResizeObserver(()=>{size();draw()});ro.observe($("mapbox"));
 log("opened");size();build();
 const saved=store.get("baw.lang",null);applyLang(saved||((navigator.language||"").startsWith("kn")?"kn":"en"),false);
 tryLive(false);loadHist();setInterval(()=>{tryLive(false);loadHist()},15*60*1000);
+["stmMonth","stmLevel","stmBase","stmFee"].forEach(id=>$(id).addEventListener("change",()=>{id==="stmLevel"?renderResults():renderStatement()}));
+$("stmCsv").onclick=()=>{copy(stmCsv(),"stmFlash",t("stmCopied"));log("statement copied",$("stmMonth").value)};
+$("stmPrint").onclick=()=>{const w=window.open("","_blank");if(!w){flash("stmFlash",t("copyBlocked"));return}
+ const html=`<!doctype html><html lang="${lang}"><meta charset="utf-8"><title>${esc(t("stmTitle"))}</title><style>body{font:14px system-ui,"Noto Sans Kannada",sans-serif;margin:24px;color:#111}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:6px;text-align:left;vertical-align:top}h1{font-size:20px}</style>
+ <h1>${esc(t("title"))}: ${esc(t("stmTitle"))}, ${esc($("stmMonth").selectedOptions?.[0]?.textContent||"")}</h1><p>${esc(t("stmLevel"))}: ${level()}</p>${$("stmTable").outerHTML}<p>${esc($("stmSum").textContent)}</p><p style="margin-top:40px">${esc(t("stmSign"))}</p><p style="color:#555">${esc(t("stmNote"))}</p>`;
+ w.document.write(html);w.document.close();w.focus();w.print();log("statement printed",$("stmMonth").value)};
 $("histPlace").onchange=e=>{histSel=+e.target.value;renderHist();log("history area",PLACES[histSel][0])};
 }
 </script>
