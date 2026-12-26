@@ -4,7 +4,7 @@ Fetches CPCB's public CAAQMS feed (Bengaluru stations) and the Open-Meteo
 CAMS air-quality model on a small grid, and writes data/latest.json in the
 format the page reads. Standard library only.
 Usage: python tools/air/fetch_bengaluru_air.py data/bengaluru-air/latest.json [data/bengaluru-air/history.json]
-The optional second path keeps a rolling 7-day history: one entry per model hour,
+The optional second path keeps a rolling 42-day history (the page shows the last 7 days; the before-and-after check needs up to 37): one entry per model hour,
 with station readings stored only when they change.
 """
 import json, sys, urllib.request, xml.etree.ElementTree as ET
@@ -72,19 +72,33 @@ def previous(path):
     except (OSError, ValueError):
         return {}
 
-KEEP = timedelta(days=7)
+KEEP = timedelta(days=42)
+PK = ["PM2.5", "PM10", "NO2", "OZONE", "CO", "SO2"]
 
-def compact(st):
-    return [[s["n"], round(s["lat"], 5), round(s["lon"], 5), s["aqi"],
-             {k: v[3] for k, v in s["p"].items() if v and v[3] is not None}] for s in st]
+def compact(st, names):
+    # One row per station in `names` order: [aqi, [hourly sub-index per pollutant in PK order]], or None if absent.
+    by = {s["n"]: s for s in st}
+    return [[by[n]["aqi"], [(by[n]["p"].get(k) or [None] * 4)[3] for k in PK]] if n in by else None for n in names]
+
+def rint(a):
+    return [[None if x is None else round(x) for x in r] for r in a]
 
 def add_history(path, ts, st, tm, m):
     h = previous(path)
+    if h.get("v") != 2:
+        h = {}
+    names = h.get("names", [])
+    coords = h.get("coords", [])
+    for s in st:
+        if s["n"] not in names:
+            names.append(s["n"])
+            coords.append([round(s["lat"], 5), round(s["lon"], 5)])
     entries = h.get("entries", [])
     if entries and entries[-1]["tm"] == tm:
         return len(entries)
     last_s = next((e["ts"] for e in reversed(entries) if e.get("s") is not None), None)
-    entries.append({"tm": tm, "ts": ts, "s": None if ts == last_s else compact(st), "m": m["conc"]})
+    entries.append({"tm": tm, "ts": ts, "s": None if ts == last_s else compact(st, names),
+                    "m": {k: rint(v) for k, v in m["conc"].items()}})
     newest = datetime.fromisoformat(tm)
     keep = [e for e in entries if newest - datetime.fromisoformat(e["tm"]) <= KEEP]
     # The oldest kept entry must carry station readings, since later ones may refer back to it.
@@ -93,7 +107,8 @@ def add_history(path, ts, st, tm, m):
         carry = next((e for e in reversed(dropped) if e.get("s") is not None), None)
         if carry:
             keep[0]["s"] = carry["s"]
-    json.dump({"v": 1, "lats": m["lats"], "lons": m["lons"], "entries": keep}, open(path, "w"), separators=(",", ":"))
+    json.dump({"v": 2, "pk": PK, "names": names, "coords": coords, "lats": m["lats"], "lons": m["lons"], "entries": keep},
+              open(path, "w"), separators=(",", ":"))
     return len(keep)
 
 if __name__ == "__main__":
