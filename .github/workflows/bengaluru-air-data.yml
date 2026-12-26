@@ -20,12 +20,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch latest readings
-        run: python tools/air/fetch_bengaluru_air.py data/bengaluru-air/latest.json
+        run: python tools/air/fetch_bengaluru_air.py data/bengaluru-air/latest.json data/bengaluru-air/history.json
       - name: Commit if changed
         run: |
           git config user.name "air-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/bengaluru-air/latest.json
+          git add data/bengaluru-air/latest.json data/bengaluru-air/history.json
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "Bengaluru air data: hourly refresh"
           git pull --rebase origin "${GITHUB_REF_NAME}"
