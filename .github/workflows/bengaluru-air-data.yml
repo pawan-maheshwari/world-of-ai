@@ -1,0 +1,32 @@
+# Refreshes data/bengaluru-air/latest.json for bengaluru-air-watch.html every hour.
+# Sources: CPCB's public CAAQMS feed and the Open-Meteo CAMS air-quality model.
+name: Bengaluru Air Watch data
+on:
+  schedule:
+    - cron: "12 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bengaluru-air-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch latest readings
+        run: python tools/air/fetch_bengaluru_air.py data/bengaluru-air/latest.json
+      - name: Commit if changed
+        run: |
+          git config user.name "air-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bengaluru-air/latest.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Bengaluru air data: hourly refresh"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
