@@ -6,7 +6,7 @@
 <title>Bengaluru Air Watch</title>
 <meta name="claude:search" content="A working prototype of a street-level air quality map for Bengaluru that blends official monitoring stations with a weather model on a 500 m grid. You pick a pollutant, hover the map, see likely pollution sources at hotspots, open action tickets and switch to a simple public view. It looks like an engineering datasheet with a blue title strip and a heat map of the city.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111318,#e9ecf5);--mute:light-dark(#555b6b,#9aa3b8);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d6dcef,#273055);--cobalt:#1240e0;--acc:light-dark(#1240e0,#7d9bff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -78,6 +78,25 @@ body.public .public-only{display:block}
 .pill{font:600 15px "Space Grotesk",sans-serif;border-radius:8px;padding:8px 10px;color:#111;text-align:center;min-width:5.5em}
 .scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}}
+body.kn,body.kn button,body.kn select,body.kn input,body.kn textarea{font-family:"Noto Sans Kannada",Inter,system-ui,sans-serif}
+body.kn h1,body.kn h2,body.kn h3,body.kn .kpi b,body.kn .badge,body.kn .pill{font-family:"Noto Sans Kannada","Space Grotesk",sans-serif;line-height:1.3}
+.toprow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+.lang button{min-width:5.5em}
+.totop{position:fixed;right:18px;bottom:84px;width:48px;height:48px;padding:0;border-radius:50%;background:var(--cobalt);color:#fff;border:0;font-size:22px;box-shadow:0 4px 14px #0004;z-index:20}
+.helpbtn{position:fixed;right:18px;bottom:20px;border-radius:999px;background:var(--cobalt);color:#fff;border:0;box-shadow:0 4px 14px #0004;z-index:20;font-weight:600}
+.help{position:fixed;right:18px;bottom:78px;width:min(380px,calc(100vw - 36px));max-height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #0005;z-index:30}
+.help[hidden]{display:none}
+.helphead{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--cobalt);color:#fff;border-radius:14px 14px 0 0}
+.helphead .x{background:transparent;color:#fff;border:0;font-size:24px;min-width:44px;padding:0}
+.helplog{flex:1;overflow-y:auto;padding:12px;display:grid;gap:8px;align-content:start}
+.msg{padding:8px 10px;border-radius:10px;font-size:15px;max-width:92%}
+.msg.bot{background:var(--zone)}
+.msg.me{background:var(--cobalt);color:#fff;justify-self:end}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px;max-height:132px;overflow-y:auto}
+.chips button{min-height:36px;font-size:14px;border-radius:999px;padding:0 12px}
+.helpform{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.helpform input{flex:1}
+body.public .totop{bottom:84px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .woa-ribbon{background:#05070F;border-bottom:1px solid #1E2440;padding-top:env(safe-area-inset-top,0px);position:relative;z-index:5}
 .woa-in{max-width:1120px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:500 11px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;color:#9AA6C2}
@@ -101,14 +120,20 @@ body.public .public-only{display:block}
 </div>
 <header class="strip">
  <div class="wrap">
-  <h1 id="headline">Bengaluru Air Watch</h1>
-  <p id="sub">Street-level air quality estimates for Bengaluru, built on official stations and a weather model, with likely sources and an action list.</p>
-  <div class="bar">
-   <div class="seg" role="group" aria-label="View">
-    <button id="vOfficial" aria-pressed="true">Officer view</button>
-    <button id="vPublic" aria-pressed="false">Public view</button>
+  <div class="toprow">
+   <h1 id="headline" data-i="title">Bengaluru Air Watch</h1>
+   <div class="seg lang" role="group" aria-label="Language / ಭಾಷೆ">
+    <button id="lEn" aria-pressed="true" lang="en">English</button>
+    <button id="lKn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button>
    </div>
-   <button id="refresh" class="pri" style="background:#fff;color:var(--cobalt);border-color:#fff">Refresh data</button>
+  </div>
+  <p id="sub" data-i="sub"></p>
+  <div class="bar">
+   <div class="seg" role="group" id="viewGroup">
+    <button id="vOfficial" aria-pressed="true" data-i="officer"></button>
+    <button id="vPublic" aria-pressed="false" data-i="public"></button>
+   </div>
+   <button id="refresh" class="pri" style="background:#fff;color:var(--cobalt);border-color:#fff" data-i="refresh"></button>
    <span class="status" id="dataStatus"></span>
   </div>
  </div>
@@ -120,88 +145,88 @@ body.public .public-only{display:block}
  <section class="grid">
   <div class="panel">
    <div class="controls">
-    <label>Show
-     <select id="field" aria-label="Pollutant">
-      <option value="AQI">Air quality index (worst pollutant now)</option>
-      <option value="PM2.5">PM2.5 index</option>
-      <option value="PM10">PM10 index</option>
-      <option value="NO2">NO2 index</option>
-      <option value="OZONE">Ozone index</option>
-      <option value="CO">CO index</option>
+    <label><span data-i="show"></span>
+     <select id="field">
+      <option value="AQI" data-i="f_AQI_long"></option>
+      <option value="PM2.5" data-i="f_PM2.5"></option>
+      <option value="PM10" data-i="f_PM10"></option>
+      <option value="NO2" data-i="f_NO2"></option>
+      <option value="OZONE" data-i="f_OZONE"></option>
+      <option value="CO" data-i="f_CO"></option>
      </select>
     </label>
-    <label><input type="checkbox" id="showConf" checked> Shade low-confidence areas</label>
-    <label><input type="checkbox" id="showPlaces" checked> Place names</label>
+    <label><input type="checkbox" id="showConf" checked> <span data-i="shade"></span></label>
+    <label><input type="checkbox" id="showPlaces" checked> <span data-i="places"></span></label>
    </div>
    <div class="mapbox" id="mapbox">
-    <canvas id="map" aria-label="Map of estimated air quality across Bengaluru"></canvas>
+    <canvas id="map"></canvas>
     <div class="tip" id="tip" role="status"></div>
    </div>
    <div class="legend" id="legend"></div>
-   <p class="note">Each square is about 500 m. Values are on India's National Air Quality Index scale. Squares far from any sensor are shaded: treat them as rough estimates. Circles are official stations; diamonds are partner sensors.</p>
+   <p class="note" data-i="mapNote"></p>
   </div>
 
   <div class="panel official">
-   <h2>Right now</h2>
+   <h2 data-i="rightNow"></h2>
    <div class="kpis" id="kpis"></div>
-   <h3 style="margin:16px 0 8px">Model alone versus stations</h3>
+   <h3 style="margin:16px 0 8px" data-i="modelVs"></h3>
    <p class="note" id="modelGap" style="margin-top:0"></p>
   </div>
 
   <div class="panel public-only">
-   <h2>What to do today</h2>
+   <h2 data-i="todo"></h2>
    <div class="advice" id="advice"></div>
   </div>
  </section>
 
  <section class="two">
   <div class="panel official">
-   <h2>Hotspots and likely sources</h2>
+   <h2 data-i="hotTitle"></h2>
    <div class="hot" id="hotspots"></div>
-   <p class="note">The badge shows the higher of the latest hour and the official 24-hour index. Source tags are rule-based guesses from the mix of pollutants, the day's peaks and nearby industrial areas. Confirm them on the ground before acting.</p>
+   <p class="note" data-i="hotNote"></p>
   </div>
   <div class="panel">
-   <h2 id="areaTitle">By area</h2>
+   <h2 id="areaTitle"></h2>
    <div class="rows" id="areas"></div>
-   <p class="note">Estimate at each locality's centre. Localities are approximate points, not ward boundaries.</p>
+   <p class="note" data-i="areaNote"></p>
   </div>
  </section>
 
  <section class="panel official">
-  <h2 id="rangeTitle">Stations: last 24 hours</h2>
+  <h2 id="rangeTitle"></h2>
   <div class="rows" id="ranges"></div>
-  <p class="note">Line: lowest to highest in the last 24 hours. Dot: 24-hour average. Bar mark: the latest hour. Blank rows mean the station is not reporting that pollutant.</p>
+  <p class="note" data-i="rangeNote"></p>
  </section>
 
  <section class="panel official">
-  <h2>Action list</h2>
-  <p class="note" style="margin-top:0">Open a ticket from a hotspot, assign it, and close it once inspected. Tickets and the use log stay in this browser.</p>
-  <div class="scroll" style="margin-top:10px"><table class="stack" id="tickets"><thead><tr><th>Place</th><th>Likely source</th><th>Index</th><th>Assigned to</th><th>Status</th><th>Note</th><th>Opened</th></tr></thead><tbody></tbody></table></div>
+  <h2 data-i="actTitle"></h2>
+  <p class="note" style="margin-top:0" data-i="actNote"></p>
+  <div class="scroll" style="margin-top:10px"><table class="stack" id="tickets"><thead><tr><th data-i="th_place"></th><th data-i="th_src"></th><th data-i="th_idx"></th><th data-i="th_who"></th><th data-i="th_status"></th><th data-i="th_note"></th><th data-i="th_opened"></th></tr></thead><tbody></tbody></table></div>
   <div class="btns">
-   <button id="copyTickets">Copy tickets as CSV</button>
-   <button id="copyLog">Copy use log</button>
-   <button id="clearTickets">Clear tickets</button>
+   <button id="copyTickets" data-i="copyTickets"></button>
+   <button id="copyLog" data-i="copyLog"></button>
+   <button id="clearTickets" data-i="clearTickets"></button>
   </div>
   <p class="flash" id="flash" aria-live="polite"></p>
  </section>
 
  <section class="two official">
   <div class="panel">
-   <h2>Add partner sensors</h2>
-   <p class="note" style="margin-top:0">Paste readings from a sensor partner as CSV with the header below. Concentrations in µg/m³ (CO in mg/m³). The map blends them in at once.</p>
-   <textarea id="csv" spellcheck="false" aria-label="Partner sensor CSV">name,lat,lon,pm25,pm10,no2,o3,co_mg,so2</textarea>
+   <h2 data-i="partTitle"></h2>
+   <p class="note" style="margin-top:0" data-i="partNote"></p>
+   <textarea id="csv" spellcheck="false">name,lat,lon,pm25,pm10,no2,o3,co_mg,so2</textarea>
    <div class="controls" style="margin-top:10px">
-    <label>PM correction factor <input id="calib" type="number" step="0.05" min="0.2" max="3" value="1" style="width:6em"></label>
+    <label><span data-i="calib"></span> <input id="calib" type="number" step="0.05" min="0.2" max="3" value="1" style="width:6em"></label>
    </div>
    <div class="btns">
-    <button class="pri" id="loadCsv">Add to map</button>
-    <button id="sample">Load sample readings</button>
-    <button id="clearCsv">Remove partner sensors</button>
+    <button class="pri" id="loadCsv" data-i="addMap"></button>
+    <button id="sample" data-i="sampleBtn"></button>
+    <button id="clearCsv" data-i="removePart"></button>
    </div>
    <p class="flash" id="csvFlash" aria-live="polite"></p>
   </div>
   <div class="panel">
-   <h2>Data and method</h2>
+   <h2 data-i="ledgerTitle"></h2>
    <ul class="ledger" id="ledger"></ul>
   </div>
  </section>
@@ -209,29 +234,141 @@ body.public .public-only{display:block}
 </div>
 </main>
 
+<button id="toTop" class="totop" hidden>↑</button>
+<button id="helpBtn" class="helpbtn" aria-expanded="false" aria-controls="helpPanel"><span aria-hidden="true">?</span> <span data-i="helpBtn"></span></button>
+<div id="helpPanel" class="help" role="dialog" aria-modal="false" aria-labelledby="helpHead" hidden>
+ <div class="helphead"><b id="helpHead" data-i="helpHead"></b><button id="helpClose" class="x"></button></div>
+ <div id="helpLog" class="helplog" aria-live="polite"></div>
+ <div id="helpChips" class="chips"></div>
+ <form id="helpForm" class="helpform"><input id="helpIn" autocomplete="off"><button class="pri" id="helpSend" data-i="send"></button></form>
+</div>
+
 <script>
 {
-const SNAP={
- t_station:"2026-12-26T20:00:00+05:30",
- t_model:"2026-12-26T20:30:00+05:30",
- stations:[{"n":"BTM Layout","by":"CPCB","lat":12.9135218,"lon":77.5950804,"aqi":81,"dom":"PM10","p":{"PM2.5":[54,64,79,57],"PM10":[67,81,98,98],"NO2":[23,23,23,23],"SO2":[2,6,9,5],"CO":[59,61,63,61],"OZONE":[18,18,18,18]}},{"n":"Jigani","by":"KSPCB","lat":12.7816279,"lon":77.6299145,"aqi":null,"dom":null,"p":{"PM2.5":[null,null,null,null],"PM10":[null,null,null,null],"NO2":[19,19,20,20],"SO2":[null,null,null,null],"CO":[38,38,39,38],"OZONE":[22,22,23,22]}},{"n":"Hebbal","by":"KSPCB","lat":13.029152,"lon":77.585901,"aqi":119,"dom":"OZONE","p":{"PM2.5":[43,69,118,75],"PM10":[51,88,125,112],"NO2":[null,null,null,null],"SO2":[22,25,30,26],"CO":[2,16,39,35],"OZONE":[44,119,179,59]}},{"n":"Jayanagar 5th Block","by":"KSPCB","lat":12.920984,"lon":77.584908,"aqi":99,"dom":"PM2.5","p":{"PM2.5":[57,99,147,95],"PM10":[47,88,137,102],"NO2":[12,22,36,18],"SO2":[4,10,24,9],"CO":[24,31,36,24],"OZONE":[33,39,48,37]}},{"n":"Hombegowda Nagar","by":"KSPCB","lat":12.938539,"lon":77.5901,"aqi":105,"dom":"OZONE","p":{"PM2.5":[37,58,80,63],"PM10":[55,86,113,94],"NO2":[15,27,68,23],"SO2":[9,14,24,17],"CO":[13,19,27,21],"OZONE":[64,105,132,73]}},{"n":"Shivapura, Peenya","by":"KSPCB","lat":13.0246342,"lon":77.5080115,"aqi":106,"dom":"PM10","p":{"PM2.5":[43,60,99,94],"PM10":[79,106,156,145],"NO2":[30,30,35,30],"SO2":[0,2,5,2],"CO":[null,null,null,null],"OZONE":[24,25,25,25]}},{"n":"City Railway Station","by":"KSPCB","lat":12.9756843,"lon":77.5660749,"aqi":101,"dom":"CO","p":{"PM2.5":[null,null,null,null],"PM10":[93,100,105,105],"NO2":[39,39,40,39],"SO2":[12,15,17,12],"CO":[100,101,101,101],"OZONE":[null,null,null,null]}},{"n":"Silk Board","by":"KSPCB","lat":12.917348,"lon":77.622813,"aqi":92,"dom":"PM10","p":{"PM2.5":[55,74,94,70],"PM10":[50,92,121,96],"NO2":[41,43,45,42],"SO2":[10,13,17,12],"CO":[24,28,32,25],"OZONE":[58,78,94,58]}},{"n":"Bapuji Nagar","by":"KSPCB","lat":12.951913,"lon":77.539784,"aqi":80,"dom":"PM10","p":{"PM2.5":[28,53,69,52],"PM10":[42,80,103,78],"NO2":[22,26,30,26],"SO2":[4,18,29,13],"CO":[11,21,33,19],"OZONE":[33,37,41,33]}}],
- model:{lats:[12.9,13.0,13.1,13.2],lons:[77.5,77.6,77.7,77.8],
-  conc:{
-   pm25:[[19.5,19.5,19.5,19.5],[17.9,17.9,17.9,17.9],[17.9,17.9,17.9,17.9],[17.9,17.9,17.9,17.9]],
-   pm10:[[22.8,22.8,22.8,22.8],[20.8,20.8,20.8,20.8],[20.8,20.8,20.8,20.8],[20.8,20.8,20.8,20.8]],
-   no2:[[20.7,20.7,20.7,20.7],[17.2,17.2,17.2,17.2],[17.2,17.2,17.2,17.2],[17.2,17.2,17.2,17.2]],
-   o3:[[71,71,71,71],[71,71,71,71],[71,71,71,71],[71,71,71,71]],
-   co_ug:[[405,386,326,265],[408,406,342,297],[400,384,331,303],[315,307,293,286]],
-   so2:[[7.2,7.2,7.2,7.2],[7.7,7.7,7.7,7.7],[7.7,7.7,7.7,7.7],[7.7,7.7,7.7,7.7]]}}
+const SNAP={"t_station":"2026-12-26T20:00:00+05:30","t_model":"2026-12-26T20:30:00+05:30","stations":[{"n":"BTM Layout","by":"CPCB","lat":12.9135218,"lon":77.5950804,"aqi":81,"dom":"PM10","p":{"PM2.5":[54,64,79,57],"PM10":[67,81,98,98],"NO2":[23,23,23,23],"SO2":[2,6,9,5],"CO":[59,61,63,61],"OZONE":[18,18,18,18]}},{"n":"Jigani","by":"KSPCB","lat":12.7816279,"lon":77.6299145,"aqi":null,"dom":null,"p":{"PM2.5":[null,null,null,null],"PM10":[null,null,null,null],"NO2":[19,19,20,20],"SO2":[null,null,null,null],"CO":[38,38,39,38],"OZONE":[22,22,23,22]}},{"n":"Hebbal","by":"KSPCB","lat":13.029152,"lon":77.585901,"aqi":119,"dom":"OZONE","p":{"PM2.5":[43,69,118,75],"PM10":[51,88,125,112],"NO2":[null,null,null,null],"SO2":[22,25,30,26],"CO":[2,16,39,35],"OZONE":[44,119,179,59]}},{"n":"Jayanagar 5th Block","by":"KSPCB","lat":12.920984,"lon":77.584908,"aqi":99,"dom":"PM2.5","p":{"PM2.5":[57,99,147,95],"PM10":[47,88,137,102],"NO2":[12,22,36,18],"SO2":[4,10,24,9],"CO":[24,31,36,24],"OZONE":[33,39,48,37]}},{"n":"Hombegowda Nagar","by":"KSPCB","lat":12.938539,"lon":77.5901,"aqi":105,"dom":"OZONE","p":{"PM2.5":[37,58,80,63],"PM10":[55,86,113,94],"NO2":[15,27,68,23],"SO2":[9,14,24,17],"CO":[13,19,27,21],"OZONE":[64,105,132,73]}},{"n":"Shivapura, Peenya","by":"KSPCB","lat":13.0246342,"lon":77.5080115,"aqi":106,"dom":"PM10","p":{"PM2.5":[43,60,99,94],"PM10":[79,106,156,145],"NO2":[30,30,35,30],"SO2":[0,2,5,2],"CO":[null,null,null,null],"OZONE":[24,25,25,25]}},{"n":"City Railway Station","by":"KSPCB","lat":12.9756843,"lon":77.5660749,"aqi":101,"dom":"CO","p":{"PM2.5":[null,null,null,null],"PM10":[93,100,105,105],"NO2":[39,39,40,39],"SO2":[12,15,17,12],"CO":[100,101,101,101],"OZONE":[null,null,null,null]}},{"n":"Silk Board","by":"KSPCB","lat":12.917348,"lon":77.622813,"aqi":92,"dom":"PM10","p":{"PM2.5":[55,74,94,70],"PM10":[50,92,121,96],"NO2":[41,43,45,42],"SO2":[10,13,17,12],"CO":[24,28,32,25],"OZONE":[58,78,94,58]}},{"n":"Bapuji Nagar","by":"KSPCB","lat":12.951913,"lon":77.539784,"aqi":80,"dom":"PM10","p":{"PM2.5":[28,53,69,52],"PM10":[42,80,103,78],"NO2":[22,26,30,26],"SO2":[4,18,29,13],"CO":[11,21,33,19],"OZONE":[33,37,41,33]}}],"model":{"lats":[12.9,13.0,13.1,13.2],"lons":[77.5,77.6,77.7,77.8],"conc":{"pm25":[[19.5,19.5,19.5,19.5],[17.9,17.9,17.9,17.9],[17.9,17.9,17.9,17.9],[17.9,17.9,17.9,17.9]],"pm10":[[22.8,22.8,22.8,22.8],[20.8,20.8,20.8,20.8],[20.8,20.8,20.8,20.8],[20.8,20.8,20.8,20.8]],"no2":[[20.7,20.7,20.7,20.7],[17.2,17.2,17.2,17.2],[17.2,17.2,17.2,17.2],[17.2,17.2,17.2,17.2]],"o3":[[71,71,71,71],[71,71,71,71],[71,71,71,71],[71,71,71,71]],"co_ug":[[405,386,326,265],[408,406,342,297],[400,384,331,303],[315,307,293,286]],"so2":[[7.2,7.2,7.2,7.2],[7.7,7.7,7.7,7.7],[7.7,7.7,7.7,7.7],[7.7,7.7,7.7,7.7]]}}};
+const BB={s:12.76,n:13.14,w:77.44,e:77.80},STEP=0.0045;
+// [english, kannada, lat, lon]
+const PLACES=[["Majestic","ಮೆಜೆಸ್ಟಿಕ್",12.9767,77.5713],["MG Road","ಎಂ.ಜಿ. ರಸ್ತೆ",12.9756,77.6066],["Koramangala","ಕೋರಮಂಗಲ",12.9352,77.6245],["Whitefield","ವೈಟ್‌ಫೀಲ್ಡ್",12.9698,77.75],["Electronic City","ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ",12.8452,77.6602],["Hebbal","ಹೆಬ್ಬಾಳ",13.0358,77.597],["Yelahanka","ಯಲಹಂಕ",13.1007,77.5963],["Peenya","ಪೀಣ್ಯ",13.0285,77.5197],["Jayanagar","ಜಯನಗರ",12.925,77.5938],["Kengeri","ಕೆಂಗೇರಿ",12.9077,77.4823],["KR Puram","ಕೆ.ಆರ್. ಪುರಂ",13.0076,77.695],["Marathahalli","ಮಾರತ್ತಹಳ್ಳಿ",12.9569,77.7011],["Banashankari","ಬನಶಂಕರಿ",12.9255,77.5468],["Malleshwaram","ಮಲ್ಲೇಶ್ವರಂ",13.0031,77.5643],["HSR Layout","ಎಚ್‌ಎಸ್‌ಆರ್ ಲೇಔಟ್",12.9121,77.6446],["Bommasandra","ಬೊಮ್ಮಸಂದ್ರ",12.817,77.695]];
+const INDUSTRY=[["Peenya industrial area","ಪೀಣ್ಯ ಕೈಗಾರಿಕಾ ಪ್ರದೇಶ",13.03,77.52],["Jigani industrial area","ಜಿಗಣಿ ಕೈಗಾರಿಕಾ ಪ್ರದೇಶ",12.785,77.635],["Bommasandra industrial area","ಬೊಮ್ಮಸಂದ್ರ ಕೈಗಾರಿಕಾ ಪ್ರದೇಶ",12.81,77.695],["Whitefield EPIP zone","ವೈಟ್‌ಫೀಲ್ಡ್ ಇಪಿಐಪಿ ವಲಯ",12.98,77.73],["Electronic City","ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ",12.845,77.665]];
+const STN_KN={"BTM Layout":"ಬಿಟಿಎಂ ಲೇಔಟ್","Jigani":"ಜಿಗಣಿ","Hebbal":"ಹೆಬ್ಬಾಳ","Jayanagar 5th Block":"ಜಯನಗರ 5ನೇ ಬ್ಲಾಕ್","Hombegowda Nagar":"ಹೊಂಬೇಗೌಡ ನಗರ","Shivapura, Peenya":"ಶಿವಪುರ, ಪೀಣ್ಯ","City Railway Station":"ಸಿಟಿ ರೈಲು ನಿಲ್ದಾಣ","Silk Board":"ಸಿಲ್ಕ್ ಬೋರ್ಡ್","Bapuji Nagar":"ಬಾಪೂಜಿ ನಗರ","Kasturi Nagar":"ಕಸ್ತೂರಿ ನಗರ","Peenya":"ಪೀಣ್ಯ","RVCE-Mailasandra":"ಆರ್‌ವಿಸಿಇ-ಮೈಲಸಂದ್ರ","Saneguravahalli":"ಸಾಣೆಗೊರವನಹಳ್ಳಿ"};
+// [upper bound, English, Kannada, colour]
+const CATS=[[50,"Good","ಉತ್ತಮ","#3a9e4f"],[100,"Satisfactory","ತೃಪ್ತಿಕರ","#9cc93a"],[200,"Moderate","ಮಧ್ಯಮ","#f2c200"],[300,"Poor","ಕಳಪೆ","#f28c1c"],[400,"Very poor","ತುಂಬಾ ಕಳಪೆ","#e03131"],[1e9,"Severe","ತೀವ್ರ","#8b1a1a"]];
+
+const T={
+en:{title:"Bengaluru Air Watch",sub:"Street-level air quality estimates for Bengaluru, built on official stations and a weather model, with likely sources and an action list.",officer:"Officer view",public:"Public view",views:"View",refresh:"Refresh data",
+ show:"Show",f_AQI_long:"Air quality index (worst pollutant now)",f_AQI:"Air quality index","f_PM2.5":"PM2.5 index",f_PM10:"PM10 index",f_NO2:"NO2 index",f_OZONE:"Ozone index",f_CO:"CO index",
+ shade:"Shade low-confidence areas",places:"Place names",mapLabel:"Map of estimated air quality across Bengaluru",
+ mapNote:"Each square is about 500 m. Values are on India's National Air Quality Index scale. Squares far from any sensor are shaded: treat them as rough estimates. Circles are official stations; diamonds are partner sensors.",
+ rightNow:"Right now",modelVs:"Model alone versus stations",todo:"What to do today",hotTitle:"Hotspots and likely sources",
+ hotNote:"The badge shows the higher of the latest hour and the official 24-hour index. Source tags are rule-based guesses from the mix of pollutants, the day's peaks and nearby industrial areas. Confirm them on the ground before acting.",
+ areaTitle:"By area: {f}",areaNote:"Estimate at each locality's centre. Localities are approximate points, not ward boundaries.",
+ rangeTitleF:"Stations: {f} over the last 24 hours",rangeTitleA:"Stations: official 24-hour AQI",rangeNote:"Line: lowest to highest in the last 24 hours. Dot: 24-hour average. Bar mark: the latest hour. Blank rows mean the station is not reporting that pollutant.",
+ actTitle:"Action list",actNote:"Open a ticket from a hotspot, assign it, and close it once inspected. Tickets and the use log stay in this browser.",
+ th_place:"Place",th_src:"Likely source",th_idx:"Index",th_who:"Assigned to",th_status:"Status",th_note:"Note",th_opened:"Opened",
+ copyTickets:"Copy tickets as CSV",copyLog:"Copy use log",clearTickets:"Clear tickets",clearArmed:"Press again to clear all tickets",
+ partTitle:"Add partner sensors",partNote:"Paste readings from a sensor partner as CSV with the header below. Concentrations in µg/m³ (CO in mg/m³). The map blends them in at once.",
+ calib:"PM correction factor",addMap:"Add to map",sampleBtn:"Load sample readings",removePart:"Remove partner sensors",ledgerTitle:"Data and method",
+ csvLabel:"Partner sensor CSV",
+ live:"Live",stations:"Stations",noNewer:"No newer reading yet. Showing the {t} reading.",
+ kpiStations:"{a} of {b}",kpiStationsL:"stations with a full index",kpiWorstL:"worst 24-hour AQI, {n}",kpiNoData:"no data",kpiShareL:"of the map estimated Moderate or worse ({f})",kpiHotL:"hotspots to check",
+ modelGap:"The global weather model puts central Bengaluru's PM2.5 index at {m}, but the stations read {lo} to {hi} this hour. The map corrects the model with the stations, which is why sensors on the ground matter.",
+ headline:"{n} has Bengaluru's worst air today, at AQI {v} ({c})",
+ openTicket:"Open ticket",noHot:"No place is above Satisfactory right now.",ticketOpened:"Ticket opened for {n}.",
+ noTickets:"No tickets yet. Open one from a hotspot.",whoPh:"Ward engineer or team",notePh:"What was found",
+ st_Open:"Open",st_Inspected:"Inspected","st_Action taken":"Action taken",st_Closed:"Closed",
+ copiedT:"Tickets copied as CSV.",copiedL:"Use log copied ({n} entries).",copyBlocked:"Copy was blocked by the browser. Select and copy from the table instead.",
+ noRows:"No rows read. Check the header and that lat and lon are numbers.",added:"{n} partner sensors added.",addedSample:"{n} partner sensors added (sample readings, not real).",
+ sampleLoaded:"Sample readings loaded into the box. They are made up to show how partner data works. Press Add to map.",removed:"Partner sensors removed.",
+ tipStation:"{by} station",tipPartner:"partner sensor",tipSample:" (sample)",tipNotRep:"not reported",tipMeasured:"Measured, latest hour",tipOfficial:"Official 24-hour AQI: {v} ({d})",
+ tipEst:"Estimated. Nearest sensor {d} km away, {c} confidence",confHigh:"high",confMed:"medium",confLow:"low",
+ shadedLegend:"Shaded: nearest sensor over 4 km",km5:"5 km",
+ tag_dust:"Road and construction dust",tag_traffic:"Traffic exhaust",tag_burn:"Burning spikes (waste or biomass)",tag_ind:"Industry nearby",tag_ozone:"Ozone formed in sunlight",tag_mixed:"Mixed urban sources",
+ why_dust:"PM10 index {a} is well above PM2.5 {b}, a sign of coarse dust",why_dust1:"PM10 index {a}, a sign of coarse dust",why_traffic:"NO2 index {a}, CO index {b}",why_burn:"PM2.5 peaked at {a}, {b} times its 24-hour average",why_ind:"{a} is {b} km away",
+ why_ozone:"Ozone sets the 24-hour index; it forms from traffic and industry gases across the region",why_mixed:"No single pollutant stands out",na:"n/a",
+ adv_Good:"Fine for everyone outdoors.",adv_Satisfactory:"Fine for most. People with asthma may feel minor discomfort.",adv_Moderate:"People with lung or heart conditions, older adults and children should cut long outdoor exertion.",
+ adv_Poor:"Most people may feel discomfort on long exposure. Avoid outdoor exercise near busy roads.","adv_Very poor":"Breathing trouble is likely on long exposure. Stay indoors where you can.",adv_Severe:"Health risk for everyone. Avoid going outside.",
+ led_st:"<b>Official stations:</b> {n} CPCB and KSPCB stations from CPCB's public hourly feed (airquality.cpcb.gov.in), reading of {t}. Values are index points, not concentrations.",
+ led_model:"<b>Background model:</b> CAMS global forecast through Open-Meteo, about 10 km cells, {t}.",
+ led_part:"<b>Partner sensors:</b> {x}.",led_none:"none loaded",led_n:"{n} loaded",led_nS:"{n} loaded (sample readings, not real)",
+ led_method:"<b>Method:</b> the model is corrected by the average gap to the stations, then each 500 m square adds the remaining station gaps, weighted by inverse distance squared. Far from sensors the estimate falls back to the corrected model.",
+ led_limits:"<b>Limits:</b> {n} stations cannot see street-level spikes; low-cost sensors need correction against a reference station before their numbers are trusted.",
+ led_upd:"<b>Updates:</b> an hourly job reads the CPCB feed and the model and saves the latest readings; this page checks for them every 15 minutes.",
+ toTop:"Back to top",helpBtn:"Help",helpHead:"Air Watch helper",close:"Close help",send:"Send",helpPh:"Ask, or type a place such as Jayanagar",
+ hello:"Hi. I can explain this map, the colours and the buttons. Type a place name, such as Hebbal, to hear its air right now.",
+ notSure:"I'm not sure about that. Try one of the buttons below, or type a place name such as Koramangala.",
+ placeNow:"{p}: the estimated {f} is {v} ({c}) right now. Nearest sensor is {d} km away, so confidence is {k}. {a}",
+ qa:[
+  {q:"How do I read the map?",k:["read","map","use","how","start","square","colour","color","legend"],a:"Each square is about 500 m of the city. Its colour shows the air quality index: green is good, yellow is moderate, orange and red are poor. Hover or tap a square to see its value. Shaded squares are far from any sensor, so treat them as rough."},
+  {q:"What do the colours mean?",k:["colour","color","category","good","moderate","poor","severe","satisfactory","index","aqi"],a:"India's air quality index runs from 0 to 500: Good 0 to 50, Satisfactory 51 to 100, Moderate 101 to 200, Poor 201 to 300, Very poor 301 to 400 and Severe above 400."},
+  {q:"What is a hotspot?",k:["hotspot","source","dust","traffic","burning","industry","ozone","tag"],a:"A hotspot is a sensor reading above Satisfactory. Each one gets a likely source, such as road dust, traffic, burning or industry, worked out from the mix of pollutants. Treat it as a lead to check on the ground."},
+  {q:"How do I open a ticket?",k:["ticket","assign","action","close","officer","log","csv"],a:"In Officer view, press Open ticket on a hotspot. The ticket appears in the Action list, where you can assign it, change its status and add a note. Copy the tickets or the use log as CSV to share them."},
+  {q:"How do I add partner sensors?",k:["partner","sensor","upload","paste","csv","calibration","correction"],a:"Paste readings into the box under Add partner sensors, using the header shown, then press Add to map. The PM correction factor scales PM readings, which is how low-cost sensors are matched to a reference station."},
+  {q:"Where does the data come from?",k:["data","source","cpcb","kspcb","model","update","refresh","live","when"],a:"Official CPCB and KSPCB stations, from CPCB's public hourly feed, plus the CAMS forecast model through Open-Meteo. The page checks for newer readings every 15 minutes. Data and method at the bottom has the details."},
+  {q:"What is the public view?",k:["public","citizen","advice","health","children","asthma","safe"],a:"Public view hides the officer tools and shows plain health advice for each area, based on today's estimate."},
+  {q:"ಕನ್ನಡದಲ್ಲಿ ನೋಡಿ",k:["kannada","ಕನ್ನಡ","language","bhashe"],a:"ಸರಿ, ಪುಟವನ್ನು ಕನ್ನಡಕ್ಕೆ ಬದಲಿಸಿದ್ದೇನೆ.",lang:"kn"}
+ ]},
+kn:{title:"ಬೆಂಗಳೂರು ಏರ್ ವಾಚ್",sub:"ಅಧಿಕೃತ ಮಾಪನ ಕೇಂದ್ರಗಳು ಮತ್ತು ಹವಾಮಾನ ಮಾದರಿಯನ್ನು ಆಧರಿಸಿ ಬೆಂಗಳೂರಿನ ಬೀದಿ ಮಟ್ಟದ ಗಾಳಿಯ ಗುಣಮಟ್ಟದ ಅಂದಾಜು, ಮಾಲಿನ್ಯದ ಸಂಭವನೀಯ ಮೂಲಗಳು ಮತ್ತು ಕ್ರಮಗಳ ಪಟ್ಟಿ.",officer:"ಅಧಿಕಾರಿ ನೋಟ",public:"ಸಾರ್ವಜನಿಕ ನೋಟ",views:"ನೋಟ",refresh:"ಹೊಸ ಮಾಹಿತಿ ಪಡೆಯಿರಿ",
+ show:"ತೋರಿಸಿ",f_AQI_long:"ಗಾಳಿ ಗುಣಮಟ್ಟ ಸೂಚ್ಯಂಕ (ಈಗ ಹೆಚ್ಚಿರುವ ಮಾಲಿನ್ಯಕಾರಕ)",f_AQI:"ಗಾಳಿ ಗುಣಮಟ್ಟ ಸೂಚ್ಯಂಕ","f_PM2.5":"PM2.5 ಸೂಚ್ಯಂಕ",f_PM10:"PM10 ಸೂಚ್ಯಂಕ",f_NO2:"NO2 ಸೂಚ್ಯಂಕ",f_OZONE:"ಓಝೋನ್ ಸೂಚ್ಯಂಕ",f_CO:"CO ಸೂಚ್ಯಂಕ",
+ shade:"ಕಡಿಮೆ ಖಚಿತತೆಯ ಪ್ರದೇಶಗಳನ್ನು ಮಬ್ಬಾಗಿಸಿ",places:"ಸ್ಥಳಗಳ ಹೆಸರು",mapLabel:"ಬೆಂಗಳೂರಿನ ಗಾಳಿಯ ಗುಣಮಟ್ಟದ ಅಂದಾಜು ನಕ್ಷೆ",
+ mapNote:"ಪ್ರತಿ ಚೌಕ ಸುಮಾರು 500 ಮೀಟರ್. ಮೌಲ್ಯಗಳು ಭಾರತದ ರಾಷ್ಟ್ರೀಯ ಗಾಳಿ ಗುಣಮಟ್ಟ ಸೂಚ್ಯಂಕದ ಪ್ರಕಾರ ಇವೆ. ಯಾವುದೇ ಸೆನ್ಸರ್‌ನಿಂದ ದೂರವಿರುವ ಚೌಕಗಳನ್ನು ಮಬ್ಬಾಗಿಸಲಾಗಿದೆ: ಅವು ಒರಟು ಅಂದಾಜು ಮಾತ್ರ. ವೃತ್ತಗಳು ಅಧಿಕೃತ ಕೇಂದ್ರಗಳು; ವಜ್ರಾಕಾರದವು ಪಾಲುದಾರರ ಸೆನ್ಸರ್‌ಗಳು.",
+ rightNow:"ಈಗಿನ ಸ್ಥಿತಿ",modelVs:"ಮಾದರಿ ಮಾತ್ರ ಮತ್ತು ಕೇಂದ್ರಗಳ ಮಾಪನ",todo:"ಇಂದು ಏನು ಮಾಡಬೇಕು",hotTitle:"ಮಾಲಿನ್ಯ ತಾಣಗಳು ಮತ್ತು ಸಂಭವನೀಯ ಮೂಲಗಳು",
+ hotNote:"ಬ್ಯಾಡ್ಜ್ ಇತ್ತೀಚಿನ ಗಂಟೆಯ ಮತ್ತು ಅಧಿಕೃತ 24 ಗಂಟೆಗಳ ಸೂಚ್ಯಂಕಗಳಲ್ಲಿ ಹೆಚ್ಚಿನದನ್ನು ತೋರಿಸುತ್ತದೆ. ಮೂಲದ ಗುರುತುಗಳು ಮಾಲಿನ್ಯಕಾರಕಗಳ ಮಿಶ್ರಣ, ದಿನದ ಗರಿಷ್ಠ ಮಟ್ಟ ಮತ್ತು ಹತ್ತಿರದ ಕೈಗಾರಿಕಾ ಪ್ರದೇಶಗಳನ್ನು ಆಧರಿಸಿದ ಊಹೆಗಳು. ಕ್ರಮ ಕೈಗೊಳ್ಳುವ ಮೊದಲು ಸ್ಥಳದಲ್ಲೇ ಪರಿಶೀಲಿಸಿ.",
+ areaTitle:"ಪ್ರದೇಶವಾರು: {f}",areaNote:"ಪ್ರತಿ ಬಡಾವಣೆಯ ಮಧ್ಯಭಾಗದ ಅಂದಾಜು. ಬಡಾವಣೆಗಳನ್ನು ಅಂದಾಜು ಬಿಂದುಗಳಾಗಿ ತೋರಿಸಲಾಗಿದೆ, ವಾರ್ಡ್ ಗಡಿಗಳಾಗಿ ಅಲ್ಲ.",
+ rangeTitleF:"ಕೇಂದ್ರಗಳು: ಕಳೆದ 24 ಗಂಟೆಗಳ {f}",rangeTitleA:"ಕೇಂದ್ರಗಳು: ಅಧಿಕೃತ 24 ಗಂಟೆಗಳ ಎಕ್ಯೂಐ",rangeNote:"ಗೆರೆ: ಕಳೆದ 24 ಗಂಟೆಗಳ ಕನಿಷ್ಠದಿಂದ ಗರಿಷ್ಠದವರೆಗೆ. ಚುಕ್ಕೆ: 24 ಗಂಟೆಗಳ ಸರಾಸರಿ. ಉದ್ದ ಗುರುತು: ಇತ್ತೀಚಿನ ಗಂಟೆ. ಖಾಲಿ ಸಾಲು ಎಂದರೆ ಆ ಕೇಂದ್ರ ಆ ಮಾಲಿನ್ಯಕಾರಕವನ್ನು ವರದಿ ಮಾಡುತ್ತಿಲ್ಲ.",
+ actTitle:"ಕ್ರಮಗಳ ಪಟ್ಟಿ",actNote:"ಮಾಲಿನ್ಯ ತಾಣದಿಂದ ಟಿಕೆಟ್ ತೆರೆಯಿರಿ, ಅದನ್ನು ಯಾರಿಗಾದರೂ ವಹಿಸಿ, ಪರಿಶೀಲನೆಯ ನಂತರ ಮುಚ್ಚಿ. ಟಿಕೆಟ್‌ಗಳು ಮತ್ತು ಬಳಕೆಯ ದಾಖಲೆ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.",
+ th_place:"ಸ್ಥಳ",th_src:"ಸಂಭವನೀಯ ಮೂಲ",th_idx:"ಸೂಚ್ಯಂಕ",th_who:"ವಹಿಸಿದ್ದು",th_status:"ಸ್ಥಿತಿ",th_note:"ಟಿಪ್ಪಣಿ",th_opened:"ತೆರೆದ ಸಮಯ",
+ copyTickets:"ಟಿಕೆಟ್‌ಗಳನ್ನು CSV ಆಗಿ ನಕಲಿಸಿ",copyLog:"ಬಳಕೆಯ ದಾಖಲೆ ನಕಲಿಸಿ",clearTickets:"ಟಿಕೆಟ್‌ಗಳನ್ನು ಅಳಿಸಿ",clearArmed:"ಎಲ್ಲ ಟಿಕೆಟ್ ಅಳಿಸಲು ಮತ್ತೆ ಒತ್ತಿ",
+ partTitle:"ಪಾಲುದಾರರ ಸೆನ್ಸರ್‌ಗಳನ್ನು ಸೇರಿಸಿ",partNote:"ಸೆನ್ಸರ್ ಪಾಲುದಾರರ ಮಾಪನಗಳನ್ನು ಕೆಳಗಿನ ಶೀರ್ಷಿಕೆಯೊಂದಿಗೆ CSV ಆಗಿ ಅಂಟಿಸಿ. ಸಾಂದ್ರತೆ µg/m³ ನಲ್ಲಿ (CO mg/m³ ನಲ್ಲಿ). ನಕ್ಷೆ ತಕ್ಷಣ ಅವುಗಳನ್ನು ಸೇರಿಸಿಕೊಳ್ಳುತ್ತದೆ.",
+ calib:"PM ತಿದ್ದುಪಡಿ ಅಂಶ",addMap:"ನಕ್ಷೆಗೆ ಸೇರಿಸಿ",sampleBtn:"ಮಾದರಿ ಮಾಪನಗಳನ್ನು ತುಂಬಿ",removePart:"ಪಾಲುದಾರರ ಸೆನ್ಸರ್‌ಗಳನ್ನು ತೆಗೆಯಿರಿ",ledgerTitle:"ಮಾಹಿತಿ ಮತ್ತು ವಿಧಾನ",
+ csvLabel:"ಪಾಲುದಾರರ ಸೆನ್ಸರ್ CSV",
+ live:"ನೇರ",stations:"ಕೇಂದ್ರಗಳ ಮಾಹಿತಿ",noNewer:"ಹೊಸ ಮಾಹಿತಿ ಇನ್ನೂ ಬಂದಿಲ್ಲ. {t} ಸಮಯದ ಮಾಹಿತಿ ತೋರಿಸಲಾಗುತ್ತಿದೆ.",
+ kpiStations:"{b}ರಲ್ಲಿ {a}",kpiStationsL:"ಪೂರ್ಣ ಸೂಚ್ಯಂಕ ಇರುವ ಕೇಂದ್ರಗಳು",kpiWorstL:"24 ಗಂಟೆಗಳ ಅತಿ ಹೆಚ್ಚು ಎಕ್ಯೂಐ, {n}",kpiNoData:"ಮಾಹಿತಿ ಇಲ್ಲ",kpiShareL:"ನಕ್ಷೆಯ ಭಾಗ ಮಧ್ಯಮ ಅಥವಾ ಅದಕ್ಕಿಂತ ಕೆಟ್ಟದು ಎಂದು ಅಂದಾಜು ({f})",kpiHotL:"ಪರಿಶೀಲಿಸಬೇಕಾದ ಮಾಲಿನ್ಯ ತಾಣಗಳು",
+ modelGap:"ಜಾಗತಿಕ ಹವಾಮಾನ ಮಾದರಿ ಮಧ್ಯ ಬೆಂಗಳೂರಿನ PM2.5 ಸೂಚ್ಯಂಕವನ್ನು {m} ಎನ್ನುತ್ತದೆ, ಆದರೆ ಈ ಗಂಟೆಯಲ್ಲಿ ಕೇಂದ್ರಗಳು {lo} ರಿಂದ {hi} ತೋರಿಸುತ್ತಿವೆ. ನಕ್ಷೆ ಕೇಂದ್ರಗಳ ಮಾಪನದಿಂದ ಮಾದರಿಯನ್ನು ಸರಿಪಡಿಸುತ್ತದೆ; ಅದಕ್ಕೇ ನೆಲದ ಮೇಲಿನ ಸೆನ್ಸರ್‌ಗಳು ಮುಖ್ಯ.",
+ headline:"{n}: ಇಂದು ಬೆಂಗಳೂರಿನ ಅತ್ಯಂತ ಕಲುಷಿತ ಗಾಳಿ, ಎಕ್ಯೂಐ {v} ({c})",
+ openTicket:"ಟಿಕೆಟ್ ತೆರೆಯಿರಿ",noHot:"ಈಗ ಯಾವ ಸ್ಥಳವೂ ತೃಪ್ತಿಕರ ಮಟ್ಟಕ್ಕಿಂತ ಮೇಲಿಲ್ಲ.",ticketOpened:"{n} ಸ್ಥಳಕ್ಕೆ ಟಿಕೆಟ್ ತೆರೆಯಲಾಗಿದೆ.",
+ noTickets:"ಇನ್ನೂ ಟಿಕೆಟ್ ಇಲ್ಲ. ಮಾಲಿನ್ಯ ತಾಣದಿಂದ ಒಂದನ್ನು ತೆರೆಯಿರಿ.",whoPh:"ವಾರ್ಡ್ ಎಂಜಿನಿಯರ್ ಅಥವಾ ತಂಡ",notePh:"ಏನು ಕಂಡುಬಂತು",
+ st_Open:"ತೆರೆದಿದೆ",st_Inspected:"ಪರಿಶೀಲಿಸಲಾಗಿದೆ","st_Action taken":"ಕ್ರಮ ಕೈಗೊಳ್ಳಲಾಗಿದೆ",st_Closed:"ಮುಚ್ಚಲಾಗಿದೆ",
+ copiedT:"ಟಿಕೆಟ್‌ಗಳನ್ನು CSV ಆಗಿ ನಕಲಿಸಲಾಗಿದೆ.",copiedL:"ಬಳಕೆಯ ದಾಖಲೆ ನಕಲಿಸಲಾಗಿದೆ ({n} ನಮೂದುಗಳು).",copyBlocked:"ಬ್ರೌಸರ್ ನಕಲನ್ನು ತಡೆಯಿತು. ಕೋಷ್ಟಕದಿಂದ ಆಯ್ಕೆ ಮಾಡಿ ನಕಲಿಸಿ.",
+ noRows:"ಯಾವ ಸಾಲೂ ಓದಲಾಗಲಿಲ್ಲ. ಶೀರ್ಷಿಕೆ ಸರಿಯಿದೆಯೇ, lat ಮತ್ತು lon ಸಂಖ್ಯೆಗಳೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.",added:"{n} ಪಾಲುದಾರ ಸೆನ್ಸರ್‌ಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ.",addedSample:"{n} ಪಾಲುದಾರ ಸೆನ್ಸರ್‌ಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ (ಮಾದರಿ ಮಾಪನ, ನಿಜವಲ್ಲ).",
+ sampleLoaded:"ಮಾದರಿ ಮಾಪನಗಳನ್ನು ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ತುಂಬಲಾಗಿದೆ. ಪಾಲುದಾರರ ಮಾಹಿತಿ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂದು ತೋರಿಸಲು ಇವು ಕಲ್ಪಿತ ಸಂಖ್ಯೆಗಳು. ನಕ್ಷೆಗೆ ಸೇರಿಸಿ ಒತ್ತಿ.",removed:"ಪಾಲುದಾರರ ಸೆನ್ಸರ್‌ಗಳನ್ನು ತೆಗೆಯಲಾಗಿದೆ.",
+ tipStation:"{by} ಕೇಂದ್ರ",tipPartner:"ಪಾಲುದಾರ ಸೆನ್ಸರ್",tipSample:" (ಮಾದರಿ)",tipNotRep:"ವರದಿ ಇಲ್ಲ",tipMeasured:"ಮಾಪನ, ಇತ್ತೀಚಿನ ಗಂಟೆ",tipOfficial:"ಅಧಿಕೃತ 24 ಗಂಟೆಗಳ ಎಕ್ಯೂಐ: {v} ({d})",
+ tipEst:"ಅಂದಾಜು. ಹತ್ತಿರದ ಸೆನ್ಸರ್ {d} ಕಿ.ಮೀ. ದೂರ, ಖಚಿತತೆ {c}",confHigh:"ಹೆಚ್ಚು",confMed:"ಮಧ್ಯಮ",confLow:"ಕಡಿಮೆ",
+ shadedLegend:"ಮಬ್ಬು: ಹತ್ತಿರದ ಸೆನ್ಸರ್ 4 ಕಿ.ಮೀ.ಗಿಂತ ದೂರ",km5:"5 ಕಿ.ಮೀ.",
+ tag_dust:"ರಸ್ತೆ ಮತ್ತು ಕಟ್ಟಡ ಕಾಮಗಾರಿ ಧೂಳು",tag_traffic:"ವಾಹನಗಳ ಹೊಗೆ",tag_burn:"ಕಸ ಅಥವಾ ಸಸ್ಯ ತ್ಯಾಜ್ಯ ಸುಡುವಿಕೆ",tag_ind:"ಹತ್ತಿರದ ಕೈಗಾರಿಕೆ",tag_ozone:"ಬಿಸಿಲಿನಿಂದ ಉಂಟಾಗುವ ಓಝೋನ್",tag_mixed:"ವಿವಿಧ ನಗರ ಮೂಲಗಳು",
+ why_dust:"PM10 ಸೂಚ್ಯಂಕ {a}, PM2.5 ({b}) ಗಿಂತ ತುಂಬಾ ಹೆಚ್ಚು: ಒರಟು ಧೂಳಿನ ಲಕ್ಷಣ",why_dust1:"PM10 ಸೂಚ್ಯಂಕ {a}: ಒರಟು ಧೂಳಿನ ಲಕ್ಷಣ",why_traffic:"NO2 ಸೂಚ್ಯಂಕ {a}, CO ಸೂಚ್ಯಂಕ {b}",why_burn:"PM2.5 {a} ವರೆಗೆ ಏರಿತ್ತು, 24 ಗಂಟೆಗಳ ಸರಾಸರಿಯ {b} ಪಟ್ಟು",why_ind:"{a} {b} ಕಿ.ಮೀ. ದೂರದಲ್ಲಿದೆ",
+ why_ozone:"24 ಗಂಟೆಗಳ ಸೂಚ್ಯಂಕವನ್ನು ಓಝೋನ್ ನಿರ್ಧರಿಸುತ್ತಿದೆ; ವಾಹನ ಮತ್ತು ಕೈಗಾರಿಕೆಗಳ ಅನಿಲಗಳಿಂದ ಇಡೀ ಪ್ರದೇಶದಲ್ಲಿ ಅದು ರೂಪುಗೊಳ್ಳುತ್ತದೆ",why_mixed:"ಯಾವುದೇ ಒಂದು ಮಾಲಿನ್ಯಕಾರಕ ಎದ್ದು ಕಾಣುತ್ತಿಲ್ಲ",na:"ಇಲ್ಲ",
+ adv_Good:"ಎಲ್ಲರೂ ಹೊರಗೆ ನಿರಾಳವಾಗಿ ಇರಬಹುದು.",adv_Satisfactory:"ಹೆಚ್ಚಿನವರಿಗೆ ತೊಂದರೆ ಇಲ್ಲ. ಆಸ್ತಮಾ ಇರುವವರಿಗೆ ಸ್ವಲ್ಪ ಕಿರಿಕಿರಿ ಆಗಬಹುದು.",adv_Moderate:"ಶ್ವಾಸಕೋಶ ಅಥವಾ ಹೃದಯದ ಕಾಯಿಲೆ ಇರುವವರು, ವಯಸ್ಸಾದವರು ಮತ್ತು ಮಕ್ಕಳು ಹೊರಗೆ ಹೆಚ್ಚು ಹೊತ್ತು ಶ್ರಮದ ಕೆಲಸ ಮಾಡುವುದನ್ನು ಕಡಿಮೆ ಮಾಡಿ.",
+ adv_Poor:"ಹೆಚ್ಚು ಹೊತ್ತು ಹೊರಗಿದ್ದರೆ ಹೆಚ್ಚಿನವರಿಗೆ ಕಿರಿಕಿರಿ ಆಗಬಹುದು. ವಾಹನದಟ್ಟಣೆಯ ರಸ್ತೆಗಳ ಬಳಿ ವ್ಯಾಯಾಮ ಮಾಡಬೇಡಿ.","adv_Very poor":"ಹೆಚ್ಚು ಹೊತ್ತು ಹೊರಗಿದ್ದರೆ ಉಸಿರಾಟದ ತೊಂದರೆ ಆಗಬಹುದು. ಸಾಧ್ಯವಾದಷ್ಟು ಮನೆಯೊಳಗೇ ಇರಿ.",adv_Severe:"ಎಲ್ಲರ ಆರೋಗ್ಯಕ್ಕೂ ಅಪಾಯ. ಹೊರಗೆ ಹೋಗಬೇಡಿ.",
+ led_st:"<b>ಅಧಿಕೃತ ಕೇಂದ್ರಗಳು:</b> CPCB ಯ ಸಾರ್ವಜನಿಕ ಗಂಟೆವಾರು ಮಾಹಿತಿಯಿಂದ (airquality.cpcb.gov.in) {n} CPCB ಮತ್ತು KSPCB ಕೇಂದ್ರಗಳು, {t} ಸಮಯದ ಮಾಪನ. ಮೌಲ್ಯಗಳು ಸೂಚ್ಯಂಕ ಅಂಕಗಳು, ಸಾಂದ್ರತೆ ಅಲ್ಲ.",
+ led_model:"<b>ಹಿನ್ನೆಲೆ ಮಾದರಿ:</b> Open-Meteo ಮೂಲಕ CAMS ಜಾಗತಿಕ ಮುನ್ಸೂಚನೆ, ಸುಮಾರು 10 ಕಿ.ಮೀ. ಚೌಕಗಳು, {t}.",
+ led_part:"<b>ಪಾಲುದಾರರ ಸೆನ್ಸರ್‌ಗಳು:</b> {x}.",led_none:"ಯಾವುದೂ ಸೇರಿಸಿಲ್ಲ",led_n:"{n} ಸೇರಿಸಲಾಗಿದೆ",led_nS:"{n} ಸೇರಿಸಲಾಗಿದೆ (ಮಾದರಿ ಮಾಪನ, ನಿಜವಲ್ಲ)",
+ led_method:"<b>ವಿಧಾನ:</b> ಮೊದಲು ಕೇಂದ್ರಗಳೊಂದಿಗಿನ ಸರಾಸರಿ ವ್ಯತ್ಯಾಸದಿಂದ ಮಾದರಿಯನ್ನು ಸರಿಪಡಿಸಲಾಗುತ್ತದೆ. ನಂತರ ಪ್ರತಿ 500 ಮೀ. ಚೌಕಕ್ಕೆ ಉಳಿದ ವ್ಯತ್ಯಾಸವನ್ನು, ದೂರದ ವರ್ಗದ ವಿಲೋಮದ ತೂಕದೊಂದಿಗೆ, ಸೇರಿಸಲಾಗುತ್ತದೆ. ಸೆನ್ಸರ್‌ಗಳಿಂದ ದೂರದಲ್ಲಿ ಅಂದಾಜು ಸರಿಪಡಿಸಿದ ಮಾದರಿಯ ಮೌಲ್ಯಕ್ಕೆ ಮರಳುತ್ತದೆ.",
+ led_limits:"<b>ಮಿತಿಗಳು:</b> {n} ಕೇಂದ್ರಗಳಿಗೆ ಬೀದಿ ಮಟ್ಟದ ಏರಿಕೆಗಳು ಕಾಣುವುದಿಲ್ಲ; ಕಡಿಮೆ ವೆಚ್ಚದ ಸೆನ್ಸರ್‌ಗಳ ಸಂಖ್ಯೆಗಳನ್ನು ನಂಬುವ ಮೊದಲು ಅವನ್ನು ಉಲ್ಲೇಖ ಕೇಂದ್ರದೊಂದಿಗೆ ಹೋಲಿಸಿ ಸರಿಪಡಿಸಬೇಕು.",
+ led_upd:"<b>ನವೀಕರಣ:</b> ಪ್ರತಿ ಗಂಟೆ ಒಂದು ಸ್ವಯಂಚಾಲಿತ ಕೆಲಸ CPCB ಮಾಹಿತಿ ಮತ್ತು ಮಾದರಿಯನ್ನು ಓದಿ ಇತ್ತೀಚಿನ ಮಾಪನಗಳನ್ನು ಉಳಿಸುತ್ತದೆ; ಈ ಪುಟ ಪ್ರತಿ 15 ನಿಮಿಷಕ್ಕೊಮ್ಮೆ ಅವನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ.",
+ toTop:"ಮೇಲಕ್ಕೆ",helpBtn:"ಸಹಾಯ",helpHead:"ಏರ್ ವಾಚ್ ಸಹಾಯಕ",close:"ಸಹಾಯ ಮುಚ್ಚಿ",send:"ಕಳುಹಿಸಿ",helpPh:"ಪ್ರಶ್ನೆ ಕೇಳಿ, ಅಥವಾ ಜಯನಗರದಂತಹ ಸ್ಥಳದ ಹೆಸರು ಬರೆಯಿರಿ",
+ hello:"ನಮಸ್ಕಾರ. ಈ ನಕ್ಷೆ, ಬಣ್ಣಗಳು ಮತ್ತು ಗುಂಡಿಗಳ ಬಗ್ಗೆ ನಾನು ವಿವರಿಸಬಲ್ಲೆ. ಈಗಿನ ಗಾಳಿಯ ಸ್ಥಿತಿ ತಿಳಿಯಲು ಹೆಬ್ಬಾಳದಂತಹ ಸ್ಥಳದ ಹೆಸರು ಬರೆಯಿರಿ.",
+ notSure:"ಅದರ ಬಗ್ಗೆ ನನಗೆ ಖಚಿತವಿಲ್ಲ. ಕೆಳಗಿನ ಗುಂಡಿಗಳಲ್ಲಿ ಒಂದನ್ನು ಒತ್ತಿ, ಅಥವಾ ಕೋರಮಂಗಲದಂತಹ ಸ್ಥಳದ ಹೆಸರು ಬರೆಯಿರಿ.",
+ placeNow:"{p}: ಈಗಿನ ಅಂದಾಜು {f} {v} ({c}). ಹತ್ತಿರದ ಸೆನ್ಸರ್ {d} ಕಿ.ಮೀ. ದೂರದಲ್ಲಿದೆ, ಹಾಗಾಗಿ ಖಚಿತತೆ {k}. {a}",
+ qa:[
+  {q:"ನಕ್ಷೆಯನ್ನು ಹೇಗೆ ಓದುವುದು?",k:["ನಕ್ಷೆ","ಓದು","ಹೇಗೆ","ಬಳಸು","ಚೌಕ","ಬಣ್ಣ","map","read","how"],a:"ಪ್ರತಿ ಚೌಕ ನಗರದ ಸುಮಾರು 500 ಮೀಟರ್ ಭಾಗ. ಅದರ ಬಣ್ಣ ಗಾಳಿ ಗುಣಮಟ್ಟ ಸೂಚ್ಯಂಕವನ್ನು ತೋರಿಸುತ್ತದೆ: ಹಸಿರು ಉತ್ತಮ, ಹಳದಿ ಮಧ್ಯಮ, ಕಿತ್ತಳೆ ಮತ್ತು ಕೆಂಪು ಕಳಪೆ. ಮೌಲ್ಯ ನೋಡಲು ಚೌಕದ ಮೇಲೆ ಮೌಸ್ ಇಡಿ ಅಥವಾ ಸ್ಪರ್ಶಿಸಿ. ಮಬ್ಬಾದ ಚೌಕಗಳು ಸೆನ್ಸರ್‌ನಿಂದ ದೂರವಿವೆ, ಅವು ಒರಟು ಅಂದಾಜು."},
+  {q:"ಬಣ್ಣಗಳ ಅರ್ಥವೇನು?",k:["ಬಣ್ಣ","ಅರ್ಥ","ಉತ್ತಮ","ಮಧ್ಯಮ","ಕಳಪೆ","ತೀವ್ರ","ಸೂಚ್ಯಂಕ","ಎಕ್ಯೂಐ","aqi","colour","color"],a:"ಭಾರತದ ಗಾಳಿ ಗುಣಮಟ್ಟ ಸೂಚ್ಯಂಕ 0 ರಿಂದ 500: ಉತ್ತಮ 0–50, ತೃಪ್ತಿಕರ 51–100, ಮಧ್ಯಮ 101–200, ಕಳಪೆ 201–300, ತುಂಬಾ ಕಳಪೆ 301–400, ತೀವ್ರ 400 ಕ್ಕಿಂತ ಹೆಚ್ಚು."},
+  {q:"ಮಾಲಿನ್ಯ ತಾಣ ಎಂದರೇನು?",k:["ತಾಣ","ಮೂಲ","ಧೂಳು","ಹೊಗೆ","ಸುಡು","ಕೈಗಾರಿಕೆ","ಓಝೋನ್","hotspot"],a:"ತೃಪ್ತಿಕರ ಮಟ್ಟಕ್ಕಿಂತ ಹೆಚ್ಚಿರುವ ಸೆನ್ಸರ್ ಮಾಪನವೇ ಮಾಲಿನ್ಯ ತಾಣ. ಮಾಲಿನ್ಯಕಾರಕಗಳ ಮಿಶ್ರಣದಿಂದ ಪ್ರತಿಯೊಂದಕ್ಕೂ ರಸ್ತೆ ಧೂಳು, ವಾಹನದ ಹೊಗೆ, ಸುಡುವಿಕೆ ಅಥವಾ ಕೈಗಾರಿಕೆಯಂತಹ ಸಂಭವನೀಯ ಮೂಲವನ್ನು ಸೂಚಿಸಲಾಗುತ್ತದೆ. ಸ್ಥಳದಲ್ಲಿ ಪರಿಶೀಲಿಸಲು ಇದು ಸುಳಿವು ಮಾತ್ರ."},
+  {q:"ಟಿಕೆಟ್ ಹೇಗೆ ತೆರೆಯುವುದು?",k:["ಟಿಕೆಟ್","ವಹಿಸು","ಕ್ರಮ","ಮುಚ್ಚು","ಅಧಿಕಾರಿ","ದಾಖಲೆ","ticket"],a:"ಅಧಿಕಾರಿ ನೋಟದಲ್ಲಿ ಮಾಲಿನ್ಯ ತಾಣದ ಮೇಲಿನ ಟಿಕೆಟ್ ತೆರೆಯಿರಿ ಗುಂಡಿ ಒತ್ತಿ. ಟಿಕೆಟ್ ಕ್ರಮಗಳ ಪಟ್ಟಿಯಲ್ಲಿ ಕಾಣುತ್ತದೆ; ಅಲ್ಲಿ ಅದನ್ನು ವಹಿಸಬಹುದು, ಸ್ಥಿತಿ ಬದಲಿಸಬಹುದು, ಟಿಪ್ಪಣಿ ಸೇರಿಸಬಹುದು. ಹಂಚಿಕೊಳ್ಳಲು ಟಿಕೆಟ್‌ಗಳನ್ನು ಅಥವಾ ಬಳಕೆಯ ದಾಖಲೆಯನ್ನು CSV ಆಗಿ ನಕಲಿಸಿ."},
+  {q:"ಪಾಲುದಾರರ ಸೆನ್ಸರ್ ಹೇಗೆ ಸೇರಿಸುವುದು?",k:["ಪಾಲುದಾರ","ಸೆನ್ಸರ್","ಅಂಟಿಸು","ತಿದ್ದುಪಡಿ","csv","partner","sensor"],a:"ಪಾಲುದಾರರ ಸೆನ್ಸರ್‌ಗಳನ್ನು ಸೇರಿಸಿ ಎಂಬ ಭಾಗದ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ತೋರಿಸಿದ ಶೀರ್ಷಿಕೆಯೊಂದಿಗೆ ಮಾಪನಗಳನ್ನು ಅಂಟಿಸಿ, ನಂತರ ನಕ್ಷೆಗೆ ಸೇರಿಸಿ ಒತ್ತಿ. PM ತಿದ್ದುಪಡಿ ಅಂಶ PM ಮಾಪನಗಳನ್ನು ಹೊಂದಿಸುತ್ತದೆ; ಕಡಿಮೆ ವೆಚ್ಚದ ಸೆನ್ಸರ್‌ಗಳನ್ನು ಉಲ್ಲೇಖ ಕೇಂದ್ರಕ್ಕೆ ಹೊಂದಿಸುವುದು ಹೀಗೆಯೇ."},
+  {q:"ಮಾಹಿತಿ ಎಲ್ಲಿಂದ ಬರುತ್ತದೆ?",k:["ಮಾಹಿತಿ","ಎಲ್ಲಿಂದ","ಮೂಲ","cpcb","kspcb","ಮಾದರಿ","ನವೀಕರಣ","ನೇರ","data"],a:"CPCB ಯ ಸಾರ್ವಜನಿಕ ಗಂಟೆವಾರು ಮಾಹಿತಿಯಿಂದ ಅಧಿಕೃತ CPCB ಮತ್ತು KSPCB ಕೇಂದ್ರಗಳು, ಜೊತೆಗೆ Open-Meteo ಮೂಲಕ CAMS ಮುನ್ಸೂಚನೆ ಮಾದರಿ. ಪುಟ ಪ್ರತಿ 15 ನಿಮಿಷಕ್ಕೊಮ್ಮೆ ಹೊಸ ಮಾಪನಗಳನ್ನು ಹುಡುಕುತ್ತದೆ. ವಿವರಗಳು ಕೆಳಗಿನ ಮಾಹಿತಿ ಮತ್ತು ವಿಧಾನ ಭಾಗದಲ್ಲಿವೆ."},
+  {q:"ಸಾರ್ವಜನಿಕ ನೋಟ ಎಂದರೇನು?",k:["ಸಾರ್ವಜನಿಕ","ನಾಗರಿಕ","ಸಲಹೆ","ಆರೋಗ್ಯ","ಮಕ್ಕಳು","ಆಸ್ತಮಾ","public"],a:"ಸಾರ್ವಜನಿಕ ನೋಟ ಅಧಿಕಾರಿಗಳ ಸಾಧನಗಳನ್ನು ಮರೆಮಾಡಿ, ಇಂದಿನ ಅಂದಾಜಿನ ಆಧಾರದ ಮೇಲೆ ಪ್ರತಿ ಪ್ರದೇಶಕ್ಕೆ ಸರಳ ಆರೋಗ್ಯ ಸಲಹೆ ತೋರಿಸುತ್ತದೆ."},
+  {q:"See it in English",k:["english","ಇಂಗ್ಲಿಷ್"],a:"Done, the page is now in English.",lang:"en"}
+ ]}
 };
 
-const BB={s:12.76,n:13.14,w:77.44,e:77.80},STEP=0.0045;
-const PLACES=[["Majestic",12.9767,77.5713],["MG Road",12.9756,77.6066],["Koramangala",12.9352,77.6245],["Whitefield",12.9698,77.75],["Electronic City",12.8452,77.6602],["Hebbal",13.0358,77.597],["Yelahanka",13.1007,77.5963],["Peenya",13.0285,77.5197],["Jayanagar",12.925,77.5938],["Kengeri",12.9077,77.4823],["KR Puram",13.0076,77.695],["Marathahalli",12.9569,77.7011],["Banashankari",12.9255,77.5468],["Malleshwaram",13.0031,77.5643],["HSR Layout",12.9121,77.6446],["Bommasandra",12.817,77.695]];
-const INDUSTRY=[["Peenya industrial area",13.03,77.52],["Jigani industrial area",12.785,77.635],["Bommasandra industrial area",12.81,77.695],["Whitefield EPIP zone",12.98,77.73],["Electronic City",12.845,77.665]];
-const CATS=[[50,"Good","#3a9e4f"],[100,"Satisfactory","#9cc93a"],[200,"Moderate","#f2c200"],[300,"Poor","#f28c1c"],[400,"Very poor","#e03131"],[1e9,"Severe","#8b1a1a"]];
-const ADV={Good:"Fine for everyone outdoors.",Satisfactory:"Fine for most. People with asthma may feel minor discomfort.",Moderate:"People with lung or heart conditions, older adults and children should cut long outdoor exertion.",Poor:"Most people may feel discomfort on long exposure. Avoid outdoor exercise near busy roads.","Very poor":"Breathing trouble is likely on long exposure. Stay indoors where you can.",Severe:"Health risk for everyone. Avoid going outside."};
-const FIELDS={"AQI":"Air quality index","PM2.5":"PM2.5 index","PM10":"PM10 index","NO2":"NO2 index","OZONE":"Ozone index","CO":"CO index"};
-// NAQI breakpoints: concentration ranges mapped to index 0-50,51-100,101-200,201-300,301-400,401-500
+let lang="en";
+const L=()=>T[lang];
+const t=(k,v={})=>String(L()[k]??T.en[k]??k).replace(/\{(\w+)\}/g,(m,x)=>v[x]??"");
+const FIELD=k=>t(k==="AQI"?"f_AQI":"f_"+k);
+const catName=c=>lang==="kn"?c[2]:c[1];
+const nm=n=>lang==="kn"&&STN_KN[n]?STN_KN[n]:n;
+const plName=p=>lang==="kn"?p[1]:p[0];
+
 const BP={pm25:[0,30,60,90,120,250,380],pm10:[0,50,100,250,350,430,600],no2:[0,40,80,180,280,400,600],o3:[0,50,100,168,208,748,1000],co_mg:[0,1,2,10,17,34,50],so2:[0,40,80,380,800,1600,2400]};
 const IX=[0,50,100,200,300,400,500];
 const toSub=(k,c)=>{if(c==null||isNaN(c))return null;const b=BP[k];for(let i=1;i<b.length;i++)if(c<=b[i])return IX[i-1]+(c-b[i-1])/(b[i]-b[i-1])*(IX[i]-IX[i-1]);return 500};
@@ -239,14 +376,13 @@ const cat=v=>CATS.find(c=>v<=c[0]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const km=(a,b,c,d)=>{const x=(d-b)*111.32*Math.cos((a+c)/2*Math.PI/180),y=(c-a)*110.57;return Math.hypot(x,y)};
-const fmtT=iso=>{const d=new Date(iso);return d.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"})+" IST"};
+const fmtT=iso=>{const d=new Date(iso);return d.toLocaleString(lang==="kn"?"kn-IN":"en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"})+" IST"};
 
-let isLive=false,data=SNAP,partners=[],sampleLoaded=false,field="AQI",grid=null,hover=null;
+let isLive=false,data=SNAP,partners=[],sampleLoaded=false,field="AQI",grid=null;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let tickets=store.get("baw.tickets",[]),uselog=store.get("baw.log",[]);
 const log=(a,d="")=>{uselog.push({t:new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}),a,d});if(uselog.length>2000)uselog.shift();store.set("baw.log",uselog)};
 
-// model sub-indices by field, bilinear
 const modelSubs=(lat,lon)=>{const m=data.model,c=m.conc;
  const fy=Math.max(0,Math.min(m.lats.length-1.0001,(lat-m.lats[0])/(m.lats[1]-m.lats[0]))),fx=Math.max(0,Math.min(m.lons.length-1.0001,(lon-m.lons[0])/(m.lons[1]-m.lons[0])));
  const i=Math.floor(fy),j=Math.floor(fx),ty=fy-i,tx=fx-j;
@@ -254,7 +390,6 @@ const modelSubs=(lat,lon)=>{const m=data.model,c=m.conc;
  const s={"PM2.5":toSub("pm25",bl(c.pm25)),"PM10":toSub("pm10",bl(c.pm10)),"NO2":toSub("no2",bl(c.no2)),"OZONE":toSub("o3",bl(c.o3)),"CO":toSub("co_mg",bl(c.co_ug)/1000)};
  s.AQI=Math.max(...Object.values(s));return s};
 
-// observation points
 const obsPoints=()=>{const pts=[];
  for(const s of data.stations){const sub={};for(const k of ["PM2.5","PM10","NO2","OZONE","CO","SO2"])sub[k]=s.p[k]?s.p[k][3]:null;
   const vals=["PM2.5","PM10","NO2","OZONE","CO","SO2"].map(k=>sub[k]).filter(v=>v!=null);sub.AQI=vals.length?Math.max(...vals):null;
@@ -270,11 +405,9 @@ const build=()=>{const pts=obsPoints().filter(p=>p.sub[field]!=null);
  grid={rows,cols,v,dmin,bias,pts}};
 const estAt=(lat,lon)=>{if(!grid)return null;const r=Math.floor((BB.n-lat)/STEP),c=Math.floor((lon-BB.w)/STEP);if(r<0||c<0||r>=grid.rows||c>=grid.cols)return null;return{v:grid.v[r*grid.cols+c],d:grid.dmin[r*grid.cols+c]}};
 
-// colour by value, blended within category bands
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-const colorFor=v=>{let lo=0;for(let i=0;i<CATS.length;i++){const hi=CATS[i][0];if(v<=hi||i===CATS.length-1){const a=hex(CATS[i][2]),b=hex(CATS[Math.min(i+1,CATS.length-1)][2]);const span=i===CATS.length-1?100:hi-lo;const t=Math.max(0,Math.min(1,(v-lo)/span))*.35;return`rgb(${a.map((x,k)=>Math.round(x+(b[k]-x)*t)).join(",")})`}lo=hi}};
+const colorFor=v=>{let lo=0;for(let i=0;i<CATS.length;i++){const hi=CATS[i][0];if(v<=hi||i===CATS.length-1){const a=hex(CATS[i][3]),b=hex(CATS[Math.min(i+1,CATS.length-1)][3]);const span=i===CATS.length-1?100:hi-lo;const tt=Math.max(0,Math.min(1,(v-lo)/span))*.35;return`rgb(${a.map((x,k)=>Math.round(x+(b[k]-x)*tt)).join(",")})`}lo=hi}};
 
-// projection
 const cv=$("map"),ctx=cv.getContext("2d");let W=0,H=0,dpr=1;
 const kx=Math.cos(12.97*Math.PI/180);
 const proj=(lat,lon)=>[(lon-BB.w)/(BB.e-BB.w)*W,(BB.n-lat)/(BB.n-BB.s)*H];
@@ -284,92 +417,90 @@ const css=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
 const draw=()=>{if(!grid||!W)return;ctx.clearRect(0,0,W,H);
  const cw=W/grid.cols,ch=H/grid.rows;
  for(let r=0;r<grid.rows;r++)for(let c=0;c<grid.cols;c++){ctx.fillStyle=colorFor(grid.v[r*grid.cols+c]);ctx.fillRect(c*cw,r*ch,cw+.6,ch+.6)}
- if($("showConf").checked){ctx.save();ctx.globalAlpha=.42;ctx.fillStyle=getComputedStyle(document.body).backgroundColor;
+ const bg=getComputedStyle(document.body).backgroundColor;
+ if($("showConf").checked){ctx.save();ctx.fillStyle=bg;
   for(let r=0;r<grid.rows;r++)for(let c=0;c<grid.cols;c++){const d=grid.dmin[r*grid.cols+c];if(d>4){ctx.globalAlpha=d>8?.55:.32;ctx.fillRect(c*cw,r*ch,cw+.6,ch+.6)}}ctx.restore()}
- const ink=css("--ink")||"#111";
- if($("showPlaces").checked){ctx.font="12px Inter,sans-serif";for(const [n,la,lo] of PLACES){const [x,y]=proj(la,lo);ctx.fillStyle=ink;ctx.beginPath();ctx.arc(x,y,2,0,7);ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=getComputedStyle(document.body).backgroundColor;ctx.strokeText(n,x+5,y-4);ctx.fillText(n,x+5,y-4)}}
+ const ink=css("--ink")||"#111";const font=lang==="kn"?'"Noto Sans Kannada",Inter,sans-serif':"Inter,sans-serif";
+ if($("showPlaces").checked){ctx.font="12px "+font;for(const p of PLACES){const [x,y]=proj(p[2],p[3]);ctx.fillStyle=ink;ctx.beginPath();ctx.arc(x,y,2,0,7);ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=bg;ctx.strokeText(plName(p),x+5,y-4);ctx.fillText(plName(p),x+5,y-4)}}
  for(const p of grid.pts){const [x,y]=proj(p.lat,p.lon);const v=p.sub[field];ctx.lineWidth=2;ctx.strokeStyle="#fff";ctx.fillStyle=v==null?"#999":colorFor(v);
   ctx.beginPath();if(p.kind==="station")ctx.arc(x,y,8,0,7);else{ctx.moveTo(x,y-8);ctx.lineTo(x+8,y);ctx.lineTo(x,y+8);ctx.lineTo(x-8,y);ctx.closePath()}
   ctx.fill();ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle="#111";ctx.stroke()}
- // scale bar 5 km
- const px5=5/((BB.e-BB.w)*111.32*kx)*W;ctx.fillStyle=ink;ctx.fillRect(12,H-18,px5,3);ctx.font="12px Inter,sans-serif";ctx.fillText("5 km",12,H-24)};
+ const px5=5/((BB.e-BB.w)*111.32*kx)*W;ctx.fillStyle=ink;ctx.fillRect(12,H-18,px5,3);ctx.font="12px "+font;ctx.fillText(t("km5"),12,H-24)};
 
-const showTip=(x,y)=>{const t=$("tip");const [lat,lon]=unproj(x,y);
+const showTip=(x,y)=>{const tp=$("tip");const [lat,lon]=unproj(x,y);
  let near=null,nd=1e9;for(const p of grid.pts){const [px,py]=proj(p.lat,p.lon);const d=Math.hypot(px-x,py-y);if(d<nd){nd=d;near=p}}
  let html;
  if(near&&nd<12){const v=near.sub[field];const c=v==null?null:cat(v);
-  html=`<b>${esc(near.name)}</b> · ${near.kind==="station"?esc(near.by)+" station":"partner sensor"+(near.sample?" (sample)":"")}<br>${FIELDS[field]}: <b>${v==null?"not reported":Math.round(v)+" · "+c[1]}</b><br>Measured, latest hour`+(near.s&&near.s.aqi?`<br>Official 24-hour AQI: ${near.s.aqi} (${esc(near.s.dom)})`:"")}
- else{const e=estAt(lat,lon);if(!e){t.style.display="none";return}const c=cat(e.v);const conf=e.d<=1.5?"high":e.d<=4?"medium":"low";
-  html=`${FIELDS[field]}: <b>${Math.round(e.v)} · ${c[1]}</b><br>Estimated. Nearest sensor ${e.d.toFixed(1)} km away, ${conf} confidence`}
- t.innerHTML=html;t.style.display="block";const bw=$("mapbox").clientWidth;t.style.left=Math.min(x+14,bw-250)+"px";t.style.top=(y+14)+"px"};
+  html=`<b>${esc(nm(near.name))}</b> · ${near.kind==="station"?esc(t("tipStation",{by:near.by})):esc(t("tipPartner")+(near.sample?t("tipSample"):""))}<br>${esc(FIELD(field))}: <b>${v==null?esc(t("tipNotRep")):Math.round(v)+" · "+esc(catName(c))}</b><br>${esc(t("tipMeasured"))}`+(near.s&&near.s.aqi?`<br>${esc(t("tipOfficial",{v:near.s.aqi,d:near.s.dom}))}`:"")}
+ else{const e=estAt(lat,lon);if(!e){tp.style.display="none";return}const c=cat(e.v);const conf=e.d<=1.5?t("confHigh"):e.d<=4?t("confMed"):t("confLow");
+  html=`${esc(FIELD(field))}: <b>${Math.round(e.v)} · ${esc(catName(c))}</b><br>${esc(t("tipEst",{d:e.d.toFixed(1),c:conf}))}`}
+ tp.innerHTML=html;tp.style.display="block";const bw=$("mapbox").clientWidth;tp.style.left=Math.min(x+14,bw-250)+"px";tp.style.top=(y+14)+"px"};
 cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();showTip(e.clientX-r.left,e.clientY-r.top)});
 cv.addEventListener("pointerleave",()=>{$("tip").style.display="none"});
 cv.addEventListener("pointerdown",e=>{const r=cv.getBoundingClientRect();showTip(e.clientX-r.left,e.clientY-r.top)});
 
-// source tags
+// source tags as [key, reason key, vars]
 const tags=p=>{const s=p.sub,out=[],st=p.s;
- const pm25=s["PM2.5"],pm10=s["PM10"],no2=s["NO2"],co=s["CO"],so2=s["SO2"];
- if(pm10!=null&&pm10>=100&&(pm25==null||pm10>=pm25+15))out.push(["Road and construction dust",`PM10 index ${Math.round(pm10)}${pm25!=null?" is well above PM2.5 "+Math.round(pm25):""}, a sign of coarse dust`]);
- if((no2!=null&&no2>=40)||(co!=null&&co>=60))out.push(["Traffic exhaust",`NO2 index ${no2==null?"n/a":Math.round(no2)}, CO index ${co==null?"n/a":Math.round(co)}`]);
- if(st&&st.p["PM2.5"]&&st.p["PM2.5"][2]!=null&&st.p["PM2.5"][1]){const [mn,av,mx]=st.p["PM2.5"];if(mx>=100&&mx/av>=1.45)out.push(["Burning spikes (waste or biomass)",`PM2.5 peaked at ${mx}, ${(mx/av).toFixed(1)} times its 24-hour average`])}
- const ind=INDUSTRY.map(([n,a,b])=>[n,km(p.lat,p.lon,a,b)]).sort((a,b)=>a[1]-b[1])[0];
- if(ind[1]<=3.5&&((so2!=null&&so2>=20)||(pm10!=null&&pm10>=100)))out.push(["Industry nearby",`${ind[0]} is ${ind[1].toFixed(1)} km away`]);
- if(st&&st.dom==="OZONE")out.push(["Ozone formed in sunlight","Ozone sets the 24-hour index; it forms from traffic and industry gases across the region"]);
- if(!out.length)out.push(["Mixed urban sources","No single pollutant stands out"]);return out};
+ const pm25=s["PM2.5"],pm10=s["PM10"],no2=s["NO2"],co=s["CO"],so2=s["SO2"];const R=Math.round;
+ if(pm10!=null&&pm10>=100&&(pm25==null||pm10>=pm25+15))out.push(pm25!=null?["dust","why_dust",{a:R(pm10),b:R(pm25)}]:["dust","why_dust1",{a:R(pm10)}]);
+ if((no2!=null&&no2>=40)||(co!=null&&co>=60))out.push(["traffic","why_traffic",{a:no2==null?"na":R(no2),b:co==null?"na":R(co)}]);
+ if(st&&st.p["PM2.5"]&&st.p["PM2.5"][2]!=null&&st.p["PM2.5"][1]){const [mn,av,mx]=st.p["PM2.5"];if(mx>=100&&mx/av>=1.45)out.push(["burn","why_burn",{a:mx,b:(mx/av).toFixed(1)}])}
+ const ind=INDUSTRY.map(r=>[r,km(p.lat,p.lon,r[2],r[3])]).sort((a,b)=>a[1]-b[1])[0];
+ if(ind[1]<=3.5&&((so2!=null&&so2>=20)||(pm10!=null&&pm10>=100)))out.push(["ind","why_ind",{ind:ind[0],b:ind[1].toFixed(1)}]);
+ if(st&&st.dom==="OZONE")out.push(["ozone","why_ozone",{}]);
+ if(!out.length)out.push(["mixed","why_mixed",{}]);return out};
+const tagName=k=>t("tag_"+k);
+const tagWhy=([k,w,v])=>{const vv={...v};if(vv.a==="na")vv.a=t("na");if(vv.b==="na")vv.b=t("na");if(vv.ind)vv.a=lang==="kn"?vv.ind[1]:vv.ind[0];return t(w,vv)};
 
 const hotList=()=>obsPoints().filter(p=>p.sub.AQI!=null&&(p.sub.AQI>=101||(p.s&&p.s.aqi>=101))).sort((a,b)=>Math.max(b.sub.AQI,b.s?.aqi||0)-Math.max(a.sub.AQI,a.s?.aqi||0));
 
-const renderHot=()=>{const L=hotList();
- $("hotspots").innerHTML=L.length?L.map((p,i)=>{const v=Math.round(Math.max(p.sub.AQI,p.s?.aqi||0)),c=cat(v);const T=tags(p);
-  return`<div class="hcard"><div class="top"><h3>${esc(p.name)}</h3><span class="badge" style="background:${c[2]}">${v} · ${c[1]}</span></div>
-  <div>${T.map(t=>`<span class="chip" title="${esc(t[1])}">${esc(t[0])}</span>`).join("")}</div>
-  <div class="note" style="margin:0">${T.map(t=>esc(t[1])).join(". ")}.</div>
-  <div><button data-h="${i}">Open ticket</button></div></div>`}).join(""):`<p>No place is above Satisfactory right now.</p>`;
- $("hotspots").querySelectorAll("button[data-h]").forEach(b=>b.onclick=()=>{const p=L[+b.dataset.h];const T=tags(p);
-  tickets.unshift({id:Date.now(),place:p.name,lat:p.lat,lon:p.lon,tag:T.map(t=>t[0]).join("; "),v:Math.round(Math.max(p.sub.AQI,p.s?.aqi||0)),who:"",status:"Open",note:"",at:new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})});
-  store.set("baw.tickets",tickets);log("ticket opened",p.name);renderTickets();flash("flash",`Ticket opened for ${p.name}.`)})};
+const renderHot=()=>{const Lh=hotList();
+ $("hotspots").innerHTML=Lh.length?Lh.map((p,i)=>{const v=Math.round(Math.max(p.sub.AQI,p.s?.aqi||0)),c=cat(v);const TG=tags(p);
+  return`<div class="hcard"><div class="top"><h3>${esc(nm(p.name))}</h3><span class="badge" style="background:${c[3]}">${v} · ${esc(catName(c))}</span></div>
+  <div>${TG.map(g=>`<span class="chip">${esc(tagName(g[0]))}</span>`).join("")}</div>
+  <div class="note" style="margin:0">${TG.map(g=>esc(tagWhy(g))).join(". ")}.</div>
+  <div><button data-h="${i}">${esc(t("openTicket"))}</button></div></div>`}).join(""):`<p>${esc(t("noHot"))}</p>`;
+ $("hotspots").querySelectorAll("button[data-h]").forEach(b=>b.onclick=()=>{const p=Lh[+b.dataset.h];const TG=tags(p);
+  tickets.unshift({id:Date.now(),place:p.name,lat:p.lat,lon:p.lon,keys:TG.map(g=>g[0]),tag:TG.map(g=>T.en["tag_"+g[0]]).join("; "),v:Math.round(Math.max(p.sub.AQI,p.s?.aqi||0)),who:"",status:"Open",note:"",at:new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})});
+  store.set("baw.tickets",tickets);log("ticket opened",p.name);renderTickets();flash("flash",t("ticketOpened",{n:nm(p.name)}))})};
 
+const STATUSES=["Open","Inspected","Action taken","Closed"];
 const renderTickets=()=>{const tb=$("tickets").querySelector("tbody");
- tb.innerHTML=tickets.length?tickets.map((t,i)=>`<tr><td>${esc(t.place)}</td><td>${esc(t.tag)}</td><td>${t.v}</td>
- <td><input id="who${t.id}" data-i="${i}" data-k="who" value="${esc(t.who)}" placeholder="Ward engineer or team" aria-label="Assigned to"></td>
- <td><select id="st${t.id}" data-i="${i}" data-k="status" aria-label="Status">${["Open","Inspected","Action taken","Closed"].map(s=>`<option${s===t.status?" selected":""}>${s}</option>`).join("")}</select></td>
- <td><input id="nt${t.id}" data-i="${i}" data-k="note" value="${esc(t.note)}" placeholder="What was found" aria-label="Note"></td><td>${esc(t.at)}</td></tr>`).join(""):`<tr><td colspan="7">No tickets yet. Open one from a hotspot.</td></tr>`;
- tb.querySelectorAll("[data-k]").forEach(el=>el.onchange=()=>{const t=tickets[+el.dataset.i];t[el.dataset.k]=el.value;store.set("baw.tickets",tickets);log("ticket "+el.dataset.k,t.place+": "+el.value)})};
+ tb.innerHTML=tickets.length?tickets.map((k,i)=>`<tr><td>${esc(nm(k.place))}</td><td>${esc(k.keys?k.keys.map(tagName).join("; "):k.tag)}</td><td>${k.v}</td>
+ <td><input id="who${k.id}" data-i="${i}" data-k="who" value="${esc(k.who)}" placeholder="${esc(t("whoPh"))}" aria-label="${esc(t("th_who"))}"></td>
+ <td><select id="st${k.id}" data-i="${i}" data-k="status" aria-label="${esc(t("th_status"))}">${STATUSES.map(s=>`<option value="${s}"${s===k.status?" selected":""}>${esc(t("st_"+s))}</option>`).join("")}</select></td>
+ <td><input id="nt${k.id}" data-i="${i}" data-k="note" value="${esc(k.note)}" placeholder="${esc(t("notePh"))}" aria-label="${esc(t("th_note"))}"></td><td>${esc(k.at)}</td></tr>`).join(""):`<tr><td colspan="7">${esc(t("noTickets"))}</td></tr>`;
+ tb.querySelectorAll("[data-k]").forEach(el=>el.onchange=()=>{const k=tickets[+el.dataset.i];k[el.dataset.k]=el.value;store.set("baw.tickets",tickets);log("ticket "+el.dataset.k,k.place+": "+el.value)})};
 
 const renderKpis=()=>{const st=data.stations,rep=st.filter(s=>s.aqi!=null);const worst=rep.slice().sort((a,b)=>b.aqi-a.aqi)[0];
  let mod=0;for(const v of grid.v)if(v>100)mod++;const share=Math.round(mod/grid.v.length*100);
  const hot=hotList().length;
- $("kpis").innerHTML=[[`${rep.length} of ${st.length}`,"stations with a full index"],[worst?`${worst.aqi}`:"–",worst?`worst 24-hour AQI, ${esc(worst.n)}`:"no data"],[`${share}%`,`of the map estimated Moderate or worse (${FIELDS[field]})`],[`${hot}`,"hotspots to check"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+ $("kpis").innerHTML=[[t("kpiStations",{a:rep.length,b:st.length}),t("kpiStationsL")],[worst?`${worst.aqi}`:"–",worst?t("kpiWorstL",{n:nm(worst.n)}):t("kpiNoData")],[`${share}%`,t("kpiShareL",{f:FIELD(field)})],[`${hot}`,t("kpiHotL")]].map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("");
  const ms=modelSubs(12.97,77.59)["PM2.5"],ss=st.map(s=>s.p["PM2.5"]?s.p["PM2.5"][3]:null).filter(v=>v!=null);
- $("modelGap").textContent=ss.length?`The global weather model puts central Bengaluru's PM2.5 index at ${Math.round(ms)}, but the stations read ${Math.min(...ss)} to ${Math.max(...ss)} this hour. The map corrects the model with the stations, which is why sensors on the ground matter.`:"";
+ $("modelGap").textContent=ss.length?t("modelGap",{m:Math.round(ms),lo:Math.min(...ss),hi:Math.max(...ss)}):"";
+ $("headline").textContent=worst?t("headline",{n:nm(worst.n),v:worst.aqi,c:catName(cat(worst.aqi))}):t("title")};
 
- const w=worst;
- $("headline").textContent=w?`${w.n} has Bengaluru's worst air today, at AQI ${w.aqi} (${cat(w.aqi)[1]})`:"Bengaluru Air Watch"};
+const areaList=()=>PLACES.map(p=>({p,v:estAt(p[2],p[3])})).filter(x=>x.v).sort((a,b)=>b.v.v-a.v.v);
+const renderAreas=()=>{const La=areaList();const mx=Math.max(150,...La.map(x=>x.v.v));
+ $("areaTitle").textContent=t("areaTitle",{f:FIELD(field)});
+ $("areas").innerHTML=La.map(x=>{const c=cat(x.v.v);return`<div class="row" title="${esc(plName(x.p))}: ${Math.round(x.v.v)}, ${esc(catName(c))}"><span>${esc(plName(x.p))}</span><div class="track"><div class="fill" style="width:${x.v.v/mx*100}%;background:${c[3]};opacity:${x.v.d>4?.55:1}"></div></div><span>${Math.round(x.v.v)}</span></div>`}).join("");
+ $("advice").innerHTML=La.slice(0,8).map(x=>{const c=cat(x.v.v);return`<div class="adv"><span class="pill" style="background:${c[3]}">${esc(catName(c))}</span><div><b>${esc(plName(x.p))}</b><br><span class="note" style="margin:0">${esc(t("adv_"+c[1]))}</span></div></div>`}).join("")};
 
-const renderAreas=()=>{const L=PLACES.map(([n,a,b])=>({n,v:estAt(a,b)})).filter(x=>x.v).sort((a,b)=>b.v.v-a.v.v);const mx=Math.max(150,...L.map(x=>x.v.v));
- $("areaTitle").textContent=`By area: ${FIELDS[field]}`;
- $("areas").innerHTML=L.map(x=>{const c=cat(x.v.v);return`<div class="row" title="${esc(x.n)}: ${Math.round(x.v.v)}, ${c[1]}, nearest sensor ${x.v.d.toFixed(1)} km"><span>${esc(x.n)}</span><div class="track"><div class="fill" style="width:${x.v.v/mx*100}%;background:${c[2]};opacity:${x.v.d>4?.55:1}"></div></div><span>${Math.round(x.v.v)}</span></div>`}).join("");
- $("advice").innerHTML=L.slice(0,8).map(x=>{const c=cat(x.v.v);return`<div class="adv"><span class="pill" style="background:${c[2]}">${c[1]}</span><div><b>${esc(x.n)}</b><br><span class="note" style="margin:0">${ADV[c[1]]}</span></div></div>`}).join("")};
+const renderRanges=()=>{const k=field==="AQI"?null:field;$("rangeTitle").textContent=k?t("rangeTitleF",{f:FIELD(k)}):t("rangeTitleA");
+ const Lr=data.stations.map(s=>({n:s.n,r:k?s.p[k]:null,aqi:s.aqi})).sort((a,b)=>(k?(b.r?.[1]??-1)-(a.r?.[1]??-1):(b.aqi??-1)-(a.aqi??-1)));
+ const mx=Math.max(150,...Lr.map(x=>k?(x.r?.[2]??0):(x.aqi??0)))*1.05;
+ $("ranges").innerHTML=Lr.map(x=>{const N=esc(nm(x.n));if(!k){const v=x.aqi;return`<div class="row" title="${N}: ${v??"–"}"><span>${N}</span><div class="track">${v==null?"":`<div class="fill" style="width:${v/mx*100}%;background:${cat(v)[3]}"></div>`}</div><span>${v??"–"}</span></div>`}
+  const r=x.r;if(!r||r[1]==null)return`<div class="row"><span>${N}</span><div class="track"></div><span>–</span></div>`;
+  const [mn,av,mx2,nw]=r;return`<div class="row" title="${N}: ${mn} – ${mx2}; ${av}; ${nw}"><span>${N}</span><div class="track"><div class="whisk" style="left:${mn/mx*100}%;width:${(mx2-mn)/mx*100}%"></div><div class="dot" style="left:${av/mx*100}%;background:${cat(av)[3]}"></div><div class="now" style="left:${nw/mx*100}%"></div></div><span>${av}</span></div>`}).join("")};
 
-const renderRanges=()=>{const k=field==="AQI"?null:field;$("rangeTitle").textContent=k?`Stations: ${FIELDS[k]} over the last 24 hours`:"Stations: official 24-hour AQI";
- const L=data.stations.map(s=>({n:s.n,r:k?s.p[k]:null,aqi:s.aqi})).sort((a,b)=>(k?(b.r?.[1]??-1)-(a.r?.[1]??-1):(b.aqi??-1)-(a.aqi??-1)));
- const mx=Math.max(150,...L.map(x=>k?(x.r?.[2]??0):(x.aqi??0)))*1.05;
- $("ranges").innerHTML=L.map(x=>{if(!k){const v=x.aqi;return`<div class="row" title="${esc(x.n)}: ${v??"no index"}"><span>${esc(x.n)}</span><div class="track">${v==null?"":`<div class="fill" style="width:${v/mx*100}%;background:${cat(v)[2]}"></div>`}</div><span>${v??"–"}</span></div>`}
-  const r=x.r;if(!r||r[1]==null)return`<div class="row"><span>${esc(x.n)}</span><div class="track"></div><span>–</span></div>`;
-  const [mn,av,mx2,nw]=r;return`<div class="row" title="${esc(x.n)}: low ${mn}, average ${av}, high ${mx2}, latest hour ${nw}"><span>${esc(x.n)}</span><div class="track"><div class="whisk" style="left:${mn/mx*100}%;width:${(mx2-mn)/mx*100}%"></div><div class="dot" style="left:${av/mx*100}%;background:${cat(av)[2]}"></div><div class="now" style="left:${nw/mx*100}%"></div></div><span>${av}</span></div>`}).join("")};
+const renderLegend=()=>{$("legend").innerHTML=CATS.map((c,i)=>`<span><i style="background:${c[3]}"></i>${esc(catName(c))} ${i?CATS[i-1][0]+1:0}${i<CATS.length-1?"–"+c[0]:"+"}</span>`).join("")+`<span><i style="background:var(--bg);border:1px solid var(--line)"></i>${esc(t("shadedLegend"))}</span>`};
 
-const renderLegend=()=>{$("legend").innerHTML=CATS.map((c,i)=>`<span><i style="background:${c[2]}"></i>${c[1]} ${i?CATS[i-1][0]+1:0}${i<CATS.length-1?"–"+c[0]:"+"}</span>`).join("")+`<span><i style="background:var(--bg);border:1px solid var(--line)"></i>Shaded: nearest sensor over 4 km</span>`};
+const renderLedger=()=>{const px=partners.length?t(sampleLoaded?"led_nS":"led_n",{n:partners.length}):t("led_none");
+ $("ledger").innerHTML=[t("led_st",{n:data.stations.length,t:esc(fmtT(data.t_station))}),t("led_model",{t:esc(fmtT(data.t_model))}),t("led_part",{x:esc(px)}),t("led_method"),t("led_limits",{n:data.stations.length}),t("led_upd")].map(x=>`<li>${x}</li>`).join("")};
 
-const renderLedger=()=>{$("ledger").innerHTML=[
- `<b>Official stations:</b> ${data.stations.length} CPCB and KSPCB stations from CPCB's public hourly feed (airquality.cpcb.gov.in), reading of ${esc(fmtT(data.t_station))}. Values are index points, not concentrations.`,
- `<b>Background model:</b> CAMS global forecast through Open-Meteo, about 10 km cells, ${esc(fmtT(data.t_model))}.`,
- `<b>Partner sensors:</b> ${partners.length?partners.length+" loaded"+(sampleLoaded?" (sample readings, not real)":""):"none loaded"}.`,
- `<b>Method:</b> the model is corrected by the average gap to the stations, then each 500 m square adds the remaining station gaps, weighted by inverse distance squared. Far from sensors the estimate falls back to the corrected model.`,
- `<b>Limits:</b> ${data.stations.length} stations cannot see street-level spikes; low-cost sensors need correction against a reference station before their numbers are trusted.`,
- `<b>Updates:</b> an hourly job reads the CPCB feed and the model and saves the latest readings; this page checks for them every 15 minutes.`].map(x=>`<li>${x}</li>`).join("")};
-
-const renderAll=()=>{build();renderLegend();draw();renderKpis();renderHot();renderAreas();renderRanges();renderLedger();renderTickets();
- $("dataStatus").textContent=`${isLive?"Live":"Stations"}: ${fmtT(data.t_station)}`};
+const setStatus=()=>{$("dataStatus").textContent=`${t(isLive?"live":"stations")}: ${fmtT(data.t_station)}`};
+const renderAll=()=>{build();renderLegend();draw();renderKpis();renderHot();renderAreas();renderRanges();renderLedger();renderTickets();setStatus()};
+const renderText=()=>{renderLegend();draw();renderKpis();renderHot();renderAreas();renderRanges();renderLedger();renderTickets();setStatus()};
 
 const flash=(id,m)=>{$(id).textContent=m;setTimeout(()=>{if($(id).textContent===m)$(id).textContent=""},5000)};
 
@@ -379,34 +510,67 @@ const parseCsv=txt=>{const lines=txt.trim().split(/\r?\n/).filter(Boolean);if(li
   const lat=n("lat"),lon=n("lon");if(lat==null||lon==null||isNaN(lat)||isNaN(lon))return null;
   const sub={"PM2.5":toSub("pm25",n("pm25")!=null?n("pm25")*f:null),"PM10":toSub("pm10",n("pm10")!=null?n("pm10")*f:null),"NO2":toSub("no2",n("no2")),"OZONE":toSub("o3",n("o3")),"CO":toSub("co_mg",n("co_mg")),"SO2":toSub("so2",n("so2"))};
   const vs=Object.values(sub).filter(v=>v!=null);sub.AQI=vs.length?Math.max(...vs):null;return{kind:"partner",name:o.name||"Partner sensor",lat,lon,sub}}).filter(Boolean)};
-$("loadCsv").onclick=()=>{const P=parseCsv($("csv").value);if(!P.length){flash("csvFlash","No rows read. Check the header and that lat and lon are numbers.");return}
- partners=P.map(p=>({...p,sample:sampleLoaded}));log("partner sensors added",P.length+" rows");renderAll();flash("csvFlash",`${P.length} partner sensors added${sampleLoaded?" (sample readings, not real)":""}.`)};
+$("loadCsv").onclick=()=>{const P=parseCsv($("csv").value);if(!P.length){flash("csvFlash",t("noRows"));return}
+ partners=P.map(p=>({...p,sample:sampleLoaded}));log("partner sensors added",P.length+" rows");renderAll();flash("csvFlash",t(sampleLoaded?"addedSample":"added",{n:P.length}))};
 $("sample").onclick=()=>{sampleLoaded=true;$("csv").value=["name,lat,lon,pm25,pm10,no2,o3,co_mg,so2","Sample - Whitefield,12.9698,77.7500,62,118,44,60,1.1,9","Sample - KR Puram,13.0076,77.6950,58,104,52,55,1.4,8","Sample - Electronic City,12.8452,77.6602,49,96,38,62,0.9,12","Sample - Yelahanka,13.1007,77.5963,41,80,24,70,0.7,6","Sample - Kengeri,12.9077,77.4823,45,88,22,66,0.8,7","Sample - Koramangala,12.9352,77.6245,55,99,47,58,1.2,9"].join("\n");
- flash("csvFlash","Sample readings loaded into the box. They are made up to show how partner data works. Press Add to map.");log("sample loaded")};
+ flash("csvFlash",t("sampleLoaded"));log("sample loaded")};
 $("csv").addEventListener("input",()=>{if(!$("csv").value.includes("Sample - "))sampleLoaded=false});
-$("clearCsv").onclick=()=>{partners=[];sampleLoaded=false;log("partner sensors removed");renderAll();flash("csvFlash","Partner sensors removed.")};
+$("clearCsv").onclick=()=>{partners=[];sampleLoaded=false;log("partner sensors removed");renderAll();flash("csvFlash",t("removed"))};
 
-// copy
-const copy=async(txt,id,ok)=>{try{await navigator.clipboard.writeText(txt);flash(id,ok)}catch(e){flash(id,"Copy was blocked by the browser. Select and copy from the table instead.")}};
+const copy=async(txt,id,ok)=>{try{await navigator.clipboard.writeText(txt);flash(id,ok)}catch(e){flash(id,t("copyBlocked"))}};
 const csvCell=s=>`"${String(s??"").replace(/"/g,'""')}"`;
-$("copyTickets").onclick=()=>{copy(["place,lat,lon,likely_source,index,assigned_to,status,note,opened"].concat(tickets.map(t=>[t.place,t.lat,t.lon,t.tag,t.v,t.who,t.status,t.note,t.at].map(csvCell).join(","))).join("\n"),"flash","Tickets copied as CSV.");log("tickets copied")};
-$("copyLog").onclick=()=>{copy(["time,action,detail"].concat(uselog.map(u=>[u.t,u.a,u.d].map(csvCell).join(","))).join("\n"),"flash",`Use log copied (${uselog.length} entries).`)};
-let clearArmed=false;$("clearTickets").onclick=()=>{if(!clearArmed){clearArmed=true;$("clearTickets").textContent="Press again to clear all tickets";setTimeout(()=>{clearArmed=false;$("clearTickets").textContent="Clear tickets"},4000);return}
- tickets=[];store.set("baw.tickets",tickets);log("tickets cleared");clearArmed=false;$("clearTickets").textContent="Clear tickets";renderTickets()};
+$("copyTickets").onclick=()=>{copy(["place,lat,lon,likely_source,index,assigned_to,status,note,opened"].concat(tickets.map(k=>[k.place,k.lat,k.lon,k.tag,k.v,k.who,k.status,k.note,k.at].map(csvCell).join(","))).join("\n"),"flash",t("copiedT"));log("tickets copied")};
+$("copyLog").onclick=()=>{copy(["time,action,detail"].concat(uselog.map(u=>[u.t,u.a,u.d].map(csvCell).join(","))).join("\n"),"flash",t("copiedL",{n:uselog.length}))};
+let clearArmed=false;$("clearTickets").onclick=()=>{if(!clearArmed){clearArmed=true;$("clearTickets").textContent=t("clearArmed");setTimeout(()=>{clearArmed=false;$("clearTickets").textContent=t("clearTickets")},4000);return}
+ tickets=[];store.set("baw.tickets",tickets);log("tickets cleared");clearArmed=false;$("clearTickets").textContent=t("clearTickets");renderTickets()};
 
-// views and controls
 const setView=pub=>{document.body.classList.toggle("public",pub);$("vPublic").setAttribute("aria-pressed",pub);$("vOfficial").setAttribute("aria-pressed",!pub);log("view",pub?"public":"officer");requestAnimationFrame(()=>{size();draw()})};
 $("vPublic").onclick=()=>setView(true);$("vOfficial").onclick=()=>setView(false);
 $("field").onchange=()=>{field=$("field").value;log("pollutant",field);renderAll()};
 $("showConf").onchange=draw;$("showPlaces").onchange=draw;
 
-// live data: same-origin file written by the hourly job
+// language
+const applyLang=(l,save=true)=>{lang=l==="kn"?"kn":"en";document.documentElement.lang=lang;document.body.classList.toggle("kn",lang==="kn");
+ $("lEn").setAttribute("aria-pressed",lang==="en");$("lKn").setAttribute("aria-pressed",lang==="kn");
+ document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i)});
+ $("viewGroup").setAttribute("aria-label",t("views"));$("field").setAttribute("aria-label",t("show"));cv.setAttribute("aria-label",t("mapLabel"));$("csv").setAttribute("aria-label",t("csvLabel"));
+ $("toTop").setAttribute("aria-label",t("toTop"));$("toTop").title=t("toTop");$("helpClose").setAttribute("aria-label",t("close"));$("helpClose").textContent="×";$("helpIn").placeholder=t("helpPh");$("helpIn").setAttribute("aria-label",t("helpPh"));
+ document.title=t("title");renderText();renderChips();if(save){store.set("baw.lang",lang);log("language",lang)}};
+$("lEn").onclick=()=>applyLang("en");$("lKn").onclick=()=>applyLang("kn");
+
+// back to top
+const toTop=$("toTop");addEventListener("scroll",()=>{toTop.hidden=scrollY<500},{passive:true});
+toTop.onclick=()=>{scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});document.getElementById("headline").focus?.()};
+
+// help bot (rule-based, answers from this page)
+const hp=$("helpPanel"),hb=$("helpBtn"),hl=$("helpLog");
+const say=(txt,who="bot")=>{const d=document.createElement("div");d.className="msg "+who;d.textContent=txt;hl.appendChild(d);hl.scrollTop=hl.scrollHeight};
+const renderChips=()=>{$("helpChips").innerHTML=L().qa.map((q,i)=>`<button type="button" data-q="${i}">${esc(q.q)}</button>`).join("");
+ $("helpChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{const q=L().qa[+b.dataset.q];say(q.q,"me");answer(q);log("help",q.q)})};
+const answer=q=>{say(q.a);if(q.lang)applyLang(q.lang)};
+const norm=s=>s.toLowerCase().replace(/[.,?!]/g," ").trim();
+const findPlace=s=>{const n=norm(s);
+ for(const p of PLACES)if(n.includes(p[0].toLowerCase())||n.includes(p[1]))return{name:plName(p),lat:p[2],lon:p[3]};
+ for(const st of data.stations){const kn=STN_KN[st.n];if(n.includes(st.n.toLowerCase())||(kn&&n.includes(kn)))return{name:nm(st.n),lat:st.lat,lon:st.lon}}
+ return null};
+const reply=s=>{const pl=findPlace(s);
+ if(pl){const e=estAt(pl.lat,pl.lon);if(e){const c=cat(e.v);const conf=e.d<=1.5?t("confHigh"):e.d<=4?t("confMed"):t("confLow");say(t("placeNow",{p:pl.name,f:lang==="en"?FIELD(field).replace(/^Air/,"air"):FIELD(field),v:Math.round(e.v),c:catName(c),d:e.d.toFixed(1),k:conf,a:t("adv_"+c[1])}));return}}
+ const n=norm(s);let best=null,score=0;
+ for(const q of L().qa.concat(lang==="kn"?T.en.qa:T.kn.qa)){const sc=q.k.filter(k=>n.includes(k.toLowerCase())).length;if(sc>score){score=sc;best=q}}
+ if(best){const own=L().qa.find(q=>q.k.join()===best.k.join());const idx=(lang==="kn"?T.en.qa:T.kn.qa).indexOf(best);answer(own||L().qa[idx]||best)}else say(t("notSure"))};
+const openHelp=open=>{hp.hidden=!open;hb.setAttribute("aria-expanded",open);if(open){if(!hl.children.length)say(t("hello"));$("helpIn").focus();log("help opened")}else hb.focus()};
+hb.onclick=()=>openHelp(hp.hidden);$("helpClose").onclick=()=>openHelp(false);
+hp.addEventListener("keydown",e=>{if(e.key==="Escape")openHelp(false)});
+$("helpForm").addEventListener("submit",e=>{e.preventDefault();const v=$("helpIn").value.trim();if(!v)return;say(v,"me");$("helpIn").value="";reply(v);log("help asked",v.slice(0,80))});
+
 const tryLive=async manual=>{try{const r=await fetch("data/bengaluru-air/latest.json",{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();if(!j.stations||!j.model)throw 0;data=j;isLive=true;renderAll();if(manual)log("refresh","live")}
- catch(e){if(manual){$("dataStatus").textContent=`No newer reading yet. Showing the ${fmtT(data.t_station)} reading.`;log("refresh","snapshot")}}};
+ catch(e){if(manual){$("dataStatus").textContent=t("noNewer",{t:fmtT(data.t_station)});log("refresh","snapshot")}}};
 $("refresh").onclick=()=>tryLive(true);
 
 const ro=new ResizeObserver(()=>{size();draw()});ro.observe($("mapbox"));
-log("opened");size();renderAll();tryLive(false);setInterval(()=>tryLive(false),15*60*1000);
+log("opened");size();build();
+const saved=store.get("baw.lang",null);applyLang(saved||((navigator.language||"").startsWith("kn")?"kn":"en"),false);
+tryLive(false);setInterval(()=>tryLive(false),15*60*1000);
 }
 </script>
 </body>
