@@ -21,7 +21,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `tour.html` | 26 KB | 411 |  |
 | `spaces/origin-lens-models/app.py` | 5 KB | 144 |  |
 | `tools/claude/codemap.py` | 5 KB | 129 |  |
-| `tools/air/fetch_bengaluru_air.py` | 3 KB | 70 |  |
+| `tools/air/fetch_bengaluru_air.py` | 3 KB | 88 |  |
 | `tools/claude/check_html.py` | 2 KB | 65 |  |
 | `.github/workflows/deploy-origin-lens-space.yml` | 1 KB | 38 |  |
 | `.github/workflows/bengaluru-air-data.yml` | 1 KB | 32 |  |
@@ -572,6 +572,6 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 ### `tools/claude/codemap.py`
 - functions (4): tracked_files@47, human@59, scan@63, main@82
 ### `tools/air/fetch_bengaluru_air.py`
-- functions (4): get@17, num@22, stations@28, model@52
+- functions (5): get@17, num@22, stations@28, model@52, previous@66
 ### `tools/claude/check_html.py`
 - functions (1): check@16
