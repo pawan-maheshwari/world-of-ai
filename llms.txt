@@ -13,7 +13,7 @@ Publisher: planetAI LLP, Bengaluru, India. Each tool is a single web page that r
 - [Shoal](https://world-of-ai.co.in/md/shoal.md): multi-agent simulator that rehearses a startup idea or a website with AI customers, investors, media, regulators and rivals. Live page: https://world-of-ai.co.in/shoal.html
 - [Meridian Test Agents](https://world-of-ai.co.in/md/meridian-test-agents.md): 35 ISTQB-aligned Claude Code agents for SAP ECC to S/4HANA 2025 Retail and Finance migration testing; free agent pack. Live page: https://world-of-ai.co.in/meridian-test-agents.html
 - [planetAI Range Studio](https://world-of-ai.co.in/md/range-studio.md): premium, on-premises agentic range planning for retailers, with a planner approving every recommendation. Live page: https://world-of-ai.co.in/range-studio.html
-- Bengaluru Air Watch: street-level air quality for Bengaluru on a 500 m grid, blending official CPCB and KSPCB stations with an air-quality model every hour, with likely sources at hotspots and an action list. Live page: https://world-of-ai.co.in/bengaluru-air-watch.html
+- Bengaluru Air Watch (English and Kannada): street-level air quality for Bengaluru on a 500 m grid, blending official CPCB and KSPCB stations with an air-quality model every hour, with likely sources at hotspots and an action list. Live page: https://world-of-ai.co.in/bengaluru-air-watch.html
 
 ## Heritage
 

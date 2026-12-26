@@ -16,12 +16,15 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `index.html` | 185 KB | 1794 | 4 |
 | `green-llm.html` | 163 KB | 2479 |  |
 | `origin-lens.html` | 88 KB | 1106 |  |
+| `bengaluru-air-watch.html` | 72 KB | 577 | 1 |
 | `range-studio.html` | 39 KB | 549 |  |
 | `tour.html` | 26 KB | 411 |  |
 | `spaces/origin-lens-models/app.py` | 5 KB | 144 |  |
 | `tools/claude/codemap.py` | 5 KB | 129 |  |
+| `tools/air/fetch_bengaluru_air.py` | 3 KB | 70 |  |
 | `tools/claude/check_html.py` | 2 KB | 65 |  |
 | `.github/workflows/deploy-origin-lens-space.yml` | 1 KB | 38 |  |
+| `.github/workflows/bengaluru-air-data.yml` | 1 KB | 32 |  |
 
 ## Anchors per file
 
@@ -514,6 +517,19 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 - L1049 data `MODEL_ON`
 - L1051 data `MODEL_MSG`
 - functions (75): $@412, clamp@414, sig@415, css@416, escH@417, pct@418, show@423, band@430, pt@438, arc@439, gauge@440, barColor@450, renderSignals@451, setVerdict@456, toast@457, copyReport@458, reEsc@468, words@490, splitSent@491, cv@492, isHead@494, analyzeText@495, normS@538, renderText@539, runText@564, excerpt@575, runTextJudge@577, num@595, renderCuesTo@605, countWords@606, loadScript@614, cleanPdf@615, cap@617, head@618, extractText@632, openDoc@651, resetText@666, latin@682, parseExif@683, parseTiff@694, u16@696, u32@697, str@698, ifd@700, metaText@718, add@720, readMeta@749, fft@763, toGray@770, residual@771, spectrum@777, at@789, pixelAnalysis@806, drawOverlay@831, loadImg@837, analyzeImage@840, renderImage@886, runJudge@920, num@927, renderCues@937, li@938, makeSample@952, getKey@982, setKey@983, toJpegB64@984, useKey@1012, openKeybox@1022, siteSetup@1023, ap@1042, callSpace@1052, modelReset@1061, modelBusy@1062, shortName@1063, runModelText@1064, runModelImage@1079
+### `bengaluru-air-watch.html`
+- L10 style
+- L111 script
+- L124 h2 `Bengaluru Air Watch`
+- L132 div# `viewGroup`
+- L246 script
+- L248 data `SNAP`
+- L251 data `PLACES`
+- L252 data `INDUSTRY`
+- L253 data `STN_KN`
+- L255 data `CATS`
+- L467 data `STATUSES`
+- functions (55): L@365, t@366, FIELD@367, catName@368, nm@369, plName@370, toSub@374, cat@375, esc@376, $@377, km@378, fmtT@379, log@384, modelSubs@386, bl@389, obsPoints@393, build@399, estAt@406, hex@408, colorFor@409, proj@413, unproj@414, size@415, css@416, draw@417, showTip@430, tags@443, tagName@452, tagWhy@453, hotList@455, renderHot@457, renderTickets@468, renderKpis@475, areaList@483, renderAreas@484, renderRanges@489, renderLegend@496, renderLedger@498, setStatus@501, renderAll@502, renderText@503, flash@505, parseCsv@508, copy@520, csvCell@521, setView@527, applyLang@533, say@547, renderChips@548, answer@550, norm@551, findPlace@552, reply@556, openHelp@561, tryLive@566
 ### `range-studio.html`
 - L16 script
 - L17 style
@@ -555,5 +571,7 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 - functions (7): ai_probability@49, as_lists@66, chunks@71, home@95, health@110, score_text@115, score_image@134
 ### `tools/claude/codemap.py`
 - functions (4): tracked_files@47, human@59, scan@63, main@82
+### `tools/air/fetch_bengaluru_air.py`
+- functions (4): get@17, num@22, stations@28, model@52
 ### `tools/claude/check_html.py`
 - functions (1): check@16
