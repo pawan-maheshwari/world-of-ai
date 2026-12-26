@@ -77,6 +77,14 @@ body.public .public-only{display:block}
 .adv{background:var(--bg);border-radius:10px;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
 .pill{font:600 15px "Space Grotesk",sans-serif;border-radius:8px;padding:8px 10px;color:#111;text-align:center;min-width:5.5em}
 .scroll{overflow-x:auto}
+.hchart{position:relative;margin-top:10px}
+.hchart svg{display:block;width:100%;height:auto;overflow:visible}
+.hchart .ax{font-size:11px;fill:var(--mute)}
+.hchart .grid{stroke:var(--line);stroke-width:1}
+.hchart .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.hchart .xh{stroke:var(--mute);stroke-width:1}
+.hchart .pt{fill:var(--ink);stroke:var(--zone);stroke-width:2}
+.acc-big{font:600 30px "Space Grotesk",sans-serif;line-height:1.1}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}}
 body.kn,body.kn button,body.kn select,body.kn input,body.kn textarea{font-family:"Noto Sans Kannada",Inter,system-ui,sans-serif}
 body.kn h1,body.kn h2,body.kn h3,body.kn .kpi b,body.kn .badge,body.kn .pill{font-family:"Noto Sans Kannada","Space Grotesk",sans-serif;line-height:1.3}
@@ -192,6 +200,29 @@ body.public .totop{bottom:84px}
   </div>
  </section>
 
+ <section class="panel">
+  <h2 data-i="histTitle"></h2>
+  <div class="controls"><label><span data-i="histArea"></span> <select id="histPlace"></select></label></div>
+  <div class="hchart" id="histChart"><div class="tip" id="histTip"></div></div>
+  <p class="note" id="histLead"></p>
+  <p class="note" id="histMore"></p>
+ </section>
+
+ <section class="two">
+  <div class="panel official">
+   <h2 data-i="recTitle"></h2>
+   <div class="rows" id="recurring"></div>
+   <p class="note" data-i="recNote"></p>
+  </div>
+  <div class="panel">
+   <h2 data-i="accTitle"></h2>
+   <div id="accSum"></div>
+   <div class="scroll" style="margin-top:10px"><table class="stack" id="accTable"><thead><tr><th data-i="accSt"></th><th data-i="accMeas"></th><th data-i="accEst"></th><th data-i="accErr"></th><th data-i="accNear"></th></tr></thead><tbody></tbody></table></div>
+   <p class="note" id="accHist"></p>
+   <p class="note" id="accNote"></p>
+  </div>
+ </section>
+
  <section class="panel official">
   <h2 id="rangeTitle"></h2>
   <div class="rows" id="ranges"></div>
@@ -295,9 +326,25 @@ en:{title:"Bengaluru Air Watch",sub:"Street-level air quality estimates for Beng
  led_upd:"<b>Updates:</b> an hourly job reads the CPCB feed and the model and saves the latest readings; this page checks for them every 15 minutes.",
  toTop:"Back to top",helpBtn:"Help",helpHead:"Air Watch helper",close:"Close help",send:"Send",helpPh:"Ask, or type a place such as Jayanagar",
  hello:"Hi. I can explain this map, the colours and the buttons. Type a place name, such as Hebbal, to hear its air right now.",
+ histTitle:"Last 7 days",histArea:"Area",
+ histLead:"{p}: estimated AQI each hour. Moderate or worse in {a} of {h} hours.",
+ histPeak:"Worst time of day so far: around {t}.",
+ histEmpty:"History starts on 26 Dec 2026. The chart fills in as hourly readings are stored.",
+ histStale:"Station readings have not changed since {t}, so the hours after that follow the forecast model.",
+ recTitle:"Recurring hotspots",recNote:"Areas estimated Moderate or worse in at least a quarter of stored hours, on 3 or more days.",
+ recRow:"{a} of {h} hours, on {d} days",recWait:"Needs at least 3 days of history. {h} hours stored so far.",recNone:"No area is a recurring hotspot yet.",
+ accTitle:"How accurate is this?",
+ accLead:"We hid each station in turn and estimated it from the others. The map was off by {e} index points on average; the model alone was off by {m}. {k} of {n} stations came out in the right category.",
+ accBig:"±{e}",accBigL:"average error, index points ({f})",
+ accHist:"Across {h} stored hours with fresh station readings: off by {e} points on average (model alone {m}).",
+ accNote:"Errors are in National AQI points. For the overall index, stations reporting neither PM2.5 nor PM10 are left out, since their index is not comparable. Stations far from the others are hardest to estimate, so expect larger errors where no station is near, such as Whitefield.",
+ accFew:"Too few stations reported {f} this hour to check accuracy.",
+ accSt:"Station",accMeas:"Measured",accEst:"Estimated",accErr:"Off by",accNear:"Nearest other station",
  notSure:"I'm not sure about that. Try one of the buttons below, or type a place name such as Koramangala.",
  placeNow:"{p}: the estimated {f} is {v} ({c}) right now. Nearest sensor is {d} km away, so confidence is {k}. {a}",
  qa:[
+  {q:"How accurate is the map?",k:["accurate","accuracy","error","reliable","trust","history","trend","week","recurring"],a:"Under How accurate is this, each station is hidden in turn and estimated from the others, and the page shows the average error. Last 7 days shows each area's hourly estimate and flags places that keep coming back as hotspots."},
+  
   {q:"How do I read the map?",k:["read","map","use","how","start","square","colour","color","legend"],a:"Each square is about 500 m of the city. Its colour shows the air quality index: green is good, yellow is moderate, orange and red are poor. Hover or tap a square to see its value. Shaded squares are far from any sensor, so treat them as rough."},
   {q:"What do the colours mean?",k:["colour","color","category","good","moderate","poor","severe","satisfactory","index","aqi"],a:"India's air quality index runs from 0 to 500: Good 0 to 50, Satisfactory 51 to 100, Moderate 101 to 200, Poor 201 to 300, Very poor 301 to 400 and Severe above 400."},
   {q:"What is a hotspot?",k:["hotspot","source","dust","traffic","burning","industry","ozone","tag"],a:"A hotspot is a sensor reading above Satisfactory. Each one gets a likely source, such as road dust, traffic, burning or industry, worked out from the mix of pollutants. Treat it as a lead to check on the ground."},
@@ -347,9 +394,25 @@ kn:{title:"ಬೆಂಗಳೂರು ಏರ್ ವಾಚ್",sub:"ಅಧಿಕೃ
  led_upd:"<b>ನವೀಕರಣ:</b> ಪ್ರತಿ ಗಂಟೆ ಒಂದು ಸ್ವಯಂಚಾಲಿತ ಕೆಲಸ CPCB ಮಾಹಿತಿ ಮತ್ತು ಮಾದರಿಯನ್ನು ಓದಿ ಇತ್ತೀಚಿನ ಮಾಪನಗಳನ್ನು ಉಳಿಸುತ್ತದೆ; ಈ ಪುಟ ಪ್ರತಿ 15 ನಿಮಿಷಕ್ಕೊಮ್ಮೆ ಅವನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ.",
  toTop:"ಮೇಲಕ್ಕೆ",helpBtn:"ಸಹಾಯ",helpHead:"ಏರ್ ವಾಚ್ ಸಹಾಯಕ",close:"ಸಹಾಯ ಮುಚ್ಚಿ",send:"ಕಳುಹಿಸಿ",helpPh:"ಪ್ರಶ್ನೆ ಕೇಳಿ, ಅಥವಾ ಜಯನಗರದಂತಹ ಸ್ಥಳದ ಹೆಸರು ಬರೆಯಿರಿ",
  hello:"ನಮಸ್ಕಾರ. ಈ ನಕ್ಷೆ, ಬಣ್ಣಗಳು ಮತ್ತು ಗುಂಡಿಗಳ ಬಗ್ಗೆ ನಾನು ವಿವರಿಸಬಲ್ಲೆ. ಈಗಿನ ಗಾಳಿಯ ಸ್ಥಿತಿ ತಿಳಿಯಲು ಹೆಬ್ಬಾಳದಂತಹ ಸ್ಥಳದ ಹೆಸರು ಬರೆಯಿರಿ.",
+ histTitle:"ಕಳೆದ 7 ದಿನಗಳು",histArea:"ಪ್ರದೇಶ",
+ histLead:"{p}: ಪ್ರತಿ ಗಂಟೆಯ ಅಂದಾಜು AQI. {h} ಗಂಟೆಗಳಲ್ಲಿ {a} ಗಂಟೆ ಮಧ್ಯಮ ಅಥವಾ ಅದಕ್ಕಿಂತ ಕೆಟ್ಟದು.",
+ histPeak:"ಇದುವರೆಗೆ ದಿನದ ಅತಿ ಕೆಟ್ಟ ಸಮಯ: ಸುಮಾರು {t}.",
+ histEmpty:"ಇತಿಹಾಸ 26 ಡಿಸೆಂಬರ್ 2026 ರಿಂದ ಆರಂಭವಾಗುತ್ತದೆ. ಪ್ರತಿ ಗಂಟೆಯ ಮಾಹಿತಿ ಸಂಗ್ರಹವಾದಂತೆ ಚಾರ್ಟ್ ತುಂಬುತ್ತದೆ.",
+ histStale:"{t} ರಿಂದ ಕೇಂದ್ರಗಳ ಮಾಪನ ಬದಲಾಗಿಲ್ಲ. ಹಾಗಾಗಿ ಆ ನಂತರದ ಗಂಟೆಗಳು ಮುನ್ಸೂಚನೆ ಮಾದರಿಯನ್ನು ಅನುಸರಿಸುತ್ತವೆ.",
+ recTitle:"ಮರುಕಳಿಸುವ ಮಾಲಿನ್ಯ ತಾಣಗಳು",recNote:"ಸಂಗ್ರಹಿಸಿದ ಗಂಟೆಗಳಲ್ಲಿ ಕನಿಷ್ಠ ಕಾಲು ಭಾಗ, 3 ಅಥವಾ ಹೆಚ್ಚು ದಿನಗಳಲ್ಲಿ ಮಧ್ಯಮ ಅಥವಾ ಅದಕ್ಕಿಂತ ಕೆಟ್ಟದು ಎಂದು ಅಂದಾಜಾದ ಪ್ರದೇಶಗಳು.",
+ recRow:"{h} ರಲ್ಲಿ {a} ಗಂಟೆ, {d} ದಿನಗಳಲ್ಲಿ",recWait:"ಕನಿಷ್ಠ 3 ದಿನಗಳ ಇತಿಹಾಸ ಬೇಕು. ಇದುವರೆಗೆ {h} ಗಂಟೆಗಳ ಮಾಹಿತಿ ಸಂಗ್ರಹವಾಗಿದೆ.",recNone:"ಇನ್ನೂ ಯಾವ ಪ್ರದೇಶವೂ ಮರುಕಳಿಸುವ ತಾಣವಾಗಿಲ್ಲ.",
+ accTitle:"ಇದು ಎಷ್ಟು ನಿಖರ?",
+ accLead:"ಪ್ರತಿ ಕೇಂದ್ರವನ್ನು ಒಂದೊಂದಾಗಿ ಬಿಟ್ಟು, ಉಳಿದವುಗಳಿಂದ ಅದರ ಮಾಪನವನ್ನು ಅಂದಾಜು ಮಾಡಿದೆವು. ನಕ್ಷೆಯ ಅಂದಾಜು ಸರಾಸರಿ {e} ಅಂಕಗಳಷ್ಟು ವ್ಯತ್ಯಾಸವಾಯಿತು; ಮಾದರಿ ಮಾತ್ರ {m} ಅಂಕಗಳಷ್ಟು. {n} ಕೇಂದ್ರಗಳಲ್ಲಿ {k} ಸರಿಯಾದ ವರ್ಗದಲ್ಲಿ ಬಂದವು.",
+ accBig:"±{e}",accBigL:"ಸರಾಸರಿ ವ್ಯತ್ಯಾಸ, ಸೂಚ್ಯಂಕ ಅಂಕಗಳು ({f})",
+ accHist:"ಹೊಸ ಕೇಂದ್ರ ಮಾಪನವಿರುವ {h} ಸಂಗ್ರಹಿತ ಗಂಟೆಗಳಲ್ಲಿ: ಸರಾಸರಿ {e} ಅಂಕಗಳ ವ್ಯತ್ಯಾಸ (ಮಾದರಿ ಮಾತ್ರ {m}).",
+ accNote:"ವ್ಯತ್ಯಾಸಗಳು ರಾಷ್ಟ್ರೀಯ AQI ಅಂಕಗಳಲ್ಲಿವೆ. ಒಟ್ಟು ಸೂಚ್ಯಂಕಕ್ಕೆ PM2.5 ಅಥವಾ PM10 ಮಾಹಿತಿ ನೀಡದ ಕೇಂದ್ರಗಳನ್ನು ಸೇರಿಸಿಲ್ಲ, ಏಕೆಂದರೆ ಅವುಗಳ ಸೂಚ್ಯಂಕವನ್ನು ಹೋಲಿಸಲಾಗದು. ಉಳಿದ ಕೇಂದ್ರಗಳಿಂದ ದೂರವಿರುವ ಕೇಂದ್ರಗಳನ್ನು ಅಂದಾಜು ಮಾಡುವುದು ಕಷ್ಟ. ಹಾಗಾಗಿ ಹತ್ತಿರ ಕೇಂದ್ರವಿಲ್ಲದ ವೈಟ್‌ಫೀಲ್ಡ್‌ನಂತಹ ಪ್ರದೇಶಗಳಲ್ಲಿ ವ್ಯತ್ಯಾಸ ಹೆಚ್ಚಿರಬಹುದು.",
+ accFew:"ಈ ಗಂಟೆಯಲ್ಲಿ {f} ಮಾಹಿತಿ ನೀಡಿದ ಕೇಂದ್ರಗಳು ಕಡಿಮೆ ಇರುವುದರಿಂದ ನಿಖರತೆ ಪರಿಶೀಲಿಸಲಾಗದು.",
+ accSt:"ಕೇಂದ್ರ",accMeas:"ಮಾಪನ",accEst:"ಅಂದಾಜು",accErr:"ವ್ಯತ್ಯಾಸ",accNear:"ಹತ್ತಿರದ ಇನ್ನೊಂದು ಕೇಂದ್ರ",
  notSure:"ಅದರ ಬಗ್ಗೆ ನನಗೆ ಖಚಿತವಿಲ್ಲ. ಕೆಳಗಿನ ಗುಂಡಿಗಳಲ್ಲಿ ಒಂದನ್ನು ಒತ್ತಿ, ಅಥವಾ ಕೋರಮಂಗಲದಂತಹ ಸ್ಥಳದ ಹೆಸರು ಬರೆಯಿರಿ.",
  placeNow:"{p}: ಈಗಿನ ಅಂದಾಜು {f} {v} ({c}). ಹತ್ತಿರದ ಸೆನ್ಸರ್ {d} ಕಿ.ಮೀ. ದೂರದಲ್ಲಿದೆ, ಹಾಗಾಗಿ ಖಚಿತತೆ {k}. {a}",
  qa:[
+  {q:"ನಕ್ಷೆ ಎಷ್ಟು ನಿಖರ?",k:["ನಿಖರ","ವ್ಯತ್ಯಾಸ","ನಂಬಿಕೆ","ಇತಿಹಾಸ","ವಾರ","ಮರುಕಳಿಸುವ","accurate","accuracy","history"],a:"‘ಇದು ಎಷ್ಟು ನಿಖರ?’ ಭಾಗದಲ್ಲಿ ಪ್ರತಿ ಕೇಂದ್ರವನ್ನು ಒಂದೊಂದಾಗಿ ಬಿಟ್ಟು ಉಳಿದವುಗಳಿಂದ ಅಂದಾಜು ಮಾಡಿ, ಸರಾಸರಿ ವ್ಯತ್ಯಾಸವನ್ನು ತೋರಿಸಲಾಗುತ್ತದೆ. ‘ಕಳೆದ 7 ದಿನಗಳು’ ಭಾಗವು ಪ್ರತಿ ಪ್ರದೇಶದ ಗಂಟೆಯ ಅಂದಾಜು ತೋರಿಸುತ್ತದೆ ಮತ್ತು ಪದೇ ಪದೇ ಮಾಲಿನ್ಯ ತಾಣವಾಗುವ ಸ್ಥಳಗಳನ್ನು ಗುರುತಿಸುತ್ತದೆ."},
+  
   {q:"ನಕ್ಷೆಯನ್ನು ಹೇಗೆ ಓದುವುದು?",k:["ನಕ್ಷೆ","ಓದು","ಹೇಗೆ","ಬಳಸು","ಚೌಕ","ಬಣ್ಣ","map","read","how"],a:"ಪ್ರತಿ ಚೌಕ ನಗರದ ಸುಮಾರು 500 ಮೀಟರ್ ಭಾಗ. ಅದರ ಬಣ್ಣ ಗಾಳಿ ಗುಣಮಟ್ಟ ಸೂಚ್ಯಂಕವನ್ನು ತೋರಿಸುತ್ತದೆ: ಹಸಿರು ಉತ್ತಮ, ಹಳದಿ ಮಧ್ಯಮ, ಕಿತ್ತಳೆ ಮತ್ತು ಕೆಂಪು ಕಳಪೆ. ಮೌಲ್ಯ ನೋಡಲು ಚೌಕದ ಮೇಲೆ ಮೌಸ್ ಇಡಿ ಅಥವಾ ಸ್ಪರ್ಶಿಸಿ. ಮಬ್ಬಾದ ಚೌಕಗಳು ಸೆನ್ಸರ್‌ನಿಂದ ದೂರವಿವೆ, ಅವು ಒರಟು ಅಂದಾಜು."},
   {q:"ಬಣ್ಣಗಳ ಅರ್ಥವೇನು?",k:["ಬಣ್ಣ","ಅರ್ಥ","ಉತ್ತಮ","ಮಧ್ಯಮ","ಕಳಪೆ","ತೀವ್ರ","ಸೂಚ್ಯಂಕ","ಎಕ್ಯೂಐ","aqi","colour","color"],a:"ಭಾರತದ ಗಾಳಿ ಗುಣಮಟ್ಟ ಸೂಚ್ಯಂಕ 0 ರಿಂದ 500: ಉತ್ತಮ 0–50, ತೃಪ್ತಿಕರ 51–100, ಮಧ್ಯಮ 101–200, ಕಳಪೆ 201–300, ತುಂಬಾ ಕಳಪೆ 301–400, ತೀವ್ರ 400 ಕ್ಕಿಂತ ಹೆಚ್ಚು."},
   {q:"ಮಾಲಿನ್ಯ ತಾಣ ಎಂದರೇನು?",k:["ತಾಣ","ಮೂಲ","ಧೂಳು","ಹೊಗೆ","ಸುಡು","ಕೈಗಾರಿಕೆ","ಓಝೋನ್","hotspot"],a:"ತೃಪ್ತಿಕರ ಮಟ್ಟಕ್ಕಿಂತ ಹೆಚ್ಚಿರುವ ಸೆನ್ಸರ್ ಮಾಪನವೇ ಮಾಲಿನ್ಯ ತಾಣ. ಮಾಲಿನ್ಯಕಾರಕಗಳ ಮಿಶ್ರಣದಿಂದ ಪ್ರತಿಯೊಂದಕ್ಕೂ ರಸ್ತೆ ಧೂಳು, ವಾಹನದ ಹೊಗೆ, ಸುಡುವಿಕೆ ಅಥವಾ ಕೈಗಾರಿಕೆಯಂತಹ ಸಂಭವನೀಯ ಮೂಲವನ್ನು ಸೂಚಿಸಲಾಗುತ್ತದೆ. ಸ್ಥಳದಲ್ಲಿ ಪರಿಶೀಲಿಸಲು ಇದು ಸುಳಿವು ಮಾತ್ರ."},
@@ -383,18 +446,21 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e)
 let tickets=store.get("baw.tickets",[]),uselog=store.get("baw.log",[]);
 const log=(a,d="")=>{uselog.push({t:new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}),a,d});if(uselog.length>2000)uselog.shift();store.set("baw.log",uselog)};
 
-const modelSubs=(lat,lon)=>{const m=data.model,c=m.conc;
+const modelSubs=(lat,lon,m=data.model)=>{const c=m.conc;
  const fy=Math.max(0,Math.min(m.lats.length-1.0001,(lat-m.lats[0])/(m.lats[1]-m.lats[0]))),fx=Math.max(0,Math.min(m.lons.length-1.0001,(lon-m.lons[0])/(m.lons[1]-m.lons[0])));
  const i=Math.floor(fy),j=Math.floor(fx),ty=fy-i,tx=fx-j;
  const bl=a=>a[i][j]*(1-ty)*(1-tx)+a[i+1][j]*ty*(1-tx)+a[i][j+1]*(1-ty)*tx+a[i+1][j+1]*ty*tx;
  const s={"PM2.5":toSub("pm25",bl(c.pm25)),"PM10":toSub("pm10",bl(c.pm10)),"NO2":toSub("no2",bl(c.no2)),"OZONE":toSub("o3",bl(c.o3)),"CO":toSub("co_mg",bl(c.co_ug)/1000)};
  s.AQI=Math.max(...Object.values(s));return s};
 
-const obsPoints=()=>{const pts=[];
- for(const s of data.stations){const sub={};for(const k of ["PM2.5","PM10","NO2","OZONE","CO","SO2"])sub[k]=s.p[k]?s.p[k][3]:null;
-  const vals=["PM2.5","PM10","NO2","OZONE","CO","SO2"].map(k=>sub[k]).filter(v=>v!=null);sub.AQI=vals.length?Math.max(...vals):null;
-  pts.push({kind:"station",name:s.n,by:s.by,lat:s.lat,lon:s.lon,sub,s})}
- for(const p of partners)pts.push(p);return pts};
+const PK=["PM2.5","PM10","NO2","OZONE","CO","SO2"];
+const stPts=st=>st.map(s=>{const sub={};for(const k of PK)sub[k]=s.p[k]?s.p[k][3]:null;
+  const vals=PK.map(k=>sub[k]).filter(v=>v!=null);sub.AQI=vals.length?Math.max(...vals):null;
+  return{kind:"station",name:s.n,by:s.by,lat:s.lat,lon:s.lon,sub,s}});
+const obsPoints=()=>[...stPts(data.stations),...partners];
+// Point estimate with the same method as the map: model + average station gap + inverse-distance-weighted remaining gaps.
+const fuser=(pts,m,f)=>{pts=pts.filter(p=>p.sub[f]!=null);const rs=pts.map(p=>p.sub[f]-modelSubs(p.lat,p.lon,m)[f]);const bias=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:0;
+ return(lat,lon)=>{let sw=1/36,sr=0;pts.forEach((p,i)=>{const d=km(lat,lon,p.lat,p.lon);const w=1/(d*d+.25);sw+=w;sr+=w*(rs[i]-bias)});return Math.max(0,modelSubs(lat,lon,m)[f]+bias+sr/sw)}};
 
 const build=()=>{const pts=obsPoints().filter(p=>p.sub[field]!=null);
  const rs=pts.map(p=>p.sub[field]-modelSubs(p.lat,p.lon)[field]);const bias=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:0;
@@ -493,14 +559,70 @@ const renderRanges=()=>{const k=field==="AQI"?null:field;$("rangeTitle").textCon
   const r=x.r;if(!r||r[1]==null)return`<div class="row"><span>${N}</span><div class="track"></div><span>–</span></div>`;
   const [mn,av,mx2,nw]=r;return`<div class="row" title="${N}: ${mn} – ${mx2}; ${av}; ${nw}"><span>${N}</span><div class="track"><div class="whisk" style="left:${mn/mx*100}%;width:${(mx2-mn)/mx*100}%"></div><div class="dot" style="left:${av/mx*100}%;background:${cat(av)[3]}"></div><div class="now" style="left:${nw/mx*100}%"></div></div><span>${av}</span></div>`}).join("")};
 
+// Fix 5: leave-one-station-out accuracy check.
+const loo=(pts,m,f)=>{const ok=pts.filter(p=>p.sub[f]!=null&&(f!=="AQI"||p.sub["PM2.5"]!=null||p.sub["PM10"]!=null));if(ok.length<3)return null;
+ const rows=ok.map(p=>{const others=ok.filter(q=>q!==p);const est=fuser(others,m,f)(p.lat,p.lon);const mod=modelSubs(p.lat,p.lon,m)[f];
+  return{p,meas:p.sub[f],est,mod,near:Math.min(...others.map(q=>km(p.lat,p.lon,q.lat,q.lon)))}});
+ const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ return{rows,e:avg(rows.map(r=>Math.abs(r.est-r.meas))),mo:avg(rows.map(r=>Math.abs(r.mod-r.meas))),k:rows.filter(r=>cat(r.est)===cat(r.meas)).length,n:rows.length}};
+const renderAcc=()=>{const r=loo(stPts(data.stations),data.model,field),tb=$("accTable").querySelector("tbody");
+ if(!r){$("accSum").innerHTML=`<p class="note" style="margin:0">${esc(t("accFew",{f:FIELD(field)}))}</p>`;tb.innerHTML="";$("accHist").textContent="";$("accNote").textContent="";return}
+ $("accSum").innerHTML=`<div class="acc-big">${esc(t("accBig",{e:Math.round(r.e)}))}</div><p class="note" style="margin:2px 0 8px">${esc(t("accBigL",{f:FIELD(field)}))}</p><p style="margin:0;font-size:14px">${esc(t("accLead",{e:Math.round(r.e),m:Math.round(r.mo),k:r.k,n:r.n}))}</p>`;
+ const L_=[t("accSt"),t("accMeas"),t("accEst"),t("accErr"),t("accNear")];
+ tb.innerHTML=r.rows.slice().sort((a,b)=>Math.abs(b.est-b.meas)-Math.abs(a.est-a.meas)).map(x=>`<tr><td data-l="${esc(L_[0])}">${esc(nm(x.p.name))}</td><td data-l="${esc(L_[1])}">${Math.round(x.meas)}</td><td data-l="${esc(L_[2])}">${Math.round(x.est)}</td><td data-l="${esc(L_[3])}">${Math.round(Math.abs(x.est-x.meas))}</td><td data-l="${esc(L_[4])}">${x.near.toFixed(1)} km</td></tr>`).join("");
+ const hs=histSnaps().filter(h=>h.fresh&&h.t_station!==data.t_station).map(h=>loo(stPts(h.stations),h.model,field)).filter(Boolean);
+ if(hs.length){const all=[...hs,r];const avg=k=>all.reduce((a,x)=>a+x[k],0)/all.length;$("accHist").textContent=t("accHist",{h:all.length,e:Math.round(avg("e")),m:Math.round(avg("mo"))})}else $("accHist").textContent="";
+ $("accNote").textContent=t("accNote")};
+
+// Fix 6: rolling 7-day history from data/bengaluru-air/history.json.
+let hist=null,histSel=null;
+const histSnaps=()=>{if(!hist||!hist.entries)return[];const out=[];let st=null,lastTs=null;
+ for(const e of hist.entries){let fresh=false;if(e.s){st=e.s.map(([n,lat,lon,aqi,h])=>({n,lat,lon,aqi,by:"",p:Object.fromEntries(Object.entries(h).map(([k,v])=>[k,[null,null,null,v]]))}));fresh=e.ts!==lastTs;lastTs=e.ts}
+  if(!st)continue;out.push({t:e.tm,t_station:e.ts,fresh,stations:st,model:{lats:hist.lats,lons:hist.lons,conc:e.m}})}
+ return out};
+const histSeries=()=>{const S=histSnaps();return S.map(h=>{const f=fuser(stPts(h.stations),h.model,"AQI");return{t:Date.parse(h.t),ts:h.t_station,v:PLACES.map(p=>f(p[2],p[3]))}})};
+const hourOf=ms=>+new Date(ms).toLocaleString("en-GB",{hour:"numeric",hour12:false,timeZone:"Asia/Kolkata"});
+const renderHist=()=>{const sel=$("histPlace");
+ sel.innerHTML=PLACES.map((p,i)=>`<option value="${i}">${esc(plName(p))}</option>`).join("");
+ if(histSel==null){const La=areaList();histSel=La.length?PLACES.indexOf(La[0].p):0}sel.value=histSel;
+ const H=histSeries(),box=$("histChart");box.querySelector("svg")?.remove();
+ if(H.length<2){$("histLead").textContent=t("histEmpty");$("histMore").textContent="";renderRec(H);return}
+ const pi=histSel,vals=H.map(h=>h.v[pi]),bad=vals.filter(v=>v>100).length;
+ $("histLead").textContent=t("histLead",{p:plName(PLACES[pi]),a:bad,h:H.length})+" "+(H.length>=24?(()=>{const byH={};H.forEach((h,i)=>{const k=hourOf(h.t);(byH[k]=byH[k]||[]).push(vals[i])});let best=null;for(const k in byH){const a=byH[k].reduce((x,y)=>x+y,0)/byH[k].length;if(!best||a>best[1])best=[k,a]}const d=new Date(2026,0,1,+best[0]);return t("histPeak",{t:d.toLocaleTimeString(lang==="kn"?"kn-IN":"en-IN",{hour:"numeric"})})})():"");
+ const lastTs=H[H.length-1].ts,firstSame=H.findIndex(h=>h.ts===lastTs);
+ $("histMore").textContent=Date.now()-Date.parse(lastTs)>3*3600e3?t("histStale",{t:fmtT(lastTs)}):"";
+ const Wd=Math.max(280,box.clientWidth||600),Hd=190,ml=34,mr=8,mt=8,mb=22,iw=Wd-ml-mr,ih=Hd-mt-mb;
+ const t0=H[0].t,t1=H[H.length-1].t,ymax=Math.max(200,Math.ceil(Math.max(...vals)*1.1/50)*50);
+ const X=x=>ml+(t1===t0?iw/2:(x-t0)/(t1-t0)*iw),Y=y=>mt+ih-y/ymax*ih;
+ let lo=0,bands="";for(const c of CATS){const hi=Math.min(c[0],ymax);if(hi>lo)bands+=`<rect x="${ml}" y="${Y(hi)}" width="${iw}" height="${Y(lo)-Y(hi)}" fill="${c[3]}" fill-opacity=".14"/>`;lo=c[0];if(lo>=ymax)break}
+ const yt=[0,50,100,200,300,400].filter(v=>v<=ymax).map(v=>`<line class="grid" x1="${ml}" x2="${ml+iw}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join("");
+ const IST=19800000,days=[];for(let ms=Math.ceil((t0+IST)/864e5)*864e5-IST;ms<=t1;ms+=864e5)days.push(ms);
+ const xt=days.map(ms=>`<line class="grid" x1="${X(ms)}" x2="${X(ms)}" y1="${mt}" y2="${mt+ih}"/><text class="ax" x="${X(ms)+3}" y="${Hd-6}">${esc(new Date(ms).toLocaleDateString(lang==="kn"?"kn-IN":"en-IN",{day:"numeric",month:"short",timeZone:"Asia/Kolkata"}))}</text>`).join("");
+ const path=H.map((h,i)=>`${i?"L":"M"}${X(h.t).toFixed(1)},${Y(vals[i]).toFixed(1)}`).join("");
+ const sv=`<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="${esc(t("histLead",{p:plName(PLACES[pi]),a:bad,h:H.length}))}">${bands}${yt}${xt}<path class="ln" d="${path}"/><line class="xh" id="hX" y1="${mt}" y2="${mt+ih}" visibility="hidden"/><circle class="pt" id="hP" r="5" visibility="hidden"/><rect x="${ml}" y="${mt}" width="${iw}" height="${ih}" fill="transparent" id="hHit"/></svg>`;
+ box.insertAdjacentHTML("afterbegin",sv);
+ const svg=box.querySelector("svg"),tip=$("histTip"),hit=$("hHit");
+ const move=ev=>{const r=svg.getBoundingClientRect(),sx=(ev.clientX-r.left)*Wd/r.width;let bi=0,bd=1e18;H.forEach((h,i)=>{const d=Math.abs(X(h.t)-sx);if(d<bd){bd=d;bi=i}});
+  const x=X(H[bi].t),y=Y(vals[bi]);$("hX").setAttribute("x1",x);$("hX").setAttribute("x2",x);$("hX").setAttribute("visibility","visible");$("hP").setAttribute("cx",x);$("hP").setAttribute("cy",y);$("hP").setAttribute("visibility","visible");
+  const c=cat(vals[bi]);tip.innerHTML=`<b>${esc(fmtT(new Date(H[bi].t).toISOString()))}</b><br>${Math.round(vals[bi])} · ${esc(catName(c))}`;tip.style.display="block";
+  const px=x*r.width/Wd,py=y*r.height/Hd;tip.style.left=Math.min(px+10,r.width-150)+"px";tip.style.top=Math.max(0,py-50)+"px"};
+ hit.addEventListener("pointermove",move);hit.addEventListener("pointerleave",()=>{tip.style.display="none";$("hX").setAttribute("visibility","hidden");$("hP").setAttribute("visibility","hidden")});
+ renderRec(H)};
+const renderRec=H=>{const box=$("recurring");const dayOf=ms=>new Date(ms).toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});
+ const days=new Set(H.map(h=>dayOf(h.t)));
+ if(days.size<3){box.innerHTML=`<p class="note" style="margin:0">${esc(t("recWait",{h:H.length}))}</p>`;return}
+ const rec=PLACES.map((p,i)=>{const badH=H.filter(h=>h.v[i]>100);return{p,a:badH.length,d:new Set(badH.map(h=>dayOf(h.t))).size}}).filter(x=>x.a>=H.length/4&&x.d>=3).sort((a,b)=>b.a-a.a);
+ box.innerHTML=rec.length?rec.map(x=>`<div class="row" style="grid-template-columns:minmax(0,9em) minmax(0,1fr)"><span>${esc(plName(x.p))}</span><span>${esc(t("recRow",{a:x.a,h:H.length,d:x.d}))}</span></div>`).join(""):`<p class="note" style="margin:0">${esc(t("recNone"))}</p>`};
+const loadHist=async()=>{try{const r=await fetch("data/bengaluru-air/history.json",{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();if(!j.entries)throw 0;hist=j}catch(e){hist=null}renderHist();renderAcc()};
+
 const renderLegend=()=>{$("legend").innerHTML=CATS.map((c,i)=>`<span><i style="background:${c[3]}"></i>${esc(catName(c))} ${i?CATS[i-1][0]+1:0}${i<CATS.length-1?"–"+c[0]:"+"}</span>`).join("")+`<span><i style="background:var(--bg);border:1px solid var(--line)"></i>${esc(t("shadedLegend"))}</span>`};
 
 const renderLedger=()=>{const px=partners.length?t(sampleLoaded?"led_nS":"led_n",{n:partners.length}):t("led_none");
  $("ledger").innerHTML=[t("led_st",{n:data.stations.length,t:esc(fmtT(data.t_station))}),t("led_model",{t:esc(fmtT(data.t_model))}),t("led_part",{x:esc(px)}),t("led_method"),t("led_limits",{n:data.stations.length}),t("led_upd")].map(x=>`<li>${x}</li>`).join("")};
 
 const setStatus=()=>{const stale=Date.now()-Date.parse(data.t_station)>3*3600e3;$("dataStatus").textContent=`${t(isLive&&!stale?"live":"stations")}: ${fmtT(data.t_station)}`+(isLive&&stale&&data.t_model?` · ${t("forecast")}: ${fmtT(data.t_model)}`:"")};
-const renderAll=()=>{build();renderLegend();draw();renderKpis();renderHot();renderAreas();renderRanges();renderLedger();renderTickets();setStatus()};
-const renderText=()=>{renderLegend();draw();renderKpis();renderHot();renderAreas();renderRanges();renderLedger();renderTickets();setStatus()};
+const renderAll=()=>{build();renderLegend();draw();renderKpis();renderHot();renderAreas();renderRanges();renderLedger();renderTickets();setStatus();renderAcc();renderHist()};
+const renderText=()=>{renderLegend();draw();renderKpis();renderHot();renderAreas();renderRanges();renderLedger();renderTickets();setStatus();renderAcc();renderHist()};
 
 const flash=(id,m)=>{$(id).textContent=m;setTimeout(()=>{if($(id).textContent===m)$(id).textContent=""},5000)};
 
@@ -570,7 +692,8 @@ $("refresh").onclick=()=>tryLive(true);
 const ro=new ResizeObserver(()=>{size();draw()});ro.observe($("mapbox"));
 log("opened");size();build();
 const saved=store.get("baw.lang",null);applyLang(saved||((navigator.language||"").startsWith("kn")?"kn":"en"),false);
-tryLive(false);setInterval(()=>tryLive(false),15*60*1000);
+tryLive(false);loadHist();setInterval(()=>{tryLive(false);loadHist()},15*60*1000);
+$("histPlace").onchange=e=>{histSel=+e.target.value;renderHist();log("history area",PLACES[histSel][0])};
 }
 </script>
 </body>

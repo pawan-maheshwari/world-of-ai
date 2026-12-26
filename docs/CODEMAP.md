@@ -15,13 +15,13 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `harmonia.html` | 221 KB | 2884 | 2 |
 | `index.html` | 185 KB | 1794 | 4 |
 | `green-llm.html` | 163 KB | 2479 |  |
+| `bengaluru-air-watch.html` | 88 KB | 700 | 1 |
 | `origin-lens.html` | 88 KB | 1106 |  |
-| `bengaluru-air-watch.html` | 72 KB | 577 | 1 |
 | `range-studio.html` | 39 KB | 549 |  |
 | `tour.html` | 26 KB | 411 |  |
 | `spaces/origin-lens-models/app.py` | 5 KB | 144 |  |
 | `tools/claude/codemap.py` | 5 KB | 129 |  |
-| `tools/air/fetch_bengaluru_air.py` | 3 KB | 88 |  |
+| `tools/air/fetch_bengaluru_air.py` | 5 KB | 116 |  |
 | `tools/claude/check_html.py` | 2 KB | 65 |  |
 | `.github/workflows/deploy-origin-lens-space.yml` | 1 KB | 38 |  |
 | `.github/workflows/bengaluru-air-data.yml` | 1 KB | 32 |  |
@@ -481,6 +481,20 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 - L2091 data `COOLS`
 - L2218 data `SEV`
 - functions (49): $@1175, fmt@1176, clamp@1188, readInputs@1190, physics@1207, scoreG@1221, scoreR@1230, scoreE1@1235, scoreE2@1241, scoreN@1247, grade@1251, levers@1256, delta@1258, scenarios@1285, buildActions@1345, pledge@1360, renderLedger@1377, renderFlow@1401, renderCompare@1423, renderDots@1452, renderTraj@1469, px@1472, py@1473, line@1483, renderGridFig@1518, renderRebound@1540, px@1544, py@1547, equilibrium@1569, renderAsym@1585, renderEq@1614, px@1654, py@1655, scoreModel@1729, computeModels@1742, renderModels@1765, px@1853, py@1854, kbAnswer@1947, kbPush@1971, kbAsk@1980, initKB@1987, toggle@1994, buildBoard@2003, agentValidate@2093, add@2095, agentSearch@2138, runAgent@2197, render@2322
+### `bengaluru-air-watch.html`
+- L10 style
+- L119 script
+- L132 h2 `Bengaluru Air Watch`
+- L140 div# `viewGroup`
+- L277 script
+- L279 data `SNAP`
+- L282 data `PLACES`
+- L283 data `INDUSTRY`
+- L284 data `STN_KN`
+- L286 data `CATS`
+- L533 data `STATUSES`
+- L599 data `IST`
+- functions (68): L@428, t@429, FIELD@430, catName@431, nm@432, plName@433, toSub@437, cat@438, esc@439, $@440, km@441, fmtT@442, log@447, modelSubs@449, bl@452, stPts@457, obsPoints@460, fuser@462, build@465, estAt@472, hex@474, colorFor@475, proj@479, unproj@480, size@481, css@482, draw@483, showTip@496, tags@509, tagName@518, tagWhy@519, hotList@521, renderHot@523, renderTickets@534, renderKpis@541, areaList@549, renderAreas@550, renderRanges@555, loo@563, avg@566, renderAcc@568, histSnaps@579, histSeries@583, hourOf@584, renderHist@585, X@596, move@605, renderRec@611, loadHist@616, renderLegend@618, renderLedger@620, setStatus@623, renderAll@624, renderText@625, flash@627, parseCsv@630, copy@642, csvCell@643, setView@649, applyLang@655, say@669, renderChips@670, answer@672, norm@673, findPlace@674, reply@678, openHelp@683, tryLive@688
 ### `origin-lens.html`
 - L12 style
 - L209 style
@@ -517,19 +531,6 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 - L1049 data `MODEL_ON`
 - L1051 data `MODEL_MSG`
 - functions (75): $@412, clamp@414, sig@415, css@416, escH@417, pct@418, show@423, band@430, pt@438, arc@439, gauge@440, barColor@450, renderSignals@451, setVerdict@456, toast@457, copyReport@458, reEsc@468, words@490, splitSent@491, cv@492, isHead@494, analyzeText@495, normS@538, renderText@539, runText@564, excerpt@575, runTextJudge@577, num@595, renderCuesTo@605, countWords@606, loadScript@614, cleanPdf@615, cap@617, head@618, extractText@632, openDoc@651, resetText@666, latin@682, parseExif@683, parseTiff@694, u16@696, u32@697, str@698, ifd@700, metaText@718, add@720, readMeta@749, fft@763, toGray@770, residual@771, spectrum@777, at@789, pixelAnalysis@806, drawOverlay@831, loadImg@837, analyzeImage@840, renderImage@886, runJudge@920, num@927, renderCues@937, li@938, makeSample@952, getKey@982, setKey@983, toJpegB64@984, useKey@1012, openKeybox@1022, siteSetup@1023, ap@1042, callSpace@1052, modelReset@1061, modelBusy@1062, shortName@1063, runModelText@1064, runModelImage@1079
-### `bengaluru-air-watch.html`
-- L10 style
-- L111 script
-- L124 h2 `Bengaluru Air Watch`
-- L132 div# `viewGroup`
-- L246 script
-- L248 data `SNAP`
-- L251 data `PLACES`
-- L252 data `INDUSTRY`
-- L253 data `STN_KN`
-- L255 data `CATS`
-- L467 data `STATUSES`
-- functions (55): L@365, t@366, FIELD@367, catName@368, nm@369, plName@370, toSub@374, cat@375, esc@376, $@377, km@378, fmtT@379, log@384, modelSubs@386, bl@389, obsPoints@393, build@399, estAt@406, hex@408, colorFor@409, proj@413, unproj@414, size@415, css@416, draw@417, showTip@430, tags@443, tagName@452, tagWhy@453, hotList@455, renderHot@457, renderTickets@468, renderKpis@475, areaList@483, renderAreas@484, renderRanges@489, renderLegend@496, renderLedger@498, setStatus@501, renderAll@502, renderText@503, flash@505, parseCsv@508, copy@520, csvCell@521, setView@527, applyLang@533, say@547, renderChips@548, answer@550, norm@551, findPlace@552, reply@556, openHelp@561, tryLive@566
 ### `range-studio.html`
 - L16 script
 - L17 style
@@ -572,6 +573,6 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 ### `tools/claude/codemap.py`
 - functions (4): tracked_files@47, human@59, scan@63, main@82
 ### `tools/air/fetch_bengaluru_air.py`
-- functions (5): get@17, num@22, stations@28, model@52, previous@66
+- functions (7): get@19, num@24, stations@30, model@54, previous@68, compact@77, add_history@81
 ### `tools/claude/check_html.py`
 - functions (1): check@16

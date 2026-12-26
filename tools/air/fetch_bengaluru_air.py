@@ -3,7 +3,9 @@
 Fetches CPCB's public CAAQMS feed (Bengaluru stations) and the Open-Meteo
 CAMS air-quality model on a small grid, and writes data/latest.json in the
 format the page reads. Standard library only.
-Usage: python tools/air/fetch_bengaluru_air.py data/bengaluru-air/latest.json
+Usage: python tools/air/fetch_bengaluru_air.py data/bengaluru-air/latest.json [data/bengaluru-air/history.json]
+The optional second path keeps a rolling 7-day history: one entry per model hour,
+with station readings stored only when they change.
 """
 import json, sys, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -70,6 +72,30 @@ def previous(path):
     except (OSError, ValueError):
         return {}
 
+KEEP = timedelta(days=7)
+
+def compact(st):
+    return [[s["n"], round(s["lat"], 5), round(s["lon"], 5), s["aqi"],
+             {k: v[3] for k, v in s["p"].items() if v and v[3] is not None}] for s in st]
+
+def add_history(path, ts, st, tm, m):
+    h = previous(path)
+    entries = h.get("entries", [])
+    if entries and entries[-1]["tm"] == tm:
+        return len(entries)
+    last_s = next((e["ts"] for e in reversed(entries) if e.get("s") is not None), None)
+    entries.append({"tm": tm, "ts": ts, "s": None if ts == last_s else compact(st), "m": m["conc"]})
+    newest = datetime.fromisoformat(tm)
+    keep = [e for e in entries if newest - datetime.fromisoformat(e["tm"]) <= KEEP]
+    # The oldest kept entry must carry station readings, since later ones may refer back to it.
+    if keep and keep[0].get("s") is None:
+        dropped = entries[:len(entries) - len(keep)]
+        carry = next((e for e in reversed(dropped) if e.get("s") is not None), None)
+        if carry:
+            keep[0]["s"] = carry["s"]
+    json.dump({"v": 1, "lats": m["lats"], "lons": m["lons"], "entries": keep}, open(path, "w"), separators=(",", ":"))
+    return len(keep)
+
 if __name__ == "__main__":
     out = sys.argv[1]
     prev = previous(out)
@@ -86,3 +112,5 @@ if __name__ == "__main__":
     m, tm = model()
     json.dump({"t_station": ts, "t_model": tm, "stations": st, "model": m}, open(out, "w"), separators=(",", ":"))
     print("wrote", out, len(st), "stations,", src, "; model", tm)
+    if len(sys.argv) > 2:
+        print("history:", add_history(sys.argv[2], ts, st, tm, m), "hours")
