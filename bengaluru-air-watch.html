@@ -73,6 +73,9 @@ textarea{width:100%;min-height:120px;font-family:ui-monospace,Menlo,monospace;fo
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 .ledger li{margin-bottom:6px}
+.tkdone{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px}
+.tkdone span{color:var(--good,#2e7d32);font-weight:600}
+#tickets tr.hl td{background:color-mix(in srgb,var(--acc) 18%,transparent)}
 .flash{font-size:14px;color:var(--acc);min-height:1.4em;margin:6px 0 0}
 .public-only{display:none}
 body.public .official{display:none!important}
@@ -259,7 +262,7 @@ body.public .totop{bottom:84px}
   <p class="note" data-i="rangeNote"></p>
  </section>
 
- <section class="panel official">
+ <section class="panel official" id="actList" tabindex="-1">
   <h2 data-i="actTitle"></h2>
   <p class="note" style="margin-top:0" data-i="actNote"></p>
   <div class="scroll" style="margin-top:10px"><table class="stack" id="tickets"><thead><tr><th data-i="th_place"></th><th data-i="th_src"></th><th data-i="th_idx"></th><th data-i="th_route"></th><th data-i="th_who"></th><th data-i="th_status"></th><th data-i="th_act"></th><th data-i="th_note"></th><th data-i="th_opened"></th></tr></thead><tbody></tbody></table></div>
@@ -358,7 +361,7 @@ en:{title:"Bengaluru Air Watch",sub:"Street-level air quality estimates for Beng
  kpiStations:"{a} of {b}",kpiStationsL:"stations with a full index",kpiWorstL:"worst 24-hour AQI, {n}",kpiNoData:"no data",kpiShareL:"of the map estimated Moderate or worse ({f})",kpiHotL:"hotspots to check",
  modelGap:"The global weather model puts central Bengaluru's PM2.5 index at {m}, but the stations read {lo} to {hi} this hour. The map corrects the model with the stations, which is why sensors on the ground matter.",
  headline:"{n} has Bengaluru's worst air today, at AQI {v} ({c})",
- openTicket:"Open ticket",noHot:"No place is above Satisfactory right now.",ticketOpened:"Ticket opened for {n}.",
+ openTicket:"Open ticket",ticketIs:"Ticket opened {at} · {s}",seeTicket:"See it in the Action list",noHot:"No place is above Satisfactory right now.",ticketOpened:"Ticket opened for {n}.",
  noTickets:"No tickets yet. Open one from a hotspot.",whoPh:"Ward engineer or team",notePh:"What was found",
  st_Open:"Open",st_Inspected:"Inspected","st_Action taken":"Action taken",st_Closed:"Closed",
  copiedT:"Tickets copied as CSV.",copiedL:"Use log copied ({n} entries).",copyBlocked:"Copy was blocked by the browser. Select and copy from the table instead.",
@@ -460,7 +463,7 @@ kn:{title:"ಬೆಂಗಳೂರು ಏರ್ ವಾಚ್",sub:"ಅಧಿಕೃ
  kpiStations:"{b}ರಲ್ಲಿ {a}",kpiStationsL:"ಪೂರ್ಣ ಸೂಚ್ಯಂಕ ಇರುವ ಕೇಂದ್ರಗಳು",kpiWorstL:"24 ಗಂಟೆಗಳ ಅತಿ ಹೆಚ್ಚು ಎಕ್ಯೂಐ, {n}",kpiNoData:"ಮಾಹಿತಿ ಇಲ್ಲ",kpiShareL:"ನಕ್ಷೆಯ ಭಾಗ ಮಧ್ಯಮ ಅಥವಾ ಅದಕ್ಕಿಂತ ಕೆಟ್ಟದು ಎಂದು ಅಂದಾಜು ({f})",kpiHotL:"ಪರಿಶೀಲಿಸಬೇಕಾದ ಮಾಲಿನ್ಯ ತಾಣಗಳು",
  modelGap:"ಜಾಗತಿಕ ಹವಾಮಾನ ಮಾದರಿ ಮಧ್ಯ ಬೆಂಗಳೂರಿನ PM2.5 ಸೂಚ್ಯಂಕವನ್ನು {m} ಎನ್ನುತ್ತದೆ, ಆದರೆ ಈ ಗಂಟೆಯಲ್ಲಿ ಕೇಂದ್ರಗಳು {lo} ರಿಂದ {hi} ತೋರಿಸುತ್ತಿವೆ. ನಕ್ಷೆ ಕೇಂದ್ರಗಳ ಮಾಪನದಿಂದ ಮಾದರಿಯನ್ನು ಸರಿಪಡಿಸುತ್ತದೆ; ಅದಕ್ಕೇ ನೆಲದ ಮೇಲಿನ ಸೆನ್ಸರ್‌ಗಳು ಮುಖ್ಯ.",
  headline:"{n}: ಇಂದು ಬೆಂಗಳೂರಿನ ಅತ್ಯಂತ ಕಲುಷಿತ ಗಾಳಿ, ಎಕ್ಯೂಐ {v} ({c})",
- openTicket:"ಟಿಕೆಟ್ ತೆರೆಯಿರಿ",noHot:"ಈಗ ಯಾವ ಸ್ಥಳವೂ ತೃಪ್ತಿಕರ ಮಟ್ಟಕ್ಕಿಂತ ಮೇಲಿಲ್ಲ.",ticketOpened:"{n} ಸ್ಥಳಕ್ಕೆ ಟಿಕೆಟ್ ತೆರೆಯಲಾಗಿದೆ.",
+ openTicket:"ಟಿಕೆಟ್ ತೆರೆಯಿರಿ",ticketIs:"ಟಿಕೆಟ್ ತೆರೆದ ಸಮಯ {at} · {s}",seeTicket:"ಕ್ರಮಗಳ ಪಟ್ಟಿಯಲ್ಲಿ ನೋಡಿ",noHot:"ಈಗ ಯಾವ ಸ್ಥಳವೂ ತೃಪ್ತಿಕರ ಮಟ್ಟಕ್ಕಿಂತ ಮೇಲಿಲ್ಲ.",ticketOpened:"{n} ಸ್ಥಳಕ್ಕೆ ಟಿಕೆಟ್ ತೆರೆಯಲಾಗಿದೆ.",
  noTickets:"ಇನ್ನೂ ಟಿಕೆಟ್ ಇಲ್ಲ. ಮಾಲಿನ್ಯ ತಾಣದಿಂದ ಒಂದನ್ನು ತೆರೆಯಿರಿ.",whoPh:"ವಾರ್ಡ್ ಎಂಜಿನಿಯರ್ ಅಥವಾ ತಂಡ",notePh:"ಏನು ಕಂಡುಬಂತು",
  st_Open:"ತೆರೆದಿದೆ",st_Inspected:"ಪರಿಶೀಲಿಸಲಾಗಿದೆ","st_Action taken":"ಕ್ರಮ ಕೈಗೊಳ್ಳಲಾಗಿದೆ",st_Closed:"ಮುಚ್ಚಲಾಗಿದೆ",
  copiedT:"ಟಿಕೆಟ್‌ಗಳನ್ನು CSV ಆಗಿ ನಕಲಿಸಲಾಗಿದೆ.",copiedL:"ಬಳಕೆಯ ದಾಖಲೆ ನಕಲಿಸಲಾಗಿದೆ ({n} ನಮೂದುಗಳು).",copyBlocked:"ಬ್ರೌಸರ್ ನಕಲನ್ನು ತಡೆಯಿತು. ಕೋಷ್ಟಕದಿಂದ ಆಯ್ಕೆ ಮಾಡಿ ನಕಲಿಸಿ.",
@@ -700,13 +703,19 @@ const renderHot=()=>{const Lh=hotList();
   return`<div class="hcard"><div class="top"><h3>${esc(nm(p.name))}</h3><span class="badge" style="background:${c[3]}">${v} · ${esc(catName(c))}</span></div>
   <div>${TG.map(g=>`<span class="chip">${esc(tagName(g[0]))}</span>`).join("")}</div>
   <div class="note" style="margin:0">${TG.map(g=>esc(tagWhy(g))).join(". ")}.</div>
-  <div><button data-h="${i}">${esc(t("openTicket"))}</button></div></div>`}).join(""):`<p>${esc(t("noHot"))}</p>`;
+  ${(()=>{const k=openFor(p.name);return k?`<div class="tkdone"><span>${esc(t("ticketIs",{s:stName(k.status),at:k.at}))}</span><button type="button" data-v="${k.id}">${esc(t("seeTicket"))}</button></div>`:`<div><button data-h="${i}">${esc(t("openTicket"))}</button></div>`})()}</div>`}).join(""):`<p>${esc(t("noHot"))}</p>`;
  $("hotspots").querySelectorAll("button[data-h]").forEach(b=>b.onclick=()=>{const p=Lh[+b.dataset.h];const TG=tags(p);
   tickets.unshift({id:Date.now(),place:p.name,lat:p.lat,lon:p.lon,keys:TG.map(g=>g[0]),tag:TG.map(g=>T.en["tag_"+g[0]]).join("; "),v:Math.round(Math.max(p.sub.AQI,p.s?.aqi||0)),who:"",status:"Open",note:"",at:new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})});
-  store.set("baw.tickets",tickets);log("ticket opened",p.name);renderTickets();flash("flash",t("ticketOpened",{n:nm(p.name)}))})};
+  store.set("baw.tickets",tickets);log("ticket opened",p.name);renderTickets();flash("flash",t("ticketOpened",{n:nm(p.name)}));$("hotspots").querySelector(`button[data-v="${tickets[0].id}"]`)?.focus()});
+ $("hotspots").querySelectorAll("button[data-v]").forEach(b=>b.onclick=()=>{const row=$("who"+b.dataset.v)?.closest("tr");const box=$("actList");
+  box.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  if(row){row.classList.add("hl");setTimeout(()=>row.classList.remove("hl"),2400)}($("who"+b.dataset.v)||box).focus?.({preventScroll:true})})};
+// One open ticket per place: the hotspot card shows it instead of offering a second one.
+const openFor=name=>tickets.find(k=>k.place===name&&k.status!=="Closed");
+const stName=s=>t("st_"+s);
 
 const STATUSES=["Open","Inspected","Action taken","Closed"];
-const renderTickets=()=>{const tb=$("tickets").querySelector("tbody");
+const renderTickets=()=>{renderHot();const tb=$("tickets").querySelector("tbody");
  tb.innerHTML=tickets.length?tickets.map((k,i)=>`<tr><td>${esc(nm(k.place))}</td><td>${esc(k.keys?k.keys.map(tagName).join("; "):k.tag)}</td><td>${k.v}</td>
  <td>${routeHtml(k)}<br><button type="button" data-c="${i}" style="margin-top:6px">${esc(t("copyComplaint"))}</button></td>
  <td><input id="who${k.id}" data-i="${i}" data-k="who" value="${esc(k.who)}" placeholder="${esc(t("whoPh"))}" aria-label="${esc(t("th_who"))}"></td>

@@ -15,7 +15,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `harmonia.html` | 221 KB | 2884 | 2 |
 | `index.html` | 185 KB | 1794 | 4 |
 | `green-llm.html` | 163 KB | 2479 |  |
-| `bengaluru-air-watch.html` | 124 KB | 936 | 1 |
+| `bengaluru-air-watch.html` | 125 KB | 945 | 1 |
 | `origin-lens.html` | 88 KB | 1106 |  |
 | `range-studio.html` | 39 KB | 549 |  |
 | `tour.html` | 26 KB | 411 |  |
@@ -483,24 +483,25 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 - functions (49): $@1175, fmt@1176, clamp@1188, readInputs@1190, physics@1207, scoreG@1221, scoreR@1230, scoreE1@1235, scoreE2@1241, scoreN@1247, grade@1251, levers@1256, delta@1258, scenarios@1285, buildActions@1345, pledge@1360, renderLedger@1377, renderFlow@1401, renderCompare@1423, renderDots@1452, renderTraj@1469, px@1472, py@1473, line@1483, renderGridFig@1518, renderRebound@1540, px@1544, py@1547, equilibrium@1569, renderAsym@1585, renderEq@1614, px@1654, py@1655, scoreModel@1729, computeModels@1742, renderModels@1765, px@1853, py@1854, kbAnswer@1947, kbPush@1971, kbAsk@1980, initKB@1987, toggle@1994, buildBoard@2003, agentValidate@2093, add@2095, agentSearch@2138, runAgent@2197, render@2322
 ### `bengaluru-air-watch.html`
 - L10 style
-- L128 script
-- L141 h2 `Bengaluru Air Watch`
-- L149 div# `viewGroup`
-- L281 section `statement`
-- L331 script
-- L333 data `SNAP`
-- L336 data `PLACES`
-- L337 data `INDUSTRY`
-- L338 data `STN_KN`
-- L340 data `CATS`
-- L610 data `LUT`
-- L708 data `STATUSES`
-- L780 data `IST`
-- L801 data `ROUTES`
-- L802 data `ROUTE_ORDER`
-- L811 data `IST`
-- L929 style
-- functions (99): L@550, t@551, FIELD@552, catName@553, nm@554, plName@555, toSub@559, cat@560, esc@561, $@562, km@563, fmtT@564, log@569, modelSubs@571, bl@574, stPts@579, obsPoints@582, fuser@584, gridFor@587, build@594, estShown@595, estAt@596, hex@598, colorFor@599, proj@603, unproj@604, size@605, css@606, rgbOf@611, paintGrid@612, renderBase@620, hotAQI@629, compose@631, draw@635, rpFrame@639, rpLabel@640, rpShow@641, rpPlaying@645, rpUI@646, rpStop@649, rpPlay@650, rpExit@654, rpReload@655, showTip@657, withGsap@673, tags@684, tagName@693, tagWhy@694, hotList@696, renderHot@698, renderTickets@709, renderKpis@721, areaList@729, renderAreas@730, renderRanges@735, loo@743, avg@746, renderAcc@748, histSnaps@759, lastDays@763, histSeries@764, hourOf@765, renderHist@766, X@777, move@786, renderRec@792, loadHist@797, routeKey@803, routeHtml@804, complaint@805, spotSeries@812, baCheck@813, days@815, yn@823, sgn@824, level@825, renderResults@826, stmRows@835, renderStatement@836, stmCsv@845, renderLegend@848, renderLedger@850, setStatus@853, renderAll@854, renderText@855, flash@857, parseCsv@860, copy@872, csvCell@873, setView@879, applyLang@885, say@899, renderChips@900, answer@902, norm@903, findPlace@904, reply@908, openHelp@913, tryLive@918
+- L131 script
+- L144 h2 `Bengaluru Air Watch`
+- L152 div# `viewGroup`
+- L265 section `actList`
+- L284 section `statement`
+- L334 script
+- L336 data `SNAP`
+- L339 data `PLACES`
+- L340 data `INDUSTRY`
+- L341 data `STN_KN`
+- L343 data `CATS`
+- L613 data `LUT`
+- L717 data `STATUSES`
+- L789 data `IST`
+- L810 data `ROUTES`
+- L811 data `ROUTE_ORDER`
+- L820 data `IST`
+- L938 style
+- functions (101): L@553, t@554, FIELD@555, catName@556, nm@557, plName@558, toSub@562, cat@563, esc@564, $@565, km@566, fmtT@567, log@572, modelSubs@574, bl@577, stPts@582, obsPoints@585, fuser@587, gridFor@590, build@597, estShown@598, estAt@599, hex@601, colorFor@602, proj@606, unproj@607, size@608, css@609, rgbOf@614, paintGrid@615, renderBase@623, hotAQI@632, compose@634, draw@638, rpFrame@642, rpLabel@643, rpShow@644, rpPlaying@648, rpUI@649, rpStop@652, rpPlay@653, rpExit@657, rpReload@658, showTip@660, withGsap@676, tags@687, tagName@696, tagWhy@697, hotList@699, renderHot@701, openFor@714, stName@715, renderTickets@718, renderKpis@730, areaList@738, renderAreas@739, renderRanges@744, loo@752, avg@755, renderAcc@757, histSnaps@768, lastDays@772, histSeries@773, hourOf@774, renderHist@775, X@786, move@795, renderRec@801, loadHist@806, routeKey@812, routeHtml@813, complaint@814, spotSeries@821, baCheck@822, days@824, yn@832, sgn@833, level@834, renderResults@835, stmRows@844, renderStatement@845, stmCsv@854, renderLegend@857, renderLedger@859, setStatus@862, renderAll@863, renderText@864, flash@866, parseCsv@869, copy@881, csvCell@882, setView@888, applyLang@894, say@908, renderChips@909, answer@911, norm@912, findPlace@913, reply@917, openHelp@922, tryLive@927
 ### `origin-lens.html`
 - L12 style
 - L209 style
