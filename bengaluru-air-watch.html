@@ -45,6 +45,10 @@ canvas{display:block;width:100%;touch-action:none}
 .controls label{font-size:14px;display:inline-flex;gap:6px;align-items:center}
 .controls input[type=checkbox]{min-height:0;width:20px;height:20px}
 .tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;max-width:240px;box-shadow:0 4px 14px #0003;display:none}
+.replay{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.replay input[type=range]{flex:1 1 140px;min-width:0;accent-color:var(--acc)}
+.replay .rpt{font-size:13px;color:var(--mute);flex:1 1 100%}
+.rptag{position:absolute;top:8px;left:8px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600;pointer-events:none}
 .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-top:8px;color:var(--mute)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
@@ -174,6 +178,13 @@ body.public .totop{bottom:84px}
    <div class="mapbox" id="mapbox">
     <canvas id="map"></canvas>
     <div class="tip" id="tip" role="status"></div>
+    <div class="rptag" id="rpTag" hidden></div>
+   </div>
+   <div class="replay" id="replay" hidden>
+    <button type="button" id="rpPlay" aria-pressed="false"></button>
+    <input type="range" id="rpSlider" min="0" max="0" step="1" value="0">
+    <button type="button" id="rpLive" data-i="rpLive" hidden></button>
+    <span class="rpt" id="rpTime" aria-live="polite"></span>
    </div>
    <div class="legend" id="legend"></div>
    <p class="note" data-i="mapNote"></p>
@@ -316,6 +327,7 @@ body.public .totop{bottom:84px}
  <form id="helpForm" class="helpform"><input id="helpIn" autocomplete="off"><button class="pri" id="helpSend" data-i="send"></button></form>
 </div>
 
+<script id="gsapjs" src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous" defer></script>
 <script>
 {
 const SNAP={"t_station":"2026-12-26T20:00:00+05:30","t_model":"2026-12-26T20:30:00+05:30","stations":[{"n":"BTM Layout","by":"CPCB","lat":12.9135218,"lon":77.5950804,"aqi":81,"dom":"PM10","p":{"PM2.5":[54,64,79,57],"PM10":[67,81,98,98],"NO2":[23,23,23,23],"SO2":[2,6,9,5],"CO":[59,61,63,61],"OZONE":[18,18,18,18]}},{"n":"Jigani","by":"KSPCB","lat":12.7816279,"lon":77.6299145,"aqi":null,"dom":null,"p":{"PM2.5":[null,null,null,null],"PM10":[null,null,null,null],"NO2":[19,19,20,20],"SO2":[null,null,null,null],"CO":[38,38,39,38],"OZONE":[22,22,23,22]}},{"n":"Hebbal","by":"KSPCB","lat":13.029152,"lon":77.585901,"aqi":119,"dom":"OZONE","p":{"PM2.5":[43,69,118,75],"PM10":[51,88,125,112],"NO2":[null,null,null,null],"SO2":[22,25,30,26],"CO":[2,16,39,35],"OZONE":[44,119,179,59]}},{"n":"Jayanagar 5th Block","by":"KSPCB","lat":12.920984,"lon":77.584908,"aqi":99,"dom":"PM2.5","p":{"PM2.5":[57,99,147,95],"PM10":[47,88,137,102],"NO2":[12,22,36,18],"SO2":[4,10,24,9],"CO":[24,31,36,24],"OZONE":[33,39,48,37]}},{"n":"Hombegowda Nagar","by":"KSPCB","lat":12.938539,"lon":77.5901,"aqi":105,"dom":"OZONE","p":{"PM2.5":[37,58,80,63],"PM10":[55,86,113,94],"NO2":[15,27,68,23],"SO2":[9,14,24,17],"CO":[13,19,27,21],"OZONE":[64,105,132,73]}},{"n":"Shivapura, Peenya","by":"KSPCB","lat":13.0246342,"lon":77.5080115,"aqi":106,"dom":"PM10","p":{"PM2.5":[43,60,99,94],"PM10":[79,106,156,145],"NO2":[30,30,35,30],"SO2":[0,2,5,2],"CO":[null,null,null,null],"OZONE":[24,25,25,25]}},{"n":"City Railway Station","by":"KSPCB","lat":12.9756843,"lon":77.5660749,"aqi":101,"dom":"CO","p":{"PM2.5":[null,null,null,null],"PM10":[93,100,105,105],"NO2":[39,39,40,39],"SO2":[12,15,17,12],"CO":[100,101,101,101],"OZONE":[null,null,null,null]}},{"n":"Silk Board","by":"KSPCB","lat":12.917348,"lon":77.622813,"aqi":92,"dom":"PM10","p":{"PM2.5":[55,74,94,70],"PM10":[50,92,121,96],"NO2":[41,43,45,42],"SO2":[10,13,17,12],"CO":[24,28,32,25],"OZONE":[58,78,94,58]}},{"n":"Bapuji Nagar","by":"KSPCB","lat":12.951913,"lon":77.539784,"aqi":80,"dom":"PM10","p":{"PM2.5":[28,53,69,52],"PM10":[42,80,103,78],"NO2":[22,26,30,26],"SO2":[4,18,29,13],"CO":[11,21,33,19],"OZONE":[33,37,41,33]}}],"model":{"lats":[12.9,13.0,13.1,13.2],"lons":[77.5,77.6,77.7,77.8],"conc":{"pm25":[[19.5,19.5,19.5,19.5],[17.9,17.9,17.9,17.9],[17.9,17.9,17.9,17.9],[17.9,17.9,17.9,17.9]],"pm10":[[22.8,22.8,22.8,22.8],[20.8,20.8,20.8,20.8],[20.8,20.8,20.8,20.8],[20.8,20.8,20.8,20.8]],"no2":[[20.7,20.7,20.7,20.7],[17.2,17.2,17.2,17.2],[17.2,17.2,17.2,17.2],[17.2,17.2,17.2,17.2]],"o3":[[71,71,71,71],[71,71,71,71],[71,71,71,71],[71,71,71,71]],"co_ug":[[405,386,326,265],[408,406,342,297],[400,384,331,303],[315,307,293,286]],"so2":[[7.2,7.2,7.2,7.2],[7.7,7.7,7.7,7.7],[7.7,7.7,7.7,7.7],[7.7,7.7,7.7,7.7]]}}};
@@ -354,7 +366,7 @@ en:{title:"Bengaluru Air Watch",sub:"Street-level air quality estimates for Beng
  sampleLoaded:"Sample readings loaded into the box. They are made up to show how partner data works. Press Add to map.",removed:"Partner sensors removed.",
  tipStation:"{by} station",tipPartner:"partner sensor",tipSample:" (sample)",tipNotRep:"not reported",tipMeasured:"Measured, latest hour",tipOfficial:"Official 24-hour AQI: {v} ({d})",
  tipEst:"Estimated. Nearest sensor {d} km away, {c} confidence",confHigh:"high",confMed:"medium",confLow:"low",
- shadedLegend:"Shaded: nearest sensor over 4 km",km5:"5 km",
+ shadedLegend:"Shaded: nearest sensor over 4 km",km5:"5 km",rpPlay:"Play last 3 days",rpPause:"Pause",rpLive:"Back to now",rpTag:"Replay: {t}",rpHour:"Pick a stored hour",rpRange:"{n} stored hours. Station readings change only when the station feed sends new ones.",
  tag_dust:"Road and construction dust",tag_traffic:"Traffic exhaust",tag_burn:"Burning spikes (waste or biomass)",tag_ind:"Industry nearby",tag_ozone:"Ozone formed in sunlight",tag_mixed:"Mixed urban sources",
  why_dust:"PM10 index {a} is well above PM2.5 {b}, a sign of coarse dust",why_dust1:"PM10 index {a}, a sign of coarse dust",why_traffic:"NO2 index {a}, CO index {b}",why_burn:"PM2.5 peaked at {a}, {b} times its 24-hour average",why_ind:"{a} is {b} km away",
  why_ozone:"Ozone sets the 24-hour index; it forms from traffic and industry gases across the region",why_mixed:"No single pollutant stands out",na:"n/a",
@@ -418,6 +430,7 @@ en:{title:"Bengaluru Air Watch",sub:"Street-level air quality estimates for Beng
  notSure:"I'm not sure about that. Try one of the buttons below, or type a place name such as Koramangala.",
  placeNow:"{p}: the estimated {f} is {v} ({c}) right now. Nearest sensor is {d} km away, so confidence is {k}. {a}",
  qa:[
+  {q:"How do I replay the map?",k:["replay","play","animation","motion","moving","pulse","time-lapse","timelapse","past hours"],a:"Press Play last 3 days under the map. The map steps through each stored hour, and the time shows at its top left. Drag the slider to pick an hour, and press Back to now to return to the live map. Stations above Satisfactory pulse so they are easy to spot. If your phone is set to reduce motion, nothing ripples or pulses, and the replay moves one hour at a time."},
   {q:"How accurate is the map?",k:["accurate","accuracy","error","reliable","trust","history","trend","week","recurring"],a:"Under How accurate is this, each station is hidden in turn and estimated from the others, and the page shows the average error. Last 7 days shows each area's hourly estimate and flags places that keep coming back as hotspots."},
   
   {q:"How do I read the map?",k:["read","map","use","how","start","square","colour","color","legend"],a:"Each square is about 500 m of the city. Its colour shows the air quality index: green is good, yellow is moderate, orange and red are poor. Hover or tap a square to see its value. Shaded squares are far from any sensor, so treat them as rough."},
@@ -455,7 +468,7 @@ kn:{title:"ಬೆಂಗಳೂರು ಏರ್ ವಾಚ್",sub:"ಅಧಿಕೃ
  sampleLoaded:"ಮಾದರಿ ಮಾಪನಗಳನ್ನು ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ತುಂಬಲಾಗಿದೆ. ಪಾಲುದಾರರ ಮಾಹಿತಿ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂದು ತೋರಿಸಲು ಇವು ಕಲ್ಪಿತ ಸಂಖ್ಯೆಗಳು. ನಕ್ಷೆಗೆ ಸೇರಿಸಿ ಒತ್ತಿ.",removed:"ಪಾಲುದಾರರ ಸೆನ್ಸರ್‌ಗಳನ್ನು ತೆಗೆಯಲಾಗಿದೆ.",
  tipStation:"{by} ಕೇಂದ್ರ",tipPartner:"ಪಾಲುದಾರ ಸೆನ್ಸರ್",tipSample:" (ಮಾದರಿ)",tipNotRep:"ವರದಿ ಇಲ್ಲ",tipMeasured:"ಮಾಪನ, ಇತ್ತೀಚಿನ ಗಂಟೆ",tipOfficial:"ಅಧಿಕೃತ 24 ಗಂಟೆಗಳ ಎಕ್ಯೂಐ: {v} ({d})",
  tipEst:"ಅಂದಾಜು. ಹತ್ತಿರದ ಸೆನ್ಸರ್ {d} ಕಿ.ಮೀ. ದೂರ, ಖಚಿತತೆ {c}",confHigh:"ಹೆಚ್ಚು",confMed:"ಮಧ್ಯಮ",confLow:"ಕಡಿಮೆ",
- shadedLegend:"ಮಬ್ಬು: ಹತ್ತಿರದ ಸೆನ್ಸರ್ 4 ಕಿ.ಮೀ.ಗಿಂತ ದೂರ",km5:"5 ಕಿ.ಮೀ.",
+ shadedLegend:"ಮಬ್ಬು: ಹತ್ತಿರದ ಸೆನ್ಸರ್ 4 ಕಿ.ಮೀ.ಗಿಂತ ದೂರ",km5:"5 ಕಿ.ಮೀ.",rpPlay:"ಕಳೆದ 3 ದಿನಗಳನ್ನು ಪ್ಲೇ ಮಾಡಿ",rpPause:"ನಿಲ್ಲಿಸಿ",rpLive:"ಈಗಿನ ನಕ್ಷೆಗೆ ಹಿಂತಿರುಗಿ",rpTag:"ಮರುಪ್ರದರ್ಶನ: {t}",rpHour:"ಉಳಿಸಿದ ಒಂದು ಗಂಟೆ ಆರಿಸಿ",rpRange:"{n} ಗಂಟೆಗಳ ಮಾಹಿತಿ ಉಳಿದಿದೆ. ನಿಲ್ದಾಣದ ಹೊಸ ಮಾಹಿತಿ ಬಂದಾಗ ಮಾತ್ರ ನಿಲ್ದಾಣದ ಅಂಕಿಗಳು ಬದಲಾಗುತ್ತವೆ.",
  tag_dust:"ರಸ್ತೆ ಮತ್ತು ಕಟ್ಟಡ ಕಾಮಗಾರಿ ಧೂಳು",tag_traffic:"ವಾಹನಗಳ ಹೊಗೆ",tag_burn:"ಕಸ ಅಥವಾ ಸಸ್ಯ ತ್ಯಾಜ್ಯ ಸುಡುವಿಕೆ",tag_ind:"ಹತ್ತಿರದ ಕೈಗಾರಿಕೆ",tag_ozone:"ಬಿಸಿಲಿನಿಂದ ಉಂಟಾಗುವ ಓಝೋನ್",tag_mixed:"ವಿವಿಧ ನಗರ ಮೂಲಗಳು",
  why_dust:"PM10 ಸೂಚ್ಯಂಕ {a}, PM2.5 ({b}) ಗಿಂತ ತುಂಬಾ ಹೆಚ್ಚು: ಒರಟು ಧೂಳಿನ ಲಕ್ಷಣ",why_dust1:"PM10 ಸೂಚ್ಯಂಕ {a}: ಒರಟು ಧೂಳಿನ ಲಕ್ಷಣ",why_traffic:"NO2 ಸೂಚ್ಯಂಕ {a}, CO ಸೂಚ್ಯಂಕ {b}",why_burn:"PM2.5 {a} ವರೆಗೆ ಏರಿತ್ತು, 24 ಗಂಟೆಗಳ ಸರಾಸರಿಯ {b} ಪಟ್ಟು",why_ind:"{a} {b} ಕಿ.ಮೀ. ದೂರದಲ್ಲಿದೆ",
  why_ozone:"24 ಗಂಟೆಗಳ ಸೂಚ್ಯಂಕವನ್ನು ಓಝೋನ್ ನಿರ್ಧರಿಸುತ್ತಿದೆ; ವಾಹನ ಮತ್ತು ಕೈಗಾರಿಕೆಗಳ ಅನಿಲಗಳಿಂದ ಇಡೀ ಪ್ರದೇಶದಲ್ಲಿ ಅದು ರೂಪುಗೊಳ್ಳುತ್ತದೆ",why_mixed:"ಯಾವುದೇ ಒಂದು ಮಾಲಿನ್ಯಕಾರಕ ಎದ್ದು ಕಾಣುತ್ತಿಲ್ಲ",na:"ಇಲ್ಲ",
@@ -519,6 +532,7 @@ kn:{title:"ಬೆಂಗಳೂರು ಏರ್ ವಾಚ್",sub:"ಅಧಿಕೃ
  notSure:"ಅದರ ಬಗ್ಗೆ ನನಗೆ ಖಚಿತವಿಲ್ಲ. ಕೆಳಗಿನ ಗುಂಡಿಗಳಲ್ಲಿ ಒಂದನ್ನು ಒತ್ತಿ, ಅಥವಾ ಕೋರಮಂಗಲದಂತಹ ಸ್ಥಳದ ಹೆಸರು ಬರೆಯಿರಿ.",
  placeNow:"{p}: ಈಗಿನ ಅಂದಾಜು {f} {v} ({c}). ಹತ್ತಿರದ ಸೆನ್ಸರ್ {d} ಕಿ.ಮೀ. ದೂರದಲ್ಲಿದೆ, ಹಾಗಾಗಿ ಖಚಿತತೆ {k}. {a}",
  qa:[
+  {q:"ನಕ್ಷೆಯನ್ನು ಮತ್ತೆ ಹೇಗೆ ನೋಡುವುದು?",k:["ಮರುಪ್ರದರ್ಶನ","ಪ್ಲೇ","ಚಲನೆ","ಮಿಡಿ","ಹಿಂದಿನ ಗಂಟೆ","replay","play","animation"],a:"ನಕ್ಷೆಯ ಕೆಳಗಿನ ‘ಕಳೆದ 3 ದಿನಗಳನ್ನು ಪ್ಲೇ ಮಾಡಿ’ ಒತ್ತಿ. ನಕ್ಷೆ ಉಳಿಸಿದ ಪ್ರತಿ ಗಂಟೆಯನ್ನು ಒಂದೊಂದಾಗಿ ತೋರಿಸುತ್ತದೆ, ಸಮಯ ಮೇಲಿನ ಎಡ ಮೂಲೆಯಲ್ಲಿ ಕಾಣುತ್ತದೆ. ಒಂದು ಗಂಟೆ ಆರಿಸಲು ಸ್ಲೈಡರ್ ಸರಿಸಿ. ಈಗಿನ ನಕ್ಷೆಗೆ ಮರಳಲು ‘ಈಗಿನ ನಕ್ಷೆಗೆ ಹಿಂತಿರುಗಿ’ ಒತ್ತಿ. ‘ತೃಪ್ತಿಕರ’ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ನಿಲ್ದಾಣಗಳು ಸುಲಭವಾಗಿ ಕಾಣಲು ಮಿಡಿಯುತ್ತವೆ. ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಚಲನೆ ಕಡಿಮೆ ಮಾಡುವ ಸೆಟ್ಟಿಂಗ್ ಇದ್ದರೆ, ನಕ್ಷೆ ಮಿಡಿಯುವುದಿಲ್ಲ ಮತ್ತು ಮರುಪ್ರದರ್ಶನ ಒಂದು ಗಂಟೆಯಂತೆ ಮುಂದೆ ಸಾಗುತ್ತದೆ."},
   {q:"ನಕ್ಷೆ ಎಷ್ಟು ನಿಖರ?",k:["ನಿಖರ","ವ್ಯತ್ಯಾಸ","ನಂಬಿಕೆ","ಇತಿಹಾಸ","ವಾರ","ಮರುಕಳಿಸುವ","accurate","accuracy","history"],a:"‘ಇದು ಎಷ್ಟು ನಿಖರ?’ ಭಾಗದಲ್ಲಿ ಪ್ರತಿ ಕೇಂದ್ರವನ್ನು ಒಂದೊಂದಾಗಿ ಬಿಟ್ಟು ಉಳಿದವುಗಳಿಂದ ಅಂದಾಜು ಮಾಡಿ, ಸರಾಸರಿ ವ್ಯತ್ಯಾಸವನ್ನು ತೋರಿಸಲಾಗುತ್ತದೆ. ‘ಕಳೆದ 7 ದಿನಗಳು’ ಭಾಗವು ಪ್ರತಿ ಪ್ರದೇಶದ ಗಂಟೆಯ ಅಂದಾಜು ತೋರಿಸುತ್ತದೆ ಮತ್ತು ಪದೇ ಪದೇ ಮಾಲಿನ್ಯ ತಾಣವಾಗುವ ಸ್ಥಳಗಳನ್ನು ಗುರುತಿಸುತ್ತದೆ."},
   
   {q:"ನಕ್ಷೆಯನ್ನು ಹೇಗೆ ಓದುವುದು?",k:["ನಕ್ಷೆ","ಓದು","ಹೇಗೆ","ಬಳಸು","ಚೌಕ","ಬಣ್ಣ","map","read","how"],a:"ಪ್ರತಿ ಚೌಕ ನಗರದ ಸುಮಾರು 500 ಮೀಟರ್ ಭಾಗ. ಅದರ ಬಣ್ಣ ಗಾಳಿ ಗುಣಮಟ್ಟ ಸೂಚ್ಯಂಕವನ್ನು ತೋರಿಸುತ್ತದೆ: ಹಸಿರು ಉತ್ತಮ, ಹಳದಿ ಮಧ್ಯಮ, ಕಿತ್ತಳೆ ಮತ್ತು ಕೆಂಪು ಕಳಪೆ. ಮೌಲ್ಯ ನೋಡಲು ಚೌಕದ ಮೇಲೆ ಮೌಸ್ ಇಡಿ ಅಥವಾ ಸ್ಪರ್ಶಿಸಿ. ಮಬ್ಬಾದ ಚೌಕಗಳು ಸೆನ್ಸರ್‌ನಿಂದ ದೂರವಿವೆ, ಅವು ಒರಟು ಅಂದಾಜು."},
@@ -570,13 +584,15 @@ const obsPoints=()=>[...stPts(data.stations),...partners];
 const fuser=(pts,m,f)=>{pts=pts.filter(p=>p.sub[f]!=null);const rs=pts.map(p=>p.sub[f]-modelSubs(p.lat,p.lon,m)[f]);const bias=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:0;
  return(lat,lon)=>{let sw=1/36,sr=0;pts.forEach((p,i)=>{const d=km(lat,lon,p.lat,p.lon);const w=1/(d*d+.25);sw+=w;sr+=w*(rs[i]-bias)});return Math.max(0,modelSubs(lat,lon,m)[f]+bias+sr/sw)}};
 
-const build=()=>{const pts=obsPoints().filter(p=>p.sub[field]!=null);
- const rs=pts.map(p=>p.sub[field]-modelSubs(p.lat,p.lon)[field]);const bias=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:0;
+const gridFor=(pts0,m,f)=>{const pts=pts0.filter(p=>p.sub[f]!=null);
+ const rs=pts.map(p=>p.sub[f]-modelSubs(p.lat,p.lon,m)[f]);const bias=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:0;
  const rows=Math.round((BB.n-BB.s)/STEP),cols=Math.round((BB.e-BB.w)/STEP),v=new Float32Array(rows*cols),dmin=new Float32Array(rows*cols);
  for(let r=0;r<rows;r++){const lat=BB.n-(r+.5)*STEP;for(let c=0;c<cols;c++){const lon=BB.w+(c+.5)*STEP;
   let sw=1/36,sr=0,dm=1e9;pts.forEach((p,i)=>{const d=km(lat,lon,p.lat,p.lon);dm=Math.min(dm,d);const w=1/(d*d+.25);sw+=w;sr+=w*(rs[i]-bias)});
-  v[r*cols+c]=Math.max(0,modelSubs(lat,lon)[field]+bias+sr/sw);dmin[r*cols+c]=dm}}
- grid={rows,cols,v,dmin,bias,pts}};
+  v[r*cols+c]=Math.max(0,modelSubs(lat,lon,m)[f]+bias+sr/sw);dmin[r*cols+c]=dm}}
+ return{rows,cols,v,dmin,bias,pts,f}};
+const build=()=>{grid=gridFor(obsPoints(),data.model,field)};
+const estShown=(lat,lon)=>{const G=M.frame||grid;if(!G)return null;const r=Math.floor((BB.n-lat)/STEP),c=Math.floor((lon-BB.w)/STEP);if(r<0||c<0||r>=grid.rows||c>=grid.cols)return null;return{v:G.v[r*grid.cols+c],d:G.dmin[r*grid.cols+c]}};
 const estAt=(lat,lon)=>{if(!grid)return null;const r=Math.floor((BB.n-lat)/STEP),c=Math.floor((lon-BB.w)/STEP);if(r<0||c<0||r>=grid.rows||c>=grid.cols)return null;return{v:grid.v[r*grid.cols+c],d:grid.dmin[r*grid.cols+c]}};
 
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -588,30 +604,81 @@ const proj=(lat,lon)=>[(lon-BB.w)/(BB.e-BB.w)*W,(BB.n-lat)/(BB.n-BB.s)*H];
 const unproj=(x,y)=>[BB.n-y/H*(BB.n-BB.s),BB.w+x/W*(BB.e-BB.w)];
 const size=()=>{W=cv.clientWidth;H=W*(BB.n-BB.s)/((BB.e-BB.w)*kx);dpr=window.devicePixelRatio||1;cv.style.height=H+"px";cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
 const css=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
-const draw=()=>{if(!grid||!W)return;ctx.clearRect(0,0,W,H);
- const cw=W/grid.cols,ch=H/grid.rows;
- for(let r=0;r<grid.rows;r++)for(let c=0;c<grid.cols;c++){ctx.fillStyle=colorFor(grid.v[r*grid.cols+c]);ctx.fillRect(c*cw,r*ch,cw+.6,ch+.6)}
- const bg=getComputedStyle(document.body).backgroundColor;
- if($("showConf").checked){ctx.save();ctx.fillStyle=bg;
-  for(let r=0;r<grid.rows;r++)for(let c=0;c<grid.cols;c++){const d=grid.dmin[r*grid.cols+c];if(d>4){ctx.globalAlpha=d>8?.55:.32;ctx.fillRect(c*cw,r*ch,cw+.6,ch+.6)}}ctx.restore()}
- const ink=css("--ink")||"#111";const font=lang==="kn"?'"Noto Sans Kannada",Inter,sans-serif':"Inter,sans-serif";
- if($("showPlaces").checked){ctx.font="12px "+font;for(const p of PLACES){const [x,y]=proj(p[2],p[3]);ctx.fillStyle=ink;ctx.beginPath();ctx.arc(x,y,2,0,7);ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=bg;ctx.strokeText(plName(p),x+5,y-4);ctx.fillText(plName(p),x+5,y-4)}}
- for(const p of grid.pts){const [x,y]=proj(p.lat,p.lon);const v=p.sub[field];ctx.lineWidth=2;ctx.strokeStyle="#fff";ctx.fillStyle=v==null?"#999":colorFor(v);
-  ctx.beginPath();if(p.kind==="station")ctx.arc(x,y,8,0,7);else{ctx.moveTo(x,y-8);ctx.lineTo(x+8,y);ctx.lineTo(x,y+8);ctx.lineTo(x-8,y);ctx.closePath()}
-  ctx.fill();ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle="#111";ctx.stroke()}
- const px5=5/((BB.e-BB.w)*111.32*kx)*W;ctx.fillStyle=ink;ctx.fillRect(12,H-18,px5,3);ctx.font="12px "+font;ctx.fillText(t("km5"),12,H-24)};
+// Motion state: reveal 0..1 ripples the squares in, pulse 0..1 rings hotspot stations, frame is a replay hour (null = now).
+const M={reveal:1,pulse:0,pulseOn:false,frame:null,ink:"#111"};
+const gcv=document.createElement("canvas"),gctx=gcv.getContext("2d"),bcv=document.createElement("canvas"),bctx=bcv.getContext("2d");
+let LUT=null;const lut=()=>{if(!LUT){LUT=new Uint8ClampedArray(601*3);for(let v=0;v<=600;v++)LUT.set(colorFor(v).match(/\d+/g).map(Number),v*3)}return LUT};
+const rgbOf=s=>{const m=(s||"").match(/[\d.]+/g);return m&&m.length>=3?m.slice(0,3).map(Number):[255,255,255]};
+const paintGrid=G=>{const{rows,cols}=grid;if(gcv.width!==cols||gcv.height!==rows){gcv.width=cols;gcv.height=rows}
+ const img=gctx.createImageData(cols,rows),d=img.data,L=lut(),conf=$("showConf").checked,bg=rgbOf(getComputedStyle(document.body).backgroundColor);
+ const cr=rows/2,cc=cols/2,R=M.reveal*(Math.hypot(cr,cc)+10);
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const i=r*cols+c,k=Math.min(600,Math.max(0,Math.round(G.v[i])))*3,o=i*4;
+  const dm=G.dmin[i],a=conf?(dm>8?.55:dm>4?.32:0):0;
+  d[o]=L[k]+(bg[0]-L[k])*a;d[o+1]=L[k+1]+(bg[1]-L[k+1])*a;d[o+2]=L[k+2]+(bg[2]-L[k+2])*a;
+  d[o+3]=M.reveal>=1?255:255*Math.max(0,Math.min(1,(R-Math.hypot(r-cr,c-cc))/10))}
+ gctx.putImageData(img,0,0)};
+const renderBase=()=>{const G=M.frame||grid,x=bctx;if(bcv.width!==cv.width||bcv.height!==cv.height){bcv.width=cv.width;bcv.height=cv.height}
+ x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);paintGrid(G);x.imageSmoothingEnabled=false;x.drawImage(gcv,0,0,W,H);
+ x.globalAlpha=M.reveal>=1?1:Math.max(0,(M.reveal-.55)/.45);
+ const bg=getComputedStyle(document.body).backgroundColor,ink=M.ink=css("--ink")||"#111";const font=lang==="kn"?'"Noto Sans Kannada",Inter,sans-serif':"Inter,sans-serif";
+ if($("showPlaces").checked){x.font="12px "+font;x.lineJoin="round";for(const p of PLACES){const [px,py]=proj(p[2],p[3]);x.fillStyle=ink;x.beginPath();x.arc(px,py,2,0,7);x.fill();x.lineWidth=3;x.strokeStyle=bg;x.strokeText(plName(p),px+5,py-4);x.fillText(plName(p),px+5,py-4)}}
+ for(const p of G.pts){const [px,py]=proj(p.lat,p.lon);const v=p.sub[field];x.lineWidth=2;x.strokeStyle="#fff";x.fillStyle=v==null?"#999":colorFor(v);
+  x.beginPath();if(p.kind==="station")x.arc(px,py,8,0,7);else{x.moveTo(px,py-8);x.lineTo(px+8,py);x.lineTo(px,py+8);x.lineTo(px-8,py);x.closePath()}
+  x.fill();x.stroke();x.lineWidth=1;x.strokeStyle="#111";x.stroke()}
+ const px5=5/((BB.e-BB.w)*111.32*kx)*W;x.fillStyle=ink;x.fillRect(12,H-18,px5,3);x.font="12px "+font;x.fillText(t("km5"),12,H-24);x.globalAlpha=1};
+const hotAQI=p=>Math.max(p.sub.AQI??0,p.s?.aqi||0);
+// Cheap per-frame step: copy the cached base layer, then ring stations above Satisfactory (still ring when motion is off).
+const compose=()=>{if(!grid||!W)return;ctx.clearRect(0,0,W,H);ctx.drawImage(bcv,0,0,W,H);if(M.reveal<1)return;
+ const G=M.frame||grid,k=M.pulseOn?M.pulse:.35;
+ for(const p of G.pts){const v=hotAQI(p);if(v<101)continue;const [px,py]=proj(p.lat,p.lon);
+  ctx.beginPath();ctx.arc(px,py,10+18*k,0,7);ctx.lineWidth=2;ctx.strokeStyle=M.ink;ctx.globalAlpha=M.pulseOn?(1-k)*.85:.7;ctx.stroke();ctx.globalAlpha=1}};
+const draw=()=>{if(!grid||!W)return;if(RP.on&&M.frame&&M.frame.f!==field){rpShow(RP.ph);return}renderBase();compose()};
+
+// Replay: step through the stored hours of the last 3 days, blending between hours.
+const RP={on:false,frames:[],cache:new Map(),ph:0,tw:null,timer:null,buf:null,shown:null};
+const rpFrame=i=>{const key=field+"|"+i;let g=RP.cache.get(key);if(!g){const h=RP.frames[i];g=gridFor(stPts(h.stations),h.model,field);RP.cache.set(key,g)}return g};
+const rpLabel=()=>{if(!RP.on||RP.shown==null||!RP.frames[RP.shown])return;const tt=fmtT(RP.frames[RP.shown].t);$("rpTime").textContent=tt;$("rpTag").textContent=t("rpTag",{t:tt})};
+const rpShow=ph=>{const n=RP.frames.length;if(!n)return;ph=Math.max(0,Math.min(n-1,ph));RP.ph=ph;const i=Math.floor(ph),f=ph-i,A=rpFrame(i);let v=A.v;
+ if(f>0&&i+1<n){const B=rpFrame(i+1);if(!RP.buf||RP.buf.length!==v.length)RP.buf=new Float32Array(v.length);for(let k=0;k<v.length;k++)RP.buf[k]=A.v[k]+(B.v[k]-A.v[k])*f;v=RP.buf}
+ M.frame={v,dmin:A.dmin,pts:A.pts,f:field};const ni=Math.round(ph);if(RP.shown!==ni){RP.shown=ni;$("rpSlider").value=ni;rpLabel()}
+ renderBase();compose();if(i+2<n&&!RP.cache.has(field+"|"+(i+2)))(window.requestIdleCallback||setTimeout)(()=>{if(RP.frames[i+2])rpFrame(i+2)})};
+const rpPlaying=()=>!!(RP.tw||RP.timer);
+const rpUI=()=>{const n=RP.frames.length,b=$("rpPlay");$("replay").hidden=n<2;$("rpSlider").max=Math.max(0,n-1);
+ b.textContent=t(rpPlaying()?"rpPause":"rpPlay");b.setAttribute("aria-pressed",rpPlaying());$("rpSlider").setAttribute("aria-label",t("rpHour"));
+ $("rpLive").hidden=!RP.on;$("rpTag").hidden=!RP.on;if(RP.on)rpLabel();else $("rpTime").textContent=n>=2?t("rpRange",{n}):""};
+const rpStop=()=>{RP.tw?.kill();RP.tw=null;clearInterval(RP.timer);RP.timer=null;rpUI()};
+const rpPlay=()=>{const n=RP.frames.length;if(n<2)return;RP.on=true;const reduce=RM.matches;let from=RP.ph>=n-1?0:RP.ph;if(reduce||!window.gsap)from=Math.round(from);
+ if(window.gsap){const steps=Math.max(1,n-1-from);RP.tw=gsap.fromTo(RP,{ph:from},{ph:n-1,duration:steps*(reduce?1:.5),ease:reduce?`steps(${Math.round(steps)})`:"none",onUpdate:()=>rpShow(RP.ph),onComplete:()=>{RP.tw=null;rpUI()}})}
+ else{rpShow(from);RP.timer=setInterval(()=>{if(RP.ph>=n-1){rpStop();return}rpShow(Math.floor(RP.ph)+1)},1000)}
+ rpUI()};
+const rpExit=()=>{rpStop();RP.on=false;RP.shown=null;M.frame=null;draw();rpUI()};
+const rpReload=()=>{RP.frames=lastDays(histSnaps(),3);RP.cache.clear();if(RP.frames.length<2&&RP.on){rpExit();return}if(RP.on)rpShow(Math.min(RP.ph,RP.frames.length-1));rpUI()};
 
 const showTip=(x,y)=>{const tp=$("tip");const [lat,lon]=unproj(x,y);
- let near=null,nd=1e9;for(const p of grid.pts){const [px,py]=proj(p.lat,p.lon);const d=Math.hypot(px-x,py-y);if(d<nd){nd=d;near=p}}
+ let near=null,nd=1e9;for(const p of (M.frame||grid).pts){const [px,py]=proj(p.lat,p.lon);const d=Math.hypot(px-x,py-y);if(d<nd){nd=d;near=p}}
  let html;
  if(near&&nd<12){const v=near.sub[field];const c=v==null?null:cat(v);
   html=`<b>${esc(nm(near.name))}</b> · ${near.kind==="station"?esc(t("tipStation",{by:near.by})):esc(t("tipPartner")+(near.sample?t("tipSample"):""))}<br>${esc(FIELD(field))}: <b>${v==null?esc(t("tipNotRep")):Math.round(v)+" · "+esc(catName(c))}</b><br>${esc(t("tipMeasured"))}`+(near.s&&near.s.aqi?`<br>${esc(t("tipOfficial",{v:near.s.aqi,d:near.s.dom}))}`:"")}
- else{const e=estAt(lat,lon);if(!e){tp.style.display="none";return}const c=cat(e.v);const conf=e.d<=1.5?t("confHigh"):e.d<=4?t("confMed"):t("confLow");
+ else{const e=estShown(lat,lon);if(!e){tp.style.display="none";return}const c=cat(e.v);const conf=e.d<=1.5?t("confHigh"):e.d<=4?t("confMed"):t("confLow");
   html=`${esc(FIELD(field))}: <b>${Math.round(e.v)} · ${esc(catName(c))}</b><br>${esc(t("tipEst",{d:e.d.toFixed(1),c:conf}))}`}
  tp.innerHTML=html;tp.style.display="block";const bw=$("mapbox").clientWidth;tp.style.left=Math.min(x+14,bw-250)+"px";tp.style.top=(y+14)+"px"};
 cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();showTip(e.clientX-r.left,e.clientY-r.top)});
 cv.addEventListener("pointerleave",()=>{$("tip").style.display="none"});
 cv.addEventListener("pointerdown",e=>{const r=cv.getBoundingClientRect();showTip(e.clientX-r.left,e.clientY-r.top)});
+$("rpPlay").onclick=()=>{if(rpPlaying()){rpStop();log("replay paused")}else{rpPlay();log("replay played")}};
+$("rpSlider").addEventListener("input",e=>{rpStop();RP.on=true;rpShow(+e.target.value);rpUI()});
+$("rpLive").onclick=()=>{rpExit();log("replay closed")};
+// GSAP motion. Without GSAP (blocked or offline) the map simply shows at once with still rings.
+const RM=matchMedia("(prefers-reduced-motion: reduce)"),GS=$("gsapjs");let revealed=false,mapSeen=false,onSeen=[],pulseTw=null;
+const withGsap=f=>{if(window.gsap)f();else if(GS)GS.addEventListener("load",()=>{if(window.gsap)f()},{once:true})};
+if(!RM.matches&&GS&&!window.gsap){M.reveal=0;const give=()=>{if(!window.gsap&&!revealed){M.reveal=1;revealed=true;draw()}};GS.addEventListener("error",give,{once:true});setTimeout(give,3000)}
+new IntersectionObserver(es=>{for(const e of es){mapSeen=e.isIntersecting;if(mapSeen)onSeen.splice(0).forEach(f=>f());if(pulseTw)mapSeen?pulseTw.play():pulseTw.pause()}},{threshold:.15}).observe($("mapbox"));
+withGsap(()=>{const mm=gsap.matchMedia();
+ mm.add("(prefers-reduced-motion: no-preference)",()=>{
+  if(!revealed){M.reveal=0;draw();const go=()=>{revealed=true;gsap.to(M,{reveal:1,duration:1.5,ease:"power2.out",onUpdate:draw,onComplete:draw})};mapSeen?go():onSeen.push(go)}
+  M.pulseOn=true;pulseTw=gsap.fromTo(M,{pulse:0},{pulse:1,duration:1.8,ease:"sine.out",repeat:-1,repeatDelay:.5,paused:!mapSeen,onUpdate:compose});
+  return()=>{pulseTw=null;M.pulseOn=false;requestAnimationFrame(()=>{M.reveal=1;revealed=true;draw()})}});
+ mm.add("(prefers-reduced-motion: reduce)",()=>{M.reveal=1;revealed=true;M.pulseOn=false;draw()})});
 
 // source tags as [key, reason key, vars]
 const tags=p=>{const s=p.sub,out=[],st=p.s;
@@ -727,7 +794,7 @@ const renderRec=H=>{const box=$("recurring");const dayOf=ms=>new Date(ms).toLoca
  if(days.size<3){box.innerHTML=`<p class="note" style="margin:0">${esc(t("recWait",{h:H.length}))}</p>`;return}
  const rec=PLACES.map((p,i)=>{const badH=H.filter(h=>h.v[i]>100);return{p,a:badH.length,d:new Set(badH.map(h=>dayOf(h.t))).size}}).filter(x=>x.a>=H.length/4&&x.d>=3).sort((a,b)=>b.a-a.a);
  box.innerHTML=rec.length?rec.map(x=>`<div class="row" style="grid-template-columns:minmax(0,9em) minmax(0,1fr)"><span>${esc(plName(x.p))}</span><span>${esc(t("recRow",{a:x.a,h:H.length,d:x.d}))}</span></div>`).join(""):`<p class="note" style="margin:0">${esc(t("recNone"))}</p>`};
-const loadHist=async()=>{try{const r=await fetch("data/bengaluru-air/history.json",{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();if(!j.entries||j.v!==2)throw 0;hist=j}catch(e){hist=null}_snaps=null;renderHist();renderAcc();renderResults()};
+const loadHist=async()=>{try{const r=await fetch("data/bengaluru-air/history.json",{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();if(!j.entries||j.v!==2)throw 0;hist=j}catch(e){hist=null}_snaps=null;rpReload();renderHist();renderAcc();renderResults()};
 
 // Step 3: route each ticket to the agency that owns the likely cause. Channels checked on official pages, 26 Dec 2026.
 const CH={c_1533:null,c_wa:null,c_app:"https://play.google.com/store/apps/details?id=com.nammabengaluruNew.org",c_btp:"https://btp.karnataka.gov.in/complaint/en",c_112:null,c_kspcb:"https://kspcb.karnataka.gov.in/contact-us-0"};
@@ -785,7 +852,7 @@ const renderLedger=()=>{const px=partners.length?t(sampleLoaded?"led_nS":"led_n"
 
 const setStatus=()=>{const stale=Date.now()-Date.parse(data.t_station)>3*3600e3;$("dataStatus").textContent=`${t(isLive&&!stale?"live":"stations")}: ${fmtT(data.t_station)}`+(isLive&&stale&&data.t_model?` · ${t("forecast")}: ${fmtT(data.t_model)}`:"")};
 const renderAll=()=>{build();renderLegend();draw();renderKpis();renderHot();renderAreas();renderRanges();renderLedger();renderTickets();setStatus();renderAcc();renderHist();renderResults();$("raasNote").innerHTML=esc(t("raasNote"))+' <a href="https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1909910" target="_blank" rel="noopener">PIB</a>'};
-const renderText=()=>{renderLegend();draw();renderKpis();renderHot();renderAreas();renderRanges();renderLedger();renderTickets();setStatus();renderAcc();renderHist();renderResults();$("raasNote").innerHTML=esc(t("raasNote"))+' <a href="https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1909910" target="_blank" rel="noopener">PIB</a>'};
+const renderText=()=>{renderLegend();draw();rpUI();renderKpis();renderHot();renderAreas();renderRanges();renderLedger();renderTickets();setStatus();renderAcc();renderHist();renderResults();$("raasNote").innerHTML=esc(t("raasNote"))+' <a href="https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1909910" target="_blank" rel="noopener">PIB</a>'};
 
 const flash=(id,m)=>{$(id).textContent=m;setTimeout(()=>{if($(id).textContent===m)$(id).textContent=""},5000)};
 
