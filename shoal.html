@@ -1822,7 +1822,7 @@ function evaluate(){const st=SH.state;if(!st.report||!st.cons||!st.agents.length
  const heard=paying.filter(r=>own.some(p=>st.agents[p.a]&&st.agents[p.a].role===r.id));
  const {min,max}=st.cons,range=max-min,rounds=st.snaps.length-1,sig=S.sig,nt=st.dd&&st.dd.tasks?st.dd.tasks.length:0;
  const gates=[
-  {k:'Live evidence',ok:st.mode==='live'&&aiPct>=90,got:st.mode==='live'?aiPct+'% of posts written by a live AI model':'Written by the offline template engine',need:'90% or more of posts by a live AI model'},
+  {k:'Live evidence',ok:st.mode==='live'&&aiPct>=90,got:st.mode==='live'?aiPct+'% of posts written by a live AI model'+(st.echoes?'; '+st.echoes+' repeated AI '+(st.echoes===1?'post':'posts')+' replaced':'; no repeated AI posts'):'Written by the offline template engine',need:'90% or more of posts by a live AI model'},
   {k:'Readable input',ok:words>=need,got:words+' words '+(mode==='site'?'readable on the page':'in the brief'),need:need+' words or more'},
   {k:'Every group heard',ok:heard.length===paying.length,got:heard.length+' of '+paying.length+' paying groups posted',need:'all '+paying.length+' groups post at least once'},
   {k:'Stable signal',ok:st.cons.kind==='live'&&range<=15,got:st.cons.kind==='live'?st.cons.vals.length+' live AI reruns span '+range+' points ('+min+' to '+max+')':st.cons.kind==='partial'?'only '+st.cons.vals.length+' of '+st.cons.k+' live AI reruns finished':'only the opinion model was rerun, without the AI',need:'3 live AI reruns within 15 points'},
@@ -1939,7 +1939,7 @@ async function buildRecord(r){const st=SH.state,I=st.input;if(!I||!st.report)ret
  const G=SH.guard(),JD=SH.judge(),JS=SH.judgeStats();
   const body={format:RECV,created:new Date().toISOString(),app:'Shoal, https://world-of-ai.co.in/shoal.html',notice:SH.notice,runKey:r.key,subject:r.subject,
   input:{kind:I.kind,brief:I.brief,market:I.market,site:I.site?{url:I.site.url,words:I.site.words,screenshots:I.site.shots,htmlSha256:I.site.html?await sha(I.site.html):''}:null,startedAt:I.at},
-  settings:{agents:st.agents.length,roundsRun:st.snaps.length-1,roundsAsked:I.rounds,seed:st.seed,liveAudience:I.live,audience:st.mode,provider:I.providerLabel,model:I.model,confidential:I.confidential},
+  settings:{agents:st.agents.length,roundsRun:st.snaps.length-1,roundsAsked:I.rounds,seed:st.seed,liveAudience:I.live,audience:st.mode,provider:I.providerLabel,model:I.model,confidential:I.confidential,repeatsReplaced:st.echoes||0},
   agents:st.agents.map(a=>({id:a.i,group:a.role,persona:a.persona})),
   events:st.events.map(e=>({round:e.round,text:e.t,shift:e.s||null})),
   calls:st.calls.map(c=>({n:c.n,step:c.step,at:c.at,provider:c.provider,model:c.model,images:c.images,ms:c.ms,ok:c.ok,error:c.error||null,prompt:c.prompt,reply:c.reply})),
