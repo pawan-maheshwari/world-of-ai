@@ -882,7 +882,7 @@ async function callKey(prompt,json,images,o){const P=o&&o.prov||prov;
  let url,init;
  if(P==='anthropic'){url='https://api.anthropic.com/v1/messages';init={headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:{model,max_tokens:4000,messages:[{role:'user',content:[...imgs.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),{type:'text',text:prompt}]}]}}}
  else if(P==='gemini'){url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;init={headers:{'content-type':'application/json','x-goog-api-key':key},body:{contents:[{role:'user',parts:[...imgs.map(d=>({inline_data:{mime_type:'image/jpeg',data:d}})),{text:prompt}]}],generationConfig:json?{responseMimeType:'application/json'}:{}}}}
- else{url='https://api.groq.com/openai/v1/chat/completions';init={headers:{'content-type':'application/json',authorization:'Bearer '+key},body:{model,messages:[{role:'user',content:prompt}],max_tokens:6000,...(/gpt-oss/i.test(model)?{reasoning_effort:'low'}:{}),...(json?{response_format:{type:'json_object'}}:{})}}}
+ else{url='https://api.groq.com/openai/v1/chat/completions';init={headers:{'content-type':'application/json',authorization:'Bearer '+key},body:{model,messages:[{role:'user',content:prompt}],max_tokens:6000,...(/gpt-oss/i.test(model)?{reasoning_effort:'low'}:{}),...(/qwen/i.test(model)?{reasoning_format:'hidden'}:{}),...(json?{response_format:{type:'json_object'}}:{})}}}
  for(let attempt=0;attempt<4;attempt++){
   let res;try{res=await fetch(url,{method:'POST',headers:init.headers,body:JSON.stringify(init.body)})}catch(e){throw{code:'network',message:'Could not reach the AI provider (network or browser blocked it).'}}
   if(res.status===429||res.status===529||res.status===503){if(attempt<3){const ra=+res.headers.get('retry-after');const ms=Math.min(ra>0?ra*1000+500:8000*(attempt+1),30000);status(`The AI provider asked us to slow down; retrying in ${Math.round(ms/1000)} s…`);await wait(ms);continue}throw{code:'rate_limited'}}
@@ -951,7 +951,7 @@ function guardText(){const g=state.guard;if(!g)return'';const c=g.canary,n=g.hit
  const can=asked?(passed?` The canary check was passed ${passed} of ${asked} times, though its code is not on the ${mode==='site'?'page':'brief'}: the AI may have been steered or careless, so this run cannot become a Decision Brief.`:` The canary check (a code that is not on the ${mode==='site'?'page':'brief'}) failed all ${asked} times, as it should.`):'';
  return'Injection guard: '+lines+can}
 /* ---------- the judge: a second AI call grades each test-task post ---------- */
-const JUDGE_ALT={anthropic:'claude-haiku-5-5',gemini:'gemini-pro-latest',groq:'llama-3.3-70b-versatile'};
+const JUDGE_ALT={anthropic:'claude-haiku-5-5',gemini:'gemini-pro-latest',groq:'qwen/qwen3.8-27b'};
 function judgeModel(o){return o.prov==='claude'?'Claude in the Claude app ('+(o.tier||'default')+' tier)':o.model}
 function judgePick(){const ks=keys(),pref=(()=>{try{return localStorage.getItem('shoal-judge')||'auto'}catch(e){return'auto'}})();
  const other=pref==='auto'?Object.keys(PROV).filter(k=>k!==prov&&k!=='claude'&&ks[k]&&ks[k].key):[];
