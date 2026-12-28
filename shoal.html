@@ -826,9 +826,12 @@ let sample=null;
 /* ---------- controls ---------- */
 $('#preset').innerHTML=PRESETS.map((p,i)=>`<option value="${i}">${esc(p.name)} (sample)</option>`).join('')+'<option value="-1">My own idea</option>';
 function loadPreset(i){const p=PRESETS[i];if(!p)return;$('#seed').value=p.text;$('#market').value=p.market}
-$('#preset').onchange=e=>{if(+e.target.value>=0)loadPreset(+e.target.value);else{$('#seed').value='';$('#seed').focus()}};
+const sampleMarket=()=>PRESETS.some(p=>p.market===$('#market').value.trim());
+function ownBrief(){const i=+$('#preset').value,p=PRESETS[i];if(p&&$('#seed').value.trim()===p.text.trim())return;if(i>=0)$('#preset').value='-1';if(sampleMarket())$('#market').value=''}
+$('#preset').onchange=e=>{if(+e.target.value>=0)loadPreset(+e.target.value);else{$('#seed').value='';if(sampleMarket())$('#market').value='';$('#seed').focus()}};
+$('#seed').addEventListener('input',ownBrief);
 let saved=null;try{if(!CONF)saved=JSON.parse(localStorage.getItem(LIVE_KEY)||'null')}catch(e){}
-if(saved&&saved.seed){$('#seed').value=saved.seed;$('#market').value=saved.market||'';$('#preset').value=saved.preset??0}else loadPreset(0);
+if(saved&&saved.seed){$('#seed').value=saved.seed;$('#market').value=saved.market||'';$('#preset').value=saved.preset??0;ownBrief()}else loadPreset(0);
 const outs=()=>{$('#nAgO').textContent=$('#nAg').value;$('#nRdO').textContent=$('#nRd').value};
 $('#nAg').oninput=outs;$('#nRd').oninput=outs;outs();
 function remember(){if(CONF)return;try{localStorage.setItem(LIVE_KEY,JSON.stringify({seed:$('#seed').value,market:$('#market').value,preset:$('#preset').value}))}catch(e){}}
