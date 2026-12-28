@@ -876,16 +876,24 @@ function saveKeys(o){MEM=o;if(CONF)return;try{localStorage.setItem(KEY_STORE,JSO
 let prov='groq';
 function ready(){return prov==='claude'?!!sample:!!(keys()[prov]||{}).key}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* Groq's free tier refuses any request whose prompt plus max_tokens is over its per-minute budget (8,000 tokens on the current chat models), so size the reply to fit */
+const GROQ_BUDGET=8000,estTok=t=>Math.ceil(String(t||'').length/3.5);
+function groqMax(prompt){return Math.max(600,Math.min(6000,GROQ_BUDGET-estTok(prompt)-400))}
 async function callKey(prompt,json,images,o){const P=o&&o.prov||prov;
  const imgs=images&&images.length&&P!=='groq'?await Promise.all(images.map(b64)):[];
  const k=keys()[P]||{},key=k.key,model=o&&o.model||k.model||PROV[P].model;if(!key)throw{code:'bad_key'};
  let url,init;
  if(P==='anthropic'){url='https://api.anthropic.com/v1/messages';init={headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:{model,max_tokens:4000,messages:[{role:'user',content:[...imgs.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),{type:'text',text:prompt}]}]}}}
  else if(P==='gemini'){url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;init={headers:{'content-type':'application/json','x-goog-api-key':key},body:{contents:[{role:'user',parts:[...imgs.map(d=>({inline_data:{mime_type:'image/jpeg',data:d}})),{text:prompt}]}],generationConfig:json?{responseMimeType:'application/json'}:{}}}}
- else{url='https://api.groq.com/openai/v1/chat/completions';init={headers:{'content-type':'application/json',authorization:'Bearer '+key},body:{model,messages:[{role:'user',content:prompt}],max_tokens:6000,...(/gpt-oss/i.test(model)?{reasoning_effort:'low'}:{}),...(/qwen/i.test(model)?{reasoning_format:'hidden'}:{}),...(json?{response_format:{type:'json_object'}}:{})}}}
+ else{url='https://api.groq.com/openai/v1/chat/completions';init={headers:{'content-type':'application/json',authorization:'Bearer '+key},body:{model,messages:[{role:'user',content:prompt}],max_tokens:groqMax(prompt),...(/gpt-oss/i.test(model)?{reasoning_effort:'low'}:{}),...(/qwen/i.test(model)?{reasoning_format:'hidden'}:{}),...(json?{response_format:{type:'json_object'}}:{})}}}
  for(let attempt=0;attempt<4;attempt++){
   let res;try{res=await fetch(url,{method:'POST',headers:init.headers,body:JSON.stringify(init.body)})}catch(e){throw{code:'network',message:'Could not reach the AI provider (network or browser blocked it).'}}
   if(res.status===429||res.status===529||res.status===503){if(attempt<3){const ra=+res.headers.get('retry-after');const ms=Math.min(ra>0?ra*1000+500:8000*(attempt+1),30000);status(`The AI provider asked us to slow down; retrying in ${Math.round(ms/1000)} s…`);await wait(ms);continue}throw{code:'rate_limited'}}
+  if(res.status===413&&P==='groq'){let m='';try{m=(await res.json()).error?.message||''}catch(e){}
+   const lim=+(m.match(/Limit (\d+)/)||[])[1],req=+(m.match(/Requested (\d+)/)||[])[1];
+   const next=lim&&req?init.body.max_tokens-(req-lim)-200:Math.floor(init.body.max_tokens/2);
+   if(attempt<3&&next>=500){init.body.max_tokens=next;status('This step was too big for the Groq free tier; trying a shorter reply…');continue}
+   throw{code:'too_large',message:m}}
   if(res.status===401||res.status===403)throw{code:'bad_key'};
   if(res.status===400||res.status===404){let m='';try{m=(await res.json()).error?.message||''}catch(e){}throw{code:'bad_request',message:m}}
   if(!res.ok)throw{code:'upstream_error',message:'HTTP '+res.status};
@@ -1204,7 +1212,7 @@ async function liveShock(t){try{const v=await ask(`A startup idea is being discu
  const o={};ROLES.forEach(r=>o[r.id]=clamp(+v[r.id]||0,-.3,.3));return o}catch(e){liveFail(e);return offlineShock(t)}}
 let failNote='';
 function liveFail(e){const c=e&&e.code;
- failNote=c==='rate_limited'?aiName()+' is rate-limited right now; this step used the offline engine.':c==='not_granted'?'The live AI audience was not allowed; switched to the offline engine.':c==='bad_key'?'The API key was refused. Check it in AI audience settings; the offline engine took over.':c==='bad_request'?'The provider rejected the request'+(e.message?' ('+String(e.message).slice(0,120)+')':'')+'. Check the model name in AI audience settings.':c==='network'?'Could not reach the AI provider; the offline engine took over.':'A live AI step failed; the offline engine covered it.';
+ failNote=c==='rate_limited'?aiName()+' is rate-limited right now; this step used the offline engine.':c==='not_granted'?'The live AI audience was not allowed; switched to the offline engine.':c==='bad_key'?'The API key was refused. Check it in AI audience settings; the offline engine took over.':c==='bad_request'?'The provider rejected the request'+(e.message?' ('+String(e.message).slice(0,120)+')':'')+'. Check the model name in AI audience settings.':c==='too_large'?aiName()+'\'s free tier takes at most '+GROQ_BUDGET.toLocaleString('en')+' tokens a minute, and this step needs more; the offline engine covered it. A paid key avoids this.':c==='network'?'Could not reach the AI provider; the offline engine took over.':'A live AI step failed; the offline engine covered it.';
  if(c==='not_granted'||c==='bad_key'||c==='bad_request'){state.live=false;$('#live').checked=false}
  try{console.warn('Shoal AI step failed',c,e&&e.message)}catch(_){}}
 
