@@ -118,6 +118,9 @@ body{display:flex;flex-direction:column}.top{order:-2}.rep{order:-1}.two{grid-te
 .pipe span.done{color:var(--ink)}.pipe span.done::before{background:var(--ink);border-color:var(--ink)}
 @keyframes pulse{to{opacity:.35}}
 #status{font-size:14px;min-height:22px;color:var(--mute)}
+.runclock{margin:6px 0 0;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.staleban{margin:8px 0;padding:10px 14px;border-radius:8px;background:color-mix(in srgb,var(--mute) 14%,transparent);font-size:15px;font-weight:600}
+.rep.stale .rtop,.rep.stale .lists,.rep.stale #tmplRep,.rep.stale #synNote{opacity:.4;filter:grayscale(1);transition:opacity .2s}
 .tmplban{margin:8px 0;padding:10px 14px;border-left:4px solid var(--mag);border-radius:8px;background:color-mix(in srgb,var(--mag) 9%,transparent);font-size:15px;font-weight:600}
 #swfig{min-height:440px}
 #swarm .cl{stroke:var(--contour);stroke-opacity:.35;stroke-dasharray:3 5}
@@ -206,6 +209,7 @@ body{display:flex;flex-direction:column}.top{order:-2}.rep{order:-1}.two{grid-te
   <div class="panel stage">
     <div class="pipe" id="pipe"><span data-s="graph">Build graph</span><span data-s="research">Research and plan</span><span data-s="spawn">Spawn agents</span><span data-s="rounds">Run rounds</span><span data-s="judge">Judge tasks</span><span data-s="report">Write report</span></div>
     <div id="status" role="status" aria-live="polite"></div>
+    <p class="runclock" id="runClock" hidden></p>
     <p class="tmplban" id="tmplBan" role="note" hidden></p>
     <div class="fig" id="swfig"><svg id="swarm" role="img" aria-label="Agents by role, placed from opposed to backing"><g id="swbg"></g><g id="swmean"></g><g id="swdots"></g></svg></div>
     <div class="scrub"><button type="button" id="play" aria-label="Replay rounds">Replay</button><input type="range" id="rd" name="round" min="0" max="5" value="5" aria-label="Round shown"><output id="rdO"></output></div>
@@ -322,6 +326,7 @@ body{display:flex;flex-direction:column}.top{order:-2}.rep{order:-1}.two{grid-te
   <div class="rowv" style="flex-wrap:wrap;gap:10px"><h2>Report</h2><div class="rbtns"><button class="go" type="button" id="dlPdf">Download PDF</button><button type="button" id="printBtn">Print</button><button type="button" id="copy">Copy report</button></div></div>
   <p class="small" id="dlSt" role="status"></p><p class="small print-only" id="printMeta"></p>
   <p class="tmplban" id="tmplRep" role="note" hidden></p>
+  <p class="staleban" id="staleBan" role="status" hidden>A new run is going. Below is the previous run's report; it is replaced when the new run finishes.</p>
   <div class="rtop">
     <div>
       <div class="sig" id="sig">–<small>/100 swarm signal</small></div>
@@ -831,6 +836,17 @@ function remember(){if(CONF)return;try{localStorage.setItem(LIVE_KEY,JSON.string
 /* ---------- pipeline + status ---------- */
 function stage(s,st){const el=$(`#pipe [data-s="${s}"]`);if(el){el.classList.remove('on','done');if(st)el.classList.add(st)}}
 function status(t){$('#status').textContent=t}
+/* run clock: elapsed time on the page and in the tab title, a done notice, and a stale mark on the previous report */
+const baseTitle=document.title;let clockT=null,clock0=0;
+const mmss=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
+function staleReport(on){const sec=document.querySelector('.band.rep');if(sec)sec.classList.toggle('stale',!!(on&&state.report));$('#staleBan').hidden=!(on&&state.report);['#dlPdf','#printBtn','#copy'].forEach(id=>{const b=$(id);if(b)b.disabled=!!on})}
+function clockStart(){if(state.auto)return;clearInterval(clockT);clock0=Date.now();state.runSecs=null;const el=$('#runClock');el.hidden=false;
+ const tick=()=>{const n=Math.round((Date.now()-clock0)/1000);el.textContent=`Running: ${mmss(n)}`;document.title=`Running ${mmss(n)} · Shoal`};tick();clockT=setInterval(tick,1000);staleReport(true)}
+function clockStop(stopped){if(!clock0){staleReport(false);return}clearInterval(clockT);clockT=null;const n=Math.round((Date.now()-clock0)/1000);clock0=0;state.runSecs=n;
+ $('#runClock').textContent=`${stopped?'Stopped after':'Done in'} ${mmss(n)}`;document.title=`${stopped?'Stopped':'✓ Done'} in ${mmss(n)} · Shoal`;staleReport(false);
+ try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
+ const back=()=>{document.title=baseTitle;['pointerdown','keydown'].forEach(ev=>removeEventListener(ev,back))};['pointerdown','keydown'].forEach(ev=>addEventListener(ev,back))}
+const ranFor=()=>state.runSecs?` Ran ${mmss(state.runSecs)}.`:''
 
 /* ---------- seed parsing (offline) ---------- */
 const STOP=new Set('about after again also among because before being between could every first from have into just like more most much only other over same some such than that their them then there these they this those through under until very what when where which while with would your their will need needs offers owners partner pays based using order orders existing'.split(' '));
@@ -1194,7 +1210,7 @@ async function run(fast){
  if(state.running)return;if(!state.auto)state.instant=false;const seed=$('#seed').value.trim();
  if(seed.length<40){status(mode==='site'?'Read a website first (address, pasted HTML or an uploaded file), or describe the page in the brief.':'Add a few sentences about the idea: who it serves, how it makes money, who it competes with.');(mode==='site'?$('#siteUrl'):$('#seed')).focus();return}
  $('#keyCall').hidden=ready();
- remember();state.running=true;state.stop=false;failNote='';$('#run').disabled=true;$('#stop').disabled=false;$('#more').disabled=true;
+ remember();state.running=true;state.stop=false;failNote='';clockStart();$('#run').disabled=true;$('#stop').disabled=false;$('#more').disabled=true;
  state.live=$('#live').checked&&ready();state.mode=state.live?'live':'offline';state.calls=[];state.recording=!state.auto;state.consModel=null;
  state.input={at:new Date().toISOString(),kind:mode,brief:seed,market:$('#market').value.trim(),agents:+$('#nAg').value,rounds:+$('#nRd').value,live:state.live,provider:state.live?prov:'offline',providerLabel:state.live?PROV[prov].label:'Offline template engine',model:state.live?modelName():'',confidential:CONF,
   site:mode==='site'?{url:site.url||'',words:site.words||0,shots:site.shots.length,html:site.html||''}:null};
@@ -1211,13 +1227,13 @@ async function run(fast){
  state.target=+$('#nRd').value;state.queue=keep;
  for(let i=0;i<state.target&&!state.stop;i++){await runRound();if(!fast&&!state.live)await sleep(650)}
  stage('rounds','done');await judgeTasks();await writeReport();await stability();
- state.running=false;$('#run').disabled=false;$('#stop').disabled=true;$('#more').disabled=false;
- status((state.stop?'Stopped early. ':'')+`Done: ${state.agents.length} agents, ${state.snaps.length-1} rounds, ${state.posts.length} posts, ${audienceLabel()}.${state.dd?' Test plan: '+state.dd.tasks.length+' tasks'+(state.dd.src==='live'?' from '+aiName()+'\'s due diligence':' built offline from the page')+'.':''}${state.echoes?' '+state.echoes+' repeated AI posts were replaced.':''}${state.cons&&state.cons.kind==='live'?' Asked '+aiName()+' again '+state.cons.vals.length+' times to check the signal.':''}${state.judge&&state.judge.n?' A separate judge graded '+state.judge.n+' test-task posts.':''}${guardFlag()?' '+guardText():''}${failNote?' '+failNote:''}`);
+ state.running=false;clockStop(state.stop);$('#run').disabled=false;$('#stop').disabled=true;$('#more').disabled=false;
+ status((state.stop?'Stopped early. ':'')+`Done${state.runSecs?' in '+mmss(state.runSecs):''}: ${state.agents.length} agents, ${state.snaps.length-1} rounds, ${state.posts.length} posts, ${audienceLabel()}.${state.dd?' Test plan: '+state.dd.tasks.length+' tasks'+(state.dd.src==='live'?' from '+aiName()+'\'s due diligence':' built offline from the page')+'.':''}${state.echoes?' '+state.echoes+' repeated AI posts were replaced.':''}${state.cons&&state.cons.kind==='live'?' Asked '+aiName()+' again '+state.cons.vals.length+' times to check the signal.':''}${state.judge&&state.judge.n?' A separate judge graded '+state.judge.n+' test-task posts.':''}${guardFlag()?' '+guardText():''}${failNote?' '+failNote:''}`);
  tmplBanner();announce()}
 $('#ctl').onsubmit=e=>{e.preventDefault();run(false)};
 $('#stop').onclick=()=>{state.stop=true;status('Stopping after this round…')};
-$('#more').onclick=async()=>{if(state.running||!state.agents.length)return;state.running=true;state.recording=!state.auto;$('#more').disabled=true;$('#run').disabled=true;stage('rounds','on');state.target=state.snaps.length;
- await runRound();stage('rounds','done');await judgeTasks();await writeReport();await stability();state.running=false;$('#more').disabled=false;$('#run').disabled=false;status(`Round ${state.snaps.length-1} added.${failNote?' '+failNote:''}`);announce()};
+$('#more').onclick=async()=>{if(state.running||!state.agents.length)return;state.running=true;clockStart();state.recording=!state.auto;$('#more').disabled=true;$('#run').disabled=true;stage('rounds','on');state.target=state.snaps.length;
+ await runRound();stage('rounds','done');await judgeTasks();await writeReport();await stability();state.running=false;clockStop(false);$('#more').disabled=false;$('#run').disabled=false;status(`Round ${state.snaps.length-1} added.${failNote?' '+failNote:''}`);announce()};
 
 /* ---------- events UI ---------- */
 $('#evChips').innerHTML=EVENTS.map((e,i)=>`<button type="button" data-e="${i}">${esc(e.t)}</button>`).join('');
@@ -1435,7 +1451,7 @@ function judgeHTML(){const J=state.judge,s=judgeStats();
 function disagreeHTML(){const ps=state.posts.filter(p=>p.a>=0&&p.task&&p.jr!==undefined&&(p.result||'unclear')!==p.jr);if(!ps.length)return'';
  return`<details class="jdis"><summary>Where writers and judge disagree (${ps.length})</summary><ul>${ps.slice(0,12).map(p=>`<li><b>${esc(state.agents[p.a].name)}</b>, ${esc(p.task)}: writer said ${esc(p.result||'unclear')}, judge says <b>${esc(p.jr)}</b>. ${esc(p.jw||'')}${p.jq?` <q>${esc(p.jq)}</q>${p.jok?'':' (quote not found)'}`:''}</li>`).join('')}</ul></details>`}
 $('#copy').onclick=async()=>{const R=state.report;if(!R)return;const S=R.S;
- const md=`# ${state.idea.name}: swarm report\n\n> ${NOTICE}\n\nSignal ${S.sig}/100, measured from what ${S.voices} agents said (first round ${S.sig0}; opinion model ${S.sigModel}). ${R.verdict}\n\nGroup stances: ${ROLES.map(r=>r.name+' '+S.m[r.id].toFixed(2)).join('; ')}\n\n${mode==='site'&&S.acc?`Visitor acceptance: ${S.acc.overall}% would sign up, buy or try. Put off by: ${S.acc.fr.map(([k,n])=>k+' ('+n+')').join(', ')||'nothing noted'}.\n\n`:''}${mode==='site'&&site.findings?'## Web Interface Guidelines check\n'+site.findings.cats.map(c=>c.issues.length?c.name+':\n'+c.issues.map(i=>'- line '+i.line+' - '+i.msg).join('\n'):c.name+': pass').join('\n')+'\n\n':''}Events: ${state.events.map(e=>e.t).join('; ')||'none'}\n\n## Pulls\n${R.strengths.map(o=>'- '+o.point+' ('+o.who+')').join('\n')}\n\n## Objections\n${R.objections.map(o=>'- '+o.point+' ('+o.who+')').join('\n')}\n\n## Second-order effects\n${R.second.map(t=>'- '+t).join('\n')}\n\n## Experiments\n${R.experiments.map(t=>'- '+t).join('\n')}\n\n## Riskiest assumptions\n${R.assumptions.map(t=>'- '+t).join('\n')}\n\n${state.dd?(()=>{const D=state.dd,TR=taskResults();return`## Due diligence\n${D.intent.offer}\n${D.peers.length?'Peers (AI model knowledge, unverified): '+D.peers.map(p=>p.name+(p.price?' ('+p.price+')':'')).join('; ')+'\n':''}${D.qualities.map(q=>'- '+q.claim+(q.shown===true?' (evidence shown)':q.shown===false?' (no evidence shown)':'')).join('\n')}\n\n## Test plan\n${D.tasks.map(t=>`- ${t.id} ${t.scenario} (passes if ${t.success}): ${TR[t.id].pass} pass, ${TR[t.id].fail} fail`).join('\n')}\n\n`})():''}${state.cons?`Stability: ${state.cons.kind==='live'?state.cons.vals.length+' live AI reruns':'opinion-model reruns only'} ranged ${state.cons.min}–${state.cons.max}.\n\n`:''}${(()=>{const s=judgeStats();return s?`Test tasks graded by a separate judge (${judgeLabel(state.judge.pick)}): writers and judge agree on ${s.agree} of ${s.n} task posts (${s.pct}%).\n\n`:''})()}${guardText()?guardText()+'\n\n':''}Simulated with Shoal (${state.mode}). A rehearsal, not a forecast.`;
+ const md=`# ${state.idea.name}: swarm report\n\n> ${NOTICE}\n\nSignal ${S.sig}/100${state.runSecs?' (run took '+mmss(state.runSecs)+')':''}, measured from what ${S.voices} agents said (first round ${S.sig0}; opinion model ${S.sigModel}). ${R.verdict}\n\nGroup stances: ${ROLES.map(r=>r.name+' '+S.m[r.id].toFixed(2)).join('; ')}\n\n${mode==='site'&&S.acc?`Visitor acceptance: ${S.acc.overall}% would sign up, buy or try. Put off by: ${S.acc.fr.map(([k,n])=>k+' ('+n+')').join(', ')||'nothing noted'}.\n\n`:''}${mode==='site'&&site.findings?'## Web Interface Guidelines check\n'+site.findings.cats.map(c=>c.issues.length?c.name+':\n'+c.issues.map(i=>'- line '+i.line+' - '+i.msg).join('\n'):c.name+': pass').join('\n')+'\n\n':''}Events: ${state.events.map(e=>e.t).join('; ')||'none'}\n\n## Pulls\n${R.strengths.map(o=>'- '+o.point+' ('+o.who+')').join('\n')}\n\n## Objections\n${R.objections.map(o=>'- '+o.point+' ('+o.who+')').join('\n')}\n\n## Second-order effects\n${R.second.map(t=>'- '+t).join('\n')}\n\n## Experiments\n${R.experiments.map(t=>'- '+t).join('\n')}\n\n## Riskiest assumptions\n${R.assumptions.map(t=>'- '+t).join('\n')}\n\n${state.dd?(()=>{const D=state.dd,TR=taskResults();return`## Due diligence\n${D.intent.offer}\n${D.peers.length?'Peers (AI model knowledge, unverified): '+D.peers.map(p=>p.name+(p.price?' ('+p.price+')':'')).join('; ')+'\n':''}${D.qualities.map(q=>'- '+q.claim+(q.shown===true?' (evidence shown)':q.shown===false?' (no evidence shown)':'')).join('\n')}\n\n## Test plan\n${D.tasks.map(t=>`- ${t.id} ${t.scenario} (passes if ${t.success}): ${TR[t.id].pass} pass, ${TR[t.id].fail} fail`).join('\n')}\n\n`})():''}${state.cons?`Stability: ${state.cons.kind==='live'?state.cons.vals.length+' live AI reruns':'opinion-model reruns only'} ranged ${state.cons.min}–${state.cons.max}.\n\n`:''}${(()=>{const s=judgeStats();return s?`Test tasks graded by a separate judge (${judgeLabel(state.judge.pick)}): writers and judge agree on ${s.agree} of ${s.n} task posts (${s.pct}%).\n\n`:''})()}${guardText()?guardText()+'\n\n':''}Simulated with Shoal (${state.mode}). A rehearsal, not a forecast.`;
  try{await navigator.clipboard.writeText(md);$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Copy blocked here'}setTimeout(()=>$('#copy').textContent='Copy report',1800)};
 
 
@@ -1601,7 +1617,7 @@ function buildPdf(){
  rect(0,PH-128,PW,128,'#bfe3ee');
  txt(M,PH-58,mode==='site'?'Shoal website acceptance report':'Shoal swarm report',11,true,'#4b5d66');
  txt(M,PH-86,I.name,24,true);
- txt(M,PH-108,`${mode==='site'&&site.url?site.url+'  |  ':''}${I.market||'Market not set'}  |  ${date}  |  ${state.agents.length} agents, ${state.snaps.length-1} rounds  |  ${audienceLabel()}`,9.5,false,'#4b5d66');
+ txt(M,PH-108,`${mode==='site'&&site.url?site.url+'  |  ':''}${I.market||'Market not set'}  |  ${date}  |  ${state.agents.length} agents, ${state.snaps.length-1} rounds  |  ${audienceLabel()}${state.runSecs?'  |  ran '+mmss(state.runSecs):''}`,9.5,false,'#4b5d66');
  y=PH-128-22;
  txt(M,y-40,String(S.sig),48,true,'#d6127e');txt(M+tw(String(S.sig),48,true)+8,y-22,'/100 swarm signal',12,true);txt(M+tw(String(S.sig),48,true)+8,y-38,`From what agents said; first round ${S.sig0}, opinion model ${S.sigModel}. 50 is neutral.`,10,false,'#4b5d66');
   y-=58;para(NOTICE,{size:9.5,bold:true,col:'#a8551b',gap:8});if(state.mode==='offline')para(state.instant?'Instant template run: the offline engine wrote every post from templates, without an AI or real people. Not a result.':'Template text: the offline engine wrote these posts, without an AI or real people.',{size:9.5,bold:true,col:'#c0392b',gap:8});if(R.headline){para(R.headline,{size:13,bold:true,gap:3})}para(R.verdict,{size:11});
@@ -1654,7 +1670,7 @@ $('#dlPdf').onclick=async()=>{const st=$('#dlSt');if(!state.report){st.textConte
  const name=reportName(),blob=new Blob([pdf],{type:'application/pdf'});
  if(dlNS){try{await dlNS.save({filename:name,data:blob});st.textContent='Saved '+name+'.'}catch(e){st.textContent=e.code==='declined'?'Download cancelled.':e.code==='host_unavailable'?'This app cannot save files; open the page in a browser to download.':'Download failed ('+(e.code||'error')+').'}return}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);st.textContent='Downloaded '+name+'.'};
-$('#printBtn').onclick=()=>{if(!state.report)return;$('#printMeta').textContent=`${state.idea.name}: ${state.idea.market||''}, ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}, ${state.agents.length} agents, ${state.snaps.length-1} rounds. ${NOTICE}`;try{window.print()}catch(e){$('#dlSt').textContent='Printing is blocked here; use Download PDF.'}};
+$('#printBtn').onclick=()=>{if(!state.report)return;$('#printMeta').textContent=`${state.idea.name}: ${state.idea.market||''}, ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}, ${state.agents.length} agents, ${state.snaps.length-1} rounds.${ranFor()} ${NOTICE}`;try{window.print()}catch(e){$('#dlSt').textContent='Printing is blocked here; use Download PDF.'}};
 (async()=>{try{if(typeof claude!=='undefined'&&claude.use){dlNS=await claude.use('downloads');$('#printBtn').hidden=true}}catch(e){dlNS=null}})();
 
 /* ---------- consistency: the opinion model rerun 8 times (no AI), and, with a live audience, the AI asked again ---------- */
