@@ -8,9 +8,9 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 
 | File | Size | Lines | Long lines |
 |---|---|---|---|
-| `stotra-sangraha.html` | 1.7 MB | 1742 | 46 |
+| `stotra-sangraha.html` | 1.9 MB | 1866 | 58 |
 | `meridian-test-agents.html` | 721 KB | 4524 | 4 |
-| `shoal.html` | 250 KB | 1983 | 1 |
+| `shoal.html` | 253 KB | 2010 | 1 |
 | `assay.html` | 234 KB | 1243 | 2 |
 | `harmonia.html` | 221 KB | 2884 | 2 |
 | `index.html` | 185 KB | 1794 | 4 |
@@ -30,66 +30,82 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 
 ### `stotra-sangraha.html`
 - L9 style
-- L129 style
-- L149 script
-- L165 section `contents`
-- L173 h2 `Stotra Sangraha`
-- L204 section `S01-Vishnu-Sahasranama`
-- L214 h2 `Vishnu Sahasranama`
-- L233 section `S01-Vishnu-Sahasranama-Text-1`
-- L240 h2 `Vishnu Sahasranama — Part 1 of 3`
-- L323 section `S01-Vishnu-Sahasranama-Text-2`
-- L330 h2 `Vishnu Sahasranama — Part 2 of 3`
-- L409 section `S01-Vishnu-Sahasranama-Text-3`
-- L416 h2 `Vishnu Sahasranama — Part 3 of 3`
-- L486 section `S02-Hanuman-Chalisa`
-- L496 h2 `Hanuman Chalisa`
-- L515 section `S02-Hanuman-Chalisa-Text`
-- L522 h2 `Hanuman Chalisa`
-- L580 section `S03-Aditya-Hridaya-Stotra`
-- L590 h2 `Aditya Hridaya Stotra`
-- L609 section `S03-Aditya-Hridaya-Stotra-Text`
-- L616 h2 `Aditya Hridaya Stotra`
-- L659 section `S04-Kanakadhara-Stotra`
-- L669 h2 `Kanakadhara Stotra`
-- L688 section `S04-Kanakadhara-Stotra-Text`
-- L695 h2 `Kanakadhara Stotra`
-- L769 section `S05-Shiva-Tandav-Stotram`
-- L779 h2 `Shiva Tandav Stotram`
-- L798 section `S05-Shiva-Tandav-Stotram-Text`
-- L805 h2 `Shiva Tandav Stotram`
-- L859 section `S06-Durga-Kavach`
-- L869 h2 `Durga Kavach`
-- L888 section `S06-Durga-Kavach-Text`
-- L895 h2 `Durga Kavach`
-- L964 section `S07-Batuk-Bhairav-Stotra`
-- L974 h2 `Batuk Bhairav Stotra`
-- L993 section `S07-Batuk-Bhairav-Stotra-Text`
-- L1000 h2 `Batuk Bhairav Stotra`
-- L1085 section `S08-Rudrashtakam`
-- L1095 h2 `Rudrashtakam`
-- L1114 section `S08-Rudrashtakam-Text`
-- L1121 h2 `Rudrashtakam`
-- L1155 section `S09-Lalita-Sahasranama`
-- L1165 h2 `Lalita Sahasranama`
-- L1184 section `S09-Lalita-Sahasranama-Text-1`
-- L1191 h2 `Lalita Sahasranama — Part 1 of 3`
-- L1269 section `S09-Lalita-Sahasranama-Text-2`
-- L1276 h2 `Lalita Sahasranama — Part 2 of 3`
-- L1352 section `S09-Lalita-Sahasranama-Text-3`
-- L1359 h2 `Lalita Sahasranama — Part 3 of 3`
-- L1435 section `S10-Ashta-Lakshmi-Stotra`
-- L1445 h2 `Ashta Lakshmi Stotra`
-- L1462 section `S11-Argala-Stotra`
-- L1472 h2 `Argala Stotra`
-- L1491 section `S11-Argala-Stotra-Text`
-- L1498 h2 `Argala Stotra`
-- L1542 section `S12-Santana-Gopala-Mantra`
-- L1552 h2 `Santana Gopala Mantra`
-- L1582 script
-- L1585 data `KITS`
-- L1624 data `LAY`
-- functions (24): $@1617, fit@1625, show@1631, byHash@1632, onScroll@1637, step@1641, setAuto@1643, setFs@1647, mark@1655, pageKit@1656, playKit@1657, stopSound@1658, followSound@1659, rnd@1668, setPalette@1671, sizeSky@1672, mix@1676, sky@1677, decorate@1702, updDarshan@1712, placeDarshan@1713, dzVis@1714, sizeFx@1726, fxLoop@1727
+- L130 style
+- L150 script
+- L152 style
+- L192 section `contents`
+- L200 h2 `Stotra Sangraha`
+- L233 section `S01-Vishnu-Sahasranama`
+- L243 h2 `Vishnu Sahasranama`
+- L262 section `S01-Vishnu-Sahasranama-Text-1`
+- L269 h2 `Vishnu Sahasranama — Part 1 of 3`
+- L352 section `S01-Vishnu-Sahasranama-Text-2`
+- L359 h2 `Vishnu Sahasranama — Part 2 of 3`
+- L438 section `S01-Vishnu-Sahasranama-Text-3`
+- L445 h2 `Vishnu Sahasranama — Part 3 of 3`
+- L515 section `S02-Hanuman-Chalisa`
+- L525 h2 `Hanuman Chalisa`
+- L544 section `S02-Hanuman-Chalisa-Text`
+- L551 h2 `Hanuman Chalisa`
+- L609 section `S03-Aditya-Hridaya-Stotra`
+- L619 h2 `Aditya Hridaya Stotra`
+- L638 section `S03-Aditya-Hridaya-Stotra-Text`
+- L645 h2 `Aditya Hridaya Stotra`
+- L688 section `S04-Kanakadhara-Stotra`
+- L698 h2 `Kanakadhara Stotra`
+- L717 section `S04-Kanakadhara-Stotra-Text`
+- L724 h2 `Kanakadhara Stotra`
+- L798 section `S05-Shiva-Tandav-Stotram`
+- L808 h2 `Shiva Tandav Stotram`
+- L827 section `S05-Shiva-Tandav-Stotram-Text`
+- L834 h2 `Shiva Tandav Stotram`
+- L888 section `S06-Durga-Kavach`
+- L898 h2 `Durga Kavach`
+- L917 section `S06-Durga-Kavach-Text`
+- L924 h2 `Durga Kavach`
+- L993 section `S07-Batuk-Bhairav-Stotra`
+- L1003 h2 `Batuk Bhairav Stotra`
+- L1022 section `S07-Batuk-Bhairav-Stotra-Text`
+- L1029 h2 `Batuk Bhairav Stotra`
+- L1114 section `S08-Rudrashtakam`
+- L1124 h2 `Rudrashtakam`
+- L1143 section `S08-Rudrashtakam-Text`
+- L1150 h2 `Rudrashtakam`
+- L1184 section `S09-Lalita-Sahasranama`
+- L1194 h2 `Lalita Sahasranama`
+- L1213 section `S09-Lalita-Sahasranama-Text-1`
+- L1220 h2 `Lalita Sahasranama — Part 1 of 3`
+- L1298 section `S09-Lalita-Sahasranama-Text-2`
+- L1305 h2 `Lalita Sahasranama — Part 2 of 3`
+- L1381 section `S09-Lalita-Sahasranama-Text-3`
+- L1388 h2 `Lalita Sahasranama — Part 3 of 3`
+- L1464 section `S10-Ashta-Lakshmi-Stotra`
+- L1474 h2 `Ashta Lakshmi Stotra`
+- L1491 section `S11-Argala-Stotra`
+- L1501 h2 `Argala Stotra`
+- L1520 section `S11-Argala-Stotra-Text`
+- L1527 h2 `Argala Stotra`
+- L1571 section `S12-Santana-Gopala-Mantra`
+- L1581 h2 `Santana Gopala Mantra`
+- L1600 section `S13-Sankshipt-Sunderkand`
+- L1610 h2 `Sankshipt Sunderkand`
+- L1633 section `S13-Sankshipt-Sunderkand-Text`
+- L1640 h2 `Sankshipt Sunderkand`
+- L1651 h2 `1. The Leap Across the Ocean`
+- L1654 h2 `2. Overcoming Surasa`
+- L1657 h2 `3. Entering Lanka`
+- L1660 h2 `4. Meeting Vibhishana`
+- L1663 h2 `5. Sita&#x27;s Blessing to Hanuman`
+- L1666 h2 `6. Counsel to Ravana`
+- L1669 h2 `7. Burning of Lanka`
+- L1672 h2 `8. Sita&#x27;s Prayer &amp; Crest Jewel`
+- L1675 h2 `9. Rama&#x27;s Gratitude`
+- L1678 h2 `10. Humility Before Rama`
+- L1700 script
+- L1703 data `KITS`
+- L1742 data `LAY`
+- L1859 script
+- functions (26): $@1735, fit@1743, show@1749, byHash@1750, onScroll@1755, step@1759, setAuto@1761, setFs@1765, mark@1773, pageKit@1774, playKit@1775, stopSound@1776, followSound@1777, rnd@1786, setPalette@1789, sizeSky@1790, mix@1794, sky@1795, decorate@1820, updDarshan@1830, placeDarshan@1831, dzVis@1832, sizeFx@1844, fxLoop@1845, load@1860, run@1861
 ### `meridian-test-agents.html`
 _(170 structural anchors, first 120 shown — grep for the rest)_
 - L15 style
@@ -221,68 +237,69 @@ _(170 structural anchors, first 120 shown — grep for the rest)_
 - L75 style
 - L82 h2 `Shoal`
 - L88 style
-- L217 style
-- L230 h2 `Change the world mid-run`
-- L245 style
-- L256 h2 `How the crowd sees it, and how it moved`
-- L263 style
-- L279 h2 `What the agents said`
-- L288 style
-- L322 h2 `Report`
-- L354 style
-- L417 section `raas`
-- L418 h2 `Results as a Service`
-- L506 style
-- L517 section `chatSec`
-- L518 h2 `Question the crowd`
-- L531 style
-- L556 section `pilot`
-- L557 h2 `A two-week pilot`
-- L608 section `gov`
-- L609 h2 `Governance pack`
-- L674 script
-- L677 data `NOTE`
-- L678 data `DAYS`
-- L725 style
-- L732 script
-- L740 data `ROLES`
-- L749 data `PERSONA`
-- L756 data `QUIRK`
-- L757 data `FIRST`
-- L758 data `LAST`
-- L760 data `THEMES`
-- L767 data `SENT`
-- L799 data `EXP`
-- L800 data `EVENTS`
-- L807 data `PRESETS`
-- L812 data `LIVE_KEY`
-- L813 data `NOTICE`
-- L815 data `CONF`
-- L836 data `STOP`
-- L849 data `PROV`
-- L854 data `KEY_STORE`
-- L899 data `AI_ADDR`
-- L920 data `HIDDEN_SEL`
-- L925 data `GUARD_RULE`
-- L935 data `JUDGE_ALT`
-- L970 data `DD_LINK`
-- L971 data `DD_CLAIM`
-- L1036 data `ECHO_STOP`
-- L1082 data `SITE_SENT`
-- L1107 data `TASK_VOICE_OPEN`
-- L1111 data `TASK_VOICE`
-- L1343 data `JUDGE_N`
-- L1521 data `GCATS`
-- L1669 data `RERUNS`
-- L1771 script
-- L1782 data `DEC`
-- L1784 data `CHK`
-- L1841 data `FLOW`
-- L1898 data `RECV`
-- L1904 data `REC`
-- L1970 style
-- L1977 script
-- functions (207): renderDays@685, ledger@689, renderScore@690, saveText@703, toMd@710, $@734, esc@735, clamp@736, sleep@737, rng@738, loadPreset@823, outs@827, remember@829, stage@832, status@833, parseOffline@837, typeOf@843, keys@855, saveKeys@856, ready@858, wait@859, callKey@860, extractJSON@877, b64@878, canSee@880, modelName@882, logCall@883, ask@884, askText@892, aiLine@914, noteHit@915, scrub@916, stripDom@921, deepScrub@923, shield@924, newGuard@926, guardTripped@928, guardFlag@929, guardText@930, judgeModel@936, judgePick@937, askJudge@943, parseLive@948, ddLinks@972, kind@976, pageFacts@979, ddGather@986, ddLive@991, arr@1003, ddOffline@1011, add@1013, cut@1014, research@1028, assignTasks@1032, taskOf@1034, echoKey@1037, isEcho@1039, dropEchoes@1040, taskResults@1042, writerResults@1045, spawn@1049, snap@1060, means@1061, signal@1062, voice@1066, word@1070, applyEvent@1073, pickPosters@1074, influence@1076, fill@1079, siteThemes@1093, openTaskPost@1098, siteCred@1103, sayOnce@1105, groundedResult@1109, taskPost@1112, offlinePosts@1120, lastSaid@1130, saidOf@1132, livePosts@1133, runRound@1157, offlineShock@1180, liveShock@1184, liveFail@1187, run@1193, renderQueue@1227, drawSwarm@1233, legendHTML@1253, renderScrub@1254, selectAgent@1260, drawLines@1266, drawGraph@1282, tr@1283, postHTML@1299, renderFeed@1301, stats@1309, top@1311, ddReportCtx@1319, offlineReport@1324, normQ@1344, quoteFound@1345, judgeSource@1346, judgeLabel@1349, judgeTasks@1350, judgeStats@1381, tmplBanner@1385, writeReport@1389, arr@1403, li@1407, renderReport@1408, renderGuard@1416, renderDD@1418, chip@1419, host@1420, judgeHTML@1430, disagreeHTML@1435, setMode@1444, siteSt@1451, wordsIn@1455, fetchHtml@1456, confSiteNote@1461, renderConf@1462, cleanUrl@1471, textOf@1480, outline@1483, digest@1488, uniq@1489, host@1496, prescan@1507, useSite@1511, shrink@1516, renderShots@1517, shotNote@1518, guideCheck@1522, lineAt@1526, attrs@1527, firstIdx@1529, inner@1532, vis@1533, short@1534, guideSummary@1573, renderGuide@1574, renderAcc@1576, pdfSafe@1584, pesc@1585, tw@1586, buildPdf@1587, rgb@1589, newPage@1590, need@1591, txt@1592, wrap@1593, para@1594, rect@1595, line@1596, circ@1597, head@1598, lst@1624, reportName@1650, consistency@1661, cr@1663, ctxLine@1670, liveReruns@1674, renderCons@1692, stability@1698, announce@1700, renderWho@1707, whoChanged@1710, renderLog@1715, offlineAnswer@1718, renderAll@1733, audienceLabel@1736, aiName@1739, renderProv@1740, liveNote@1745, $@1774, esc@1775, load@1777, save@1778, usd@1781, closed@1787, hit@1788, guarantee@1789, evaluate@1791, priceNow@1824, renderCard@1825, renderFlow@1846, base@1852, owed@1853, renderLedger@1854, renderPrice@1879, canon@1899, hex@1900, sha@1901, b64e@1902, b64d@1903, idb@1905, tx@1907, keyPair@1908, buildRecord@1911, verifyRec@1930, record@1935, recNote@1941, renderRecs@1944, dl@1950, renderAll@1965, on@1979
+- L221 style
+- L234 h2 `Change the world mid-run`
+- L249 style
+- L260 h2 `How the crowd sees it, and how it moved`
+- L267 style
+- L283 h2 `What the agents said`
+- L292 style
+- L326 h2 `Report`
+- L359 style
+- L422 section `raas`
+- L423 h2 `Results as a Service`
+- L511 style
+- L522 section `chatSec`
+- L523 h2 `Question the crowd`
+- L536 style
+- L561 section `pilot`
+- L562 h2 `A two-week pilot`
+- L613 section `gov`
+- L614 h2 `Governance pack`
+- L679 script
+- L682 data `NOTE`
+- L683 data `DAYS`
+- L730 style
+- L737 script
+- L745 data `ROLES`
+- L754 data `PERSONA`
+- L761 data `QUIRK`
+- L762 data `FIRST`
+- L763 data `LAST`
+- L765 data `THEMES`
+- L772 data `SENT`
+- L804 data `EXP`
+- L805 data `EVENTS`
+- L812 data `PRESETS`
+- L817 data `LIVE_KEY`
+- L818 data `NOTICE`
+- L820 data `CONF`
+- L855 data `STOP`
+- L868 data `PROV`
+- L873 data `KEY_STORE`
+- L880 data `GROQ_BUDGET`
+- L926 data `AI_ADDR`
+- L947 data `HIDDEN_SEL`
+- L952 data `GUARD_RULE`
+- L962 data `JUDGE_ALT`
+- L997 data `DD_LINK`
+- L998 data `DD_CLAIM`
+- L1063 data `ECHO_STOP`
+- L1109 data `SITE_SENT`
+- L1134 data `TASK_VOICE_OPEN`
+- L1138 data `TASK_VOICE`
+- L1370 data `JUDGE_N`
+- L1548 data `GCATS`
+- L1696 data `RERUNS`
+- L1798 script
+- L1809 data `DEC`
+- L1811 data `CHK`
+- L1868 data `FLOW`
+- L1925 data `RECV`
+- L1931 data `REC`
+- L1997 style
+- L2004 script
+- functions (217): renderDays@690, ledger@694, renderScore@695, saveText@708, toMd@715, $@739, esc@740, clamp@741, sleep@742, rng@743, loadPreset@828, sampleMarket@829, ownBrief@830, outs@835, remember@837, stage@840, status@841, mmss@844, staleReport@845, clockStart@846, tick@847, clockStop@848, back@851, ranFor@852, parseOffline@856, typeOf@862, keys@874, saveKeys@875, ready@877, wait@878, groqMax@881, callKey@882, extractJSON@904, b64@905, canSee@907, modelName@909, logCall@910, ask@911, askText@919, aiLine@941, noteHit@942, scrub@943, stripDom@948, deepScrub@950, shield@951, newGuard@953, guardTripped@955, guardFlag@956, guardText@957, judgeModel@963, judgePick@964, askJudge@970, parseLive@975, ddLinks@999, kind@1003, pageFacts@1006, ddGather@1013, ddLive@1018, arr@1030, ddOffline@1038, add@1040, cut@1041, research@1055, assignTasks@1059, taskOf@1061, echoKey@1064, isEcho@1066, dropEchoes@1067, taskResults@1069, writerResults@1072, spawn@1076, snap@1087, means@1088, signal@1089, voice@1093, word@1097, applyEvent@1100, pickPosters@1101, influence@1103, fill@1106, siteThemes@1120, openTaskPost@1125, siteCred@1130, sayOnce@1132, groundedResult@1136, taskPost@1139, offlinePosts@1147, lastSaid@1157, saidOf@1159, livePosts@1160, runRound@1184, offlineShock@1207, liveShock@1211, liveFail@1214, run@1220, renderQueue@1254, drawSwarm@1260, legendHTML@1280, renderScrub@1281, selectAgent@1287, drawLines@1293, drawGraph@1309, tr@1310, postHTML@1326, renderFeed@1328, stats@1336, top@1338, ddReportCtx@1346, offlineReport@1351, normQ@1371, quoteFound@1372, judgeSource@1373, judgeLabel@1376, judgeTasks@1377, judgeStats@1408, tmplBanner@1412, writeReport@1416, arr@1430, li@1434, renderReport@1435, renderGuard@1443, renderDD@1445, chip@1446, host@1447, judgeHTML@1457, disagreeHTML@1462, setMode@1471, siteSt@1478, wordsIn@1482, fetchHtml@1483, confSiteNote@1488, renderConf@1489, cleanUrl@1498, textOf@1507, outline@1510, digest@1515, uniq@1516, host@1523, prescan@1534, useSite@1538, shrink@1543, renderShots@1544, shotNote@1545, guideCheck@1549, lineAt@1553, attrs@1554, firstIdx@1556, inner@1559, vis@1560, short@1561, guideSummary@1600, renderGuide@1601, renderAcc@1603, pdfSafe@1611, pesc@1612, tw@1613, buildPdf@1614, rgb@1616, newPage@1617, need@1618, txt@1619, wrap@1620, para@1621, rect@1622, line@1623, circ@1624, head@1625, lst@1651, reportName@1677, consistency@1688, cr@1690, ctxLine@1697, liveReruns@1701, renderCons@1719, stability@1725, announce@1727, renderWho@1734, whoChanged@1737, renderLog@1742, offlineAnswer@1745, renderAll@1760, audienceLabel@1763, aiName@1766, renderProv@1767, liveNote@1772, $@1801, esc@1802, load@1804, save@1805, usd@1808, closed@1814, hit@1815, guarantee@1816, evaluate@1818, priceNow@1851, renderCard@1852, renderFlow@1873, base@1879, owed@1880, renderLedger@1881, renderPrice@1906, canon@1926, hex@1927, sha@1928, b64e@1929, b64d@1930, idb@1932, tx@1934, keyPair@1935, buildRecord@1938, verifyRec@1957, record@1962, recNote@1968, renderRecs@1971, dl@1977, renderAll@1992, on@2006
 ### `assay.html`
 - L13 style
 - L347 script
