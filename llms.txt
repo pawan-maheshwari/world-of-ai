@@ -17,7 +17,7 @@ Publisher: planetAI LLP, Bengaluru, India. Each tool is a single web page that r
 
 ## Heritage
 
-- [Stotra Sangraha](https://world-of-ai.co.in/md/stotra-sangraha.md): twelve Hindu stotras in full Devanagari, with when to read each and temple soundscapes. Live page: https://world-of-ai.co.in/stotra-sangraha.html
+- [Stotra Sangraha](https://world-of-ai.co.in/md/stotra-sangraha.md): twelve Hindu stotras and a short Sunderkand in full Devanagari, with when to read each and temple soundscapes. Live page: https://world-of-ai.co.in/stotra-sangraha.html
 
 ## About
 

@@ -17,4 +17,4 @@ Page: https://world-of-ai.co.in/tour.html
 ## Off the line
 - [planetAI Range Studio](https://world-of-ai.co.in/range-studio.html): premium agentic range planning for retailers.
 - [Meridian Test Agents](https://world-of-ai.co.in/meridian-test-agents.html): free SAP S/4HANA migration test agent pack.
-- [Stotra Sangraha](https://world-of-ai.co.in/stotra-sangraha.html): twelve Hindu stotras in full Devanagari.
+- [Stotra Sangraha](https://world-of-ai.co.in/stotra-sangraha.html): twelve Hindu stotras and a short Sunderkand in full Devanagari.
